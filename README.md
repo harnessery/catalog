@@ -94,3 +94,13 @@ Where a wire leaves a diagram, its end is drawn with a portal symbol: `Default`,
 ## Datasheets
 
 Where one is available, a device links to its manufacturer's datasheet or install manual. The catalog holds links only, never the documents themselves.
+
+## Notice
+
+- **Check everything against the manufacturer.** The catalog may contain errors. Verify every pin, signal and rating against the manufacturer's current documentation before you wire anything.
+- **Not approved data.** Nothing here is approved or accepted data for any aircraft, and it does not replace an installation manual.
+- **Not affiliated.** Product names and part numbers belong to their manufacturers. This catalog is not affiliated with, endorsed by or sponsored by any of them.
+
+## License
+
+[MIT](LICENSE). The catalog is provided as is, without warranty of any kind.
