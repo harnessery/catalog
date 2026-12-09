@@ -1,6 +1,6 @@
 {
   "$schema": "https://harnessery.com/schemas/device-type/v1",
-  "description": "SDS EM-6 electronic fuel injection and ignition (EFII) engine control unit: DB25 main harness (sensors, power, coil triggers, tach, mixture knob), 16-position Molex injector drive connector (injectors, grounds, optional switch inputs and outputs), and the DB9 Hall sensor connector",
+  "description": "Superseded by the SDSEM6 template (single, primary or backup ECU; 4 or 6 cylinders). SDS EM-6 electronic fuel injection and ignition (EFII) engine control unit: DB25 main harness (sensors, power, coil triggers, tach, mixture knob), 16-position Molex injector drive connector (injectors, grounds, optional switch inputs and outputs), and the DB9 Hall sensor connector",
   "datasheets": ["http://www.sdsefi.com/em6acman14.9.pdf"],
   "pins": {
     "DB25.1": {
