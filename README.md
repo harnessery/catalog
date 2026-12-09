@@ -8,14 +8,16 @@ A device you add is copied into your project. Your project changes only when you
 
 A template makes a device type from a few values you enter, such as a part number or a pin count.
 
-| Template       | What it makes                                                                     | You enter                    |
-| -------------- | --------------------------------------------------------------------------------- | ---------------------------- |
-| `Connector`    | A Deutsch connector with male and female sides                                    | number of pins, description  |
-| `Contura`      | A Carling Contura V-series rocker switch, drawn from its circuit and illumination | part number                  |
-| `ForestGround` | A forest-of-tabs ground block                                                     | columns, rows, optional stud |
-| `FuseBlock`    | A fuse block with one or two input studs, as a common or split bus                | positions, dual input, split |
-| `Honeywell`    | A Honeywell TL toggle switch (SPST, SPDT, DPST or DPDT, 15 A)                     | part number                  |
-| `Switch`       | A generic switch                                                                  | poles, throw, momentary      |
+| Template           | What it makes                                                                     | You enter                                 |
+| ------------------ | --------------------------------------------------------------------------------- | ----------------------------------------- |
+| `Connector`        | A Deutsch connector with male and female sides                                    | number of pins, description               |
+| `Contura`          | A Carling Contura V-series rocker switch, drawn from its circuit and illumination | part number                               |
+| `ForestGround`     | A forest-of-tabs ground block                                                     | columns, rows, optional stud              |
+| `FuseBlock`        | A fuse block with one or two input studs, as a common or split bus                | positions, dual input, split              |
+| `Honeywell`        | A Honeywell TL toggle switch (SPST, SPDT, DPST or DPDT, 15 A)                     | part number                               |
+| `SDSEM6`           | An SDS EM-6 EFII engine control unit: a single ECU, or one board of a dual ECU    | role (single, primary, backup), cylinders |
+| `SDSInjectorRelay` | The SDS injector relay of a dual EM-6 ECU, its factory wire colors on each output | cylinders, power bus (6-cylinder)         |
+| `Switch`           | A generic switch                                                                  | poles, throw, momentary                   |
 
 ## Devices
 
@@ -62,9 +64,10 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ### Engine
 
-| Device    | Description                                                               |
-| --------- | ------------------------------------------------------------------------- |
-| `SDSEFII` | SDS electronic fuel injection and ignition engine control unit (EM-6 ECU) |
+| Device         | Description                                                           |
+| -------------- | --------------------------------------------------------------------- |
+| `SDSKnobRelay` | SDS mixture knob relay box for a dual 6-cylinder EM-6 ECU             |
+| `SDSEFII`      | SDS EM-6 ECU as one fixed device; superseded by the `SDSEM6` template |
 
 ### Sensors and actuators
 
