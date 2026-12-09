@@ -1,0 +1,112 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GSA 28 autopilot servo actuator",
+  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "pins": {
+    "J281.1": {
+      "signal": "CAN HI",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.2": {
+      "signal": "CAN LO",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.3": {
+      "signal": "CAN TERMINATE 1",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.4": {
+      "signal": "CAN TERMINATE 2",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.5": {
+      "signal": "ID STRAP 1",
+      "hideGroup": "id strap",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.6": {
+      "signal": "ID STRAP 2",
+      "hideGroup": "id strap",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.7": {
+      "signal": ["ID STRAP 3", "RS-232 TX (ROLL SERVO ONLY)"],
+      "hideGroup": "id strap",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.8": {
+      "signal": ["ID STRAP 4", "RS-232 RX (ROLL SERVO ONLY)"],
+      "hideGroup": "id strap",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.9": {
+      "signal": "AIRCRAFT GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.10": {
+      "signal": "AIRCRAFT POWER",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.11": {
+      "signal": "TRIM IN 1",
+      "hideGroup": "trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.12": {
+      "signal": "TRIM IN 2",
+      "hideGroup": "trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.13": {
+      "signal": "TRIM OUT 1",
+      "hideGroup": "trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.14": {
+      "signal": "TRIM OUT 2",
+      "hideGroup": "trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.15": {
+      "signal": "AP DISCONNECT",
+      "hideGroup": "ap disconnect",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J281.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J281 backshell",
+      "termination": "screw"
+    }
+  },
+  "connectors": {
+    "J281": {
+      "description": "15-pin male D-Sub connector"
+    }
+  },
+  "protocols": [
+    {
+      "type": "CAN",
+      "signals": {
+        "CAN-H": "::CAN HI",
+        "CAN-L": "::CAN LO"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "ROLL SERVO",
+      "signals": {
+        "TX": "::RS-232 TX (ROLL SERVO ONLY)",
+        "RX": "::RS-232 RX (ROLL SERVO ONLY)"
+      }
+    }
+  ],
+  "symbol": "Device",
+  "pinOrderable": true
+}

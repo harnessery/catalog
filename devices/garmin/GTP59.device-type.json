@@ -1,0 +1,29 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GTP 59 outside air temperature (OAT) probe (platinum RTD, three-wire interface with shield)",
+  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "pins": {
+    "OAT.WHT": {
+      "signal": "POWER",
+      "termination": "wire"
+    },
+    "OAT.BLU": {
+      "signal": "SENSE",
+      "termination": "wire"
+    },
+    "OAT.ORN": {
+      "signal": "LOW",
+      "termination": "wire"
+    },
+    "OAT.SHELL": {
+      "signal": "BACKSHELL",
+      "termination": "wire",
+      "hideGroup": "backshell",
+      "portal": "Backshell"
+    }
+  },
+  "connectors": {
+    "OAT": {}
+  },
+  "symbol": "Device"
+}

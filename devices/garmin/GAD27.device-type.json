@@ -1,0 +1,416 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GAD 27 (Flaps/Lights/Trim Controller)",
+  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "pins": {
+    "J271.1": {
+      "signal": "CAN HI",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.2": {
+      "signal": "CAN LO",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.3": {
+      "signal": "CAN TERMINATE",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.4": {
+      "signal": "SIGNAL GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.5": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.6": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.7": {
+      "signal": "GAD 27 POWER IN",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.8": {
+      "signal": "GAD 27 POWER GND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.9": {
+      "signal": "DISCRETE IN 1",
+      "hideGroup": "discrete in 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.10": {
+      "signal": "DISCRETE IN 2",
+      "hideGroup": "discrete in 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.11": {
+      "signal": "DISCRETE IN 3",
+      "hideGroup": "discrete in 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.12": {
+      "signal": "DISCRETE IN 4",
+      "hideGroup": "discrete in 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.13": {
+      "signal": "DISCRETE IN 5",
+      "hideGroup": "discrete in 5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.14": {
+      "signal": "DISCRETE IN 6",
+      "hideGroup": "discrete in 6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.15": {
+      "signal": "DISCRETE IN 7",
+      "hideGroup": "discrete in 7",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.16": {
+      "signal": "MOTOR DISCONNECT",
+      "hideGroup": "motor disconnect",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.17": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.18": {
+      "signal": ["FLAP UP 1 SWITCH", "ABSOLUTE FLAP POSITION 1"],
+      "hideGroup": "flaps",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.19": {
+      "signal": ["FLAP DOWN 1 SWITCH", "ABSOLUTE FLAP POSITION 2"],
+      "hideGroup": "flaps",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.20": {
+      "signal": ["FLAP UP 2 SWITCH", "ABSOLUTE FLAP POSITION 3"],
+      "hideGroup": "flaps",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.21": {
+      "signal": ["FLAP DOWN 2 SWITCH", "ABSOLUTE FLAP POSITION 4"],
+      "hideGroup": "flaps",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.22": {
+      "signal": "FLAP LIMIT UP",
+      "hideGroup": "flaps",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.23": {
+      "signal": "FLAP LIMIT DOWN",
+      "hideGroup": "flaps",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.24": {
+      "signal": "PILOT PITCH TRIM UP",
+      "hideGroup": "pitch trim control",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.25": {
+      "signal": "PILOT PITCH TRIM DN",
+      "hideGroup": "pitch trim control",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.26": {
+      "signal": "COPILOT PITCH TRIM UP",
+      "hideGroup": "pitch trim control",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.27": {
+      "signal": "COPILOT PITCH TRIM DN",
+      "hideGroup": "pitch trim control",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.28": {
+      "signal": "PILOT ROLL TRIM L",
+      "hideGroup": "roll trim control",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.29": {
+      "signal": "PILOT ROLL TRIM R",
+      "hideGroup": "roll trim control",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.30": {
+      "signal": "COPILOT ROLL TRIM L",
+      "hideGroup": "roll trim control",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.31": {
+      "signal": "COPILOT ROLL TRIM R",
+      "hideGroup": "roll trim control",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.32": {
+      "signal": "YAW TRIM L",
+      "hideGroup": "yaw trim control",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.33": {
+      "signal": "YAW TRIM R",
+      "hideGroup": "yaw trim control",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.34": {
+      "signal": "LIGHT 1 SWITCH",
+      "hideGroup": "landing light",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.35": {
+      "signal": "LIGHT 2 SWITCH",
+      "hideGroup": "landing light",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.36": {
+      "signal": "ALTERNATING FLASH ON",
+      "hideGroup": "landing light",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.37": {
+      "signal": "+12V OUTPUT",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.38": {
+      "signal": "LIGHTING BUS GROUND",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.39": {
+      "signal": "LIGHTING CONTROL IN 1",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.40": {
+      "signal": "LIGHTING CONTROL IN 2",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.41": {
+      "signal": "LIGHTING CONTROL IN 3",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.42": {
+      "signal": "DC LIGHTING 1",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.43": {
+      "signal": "DC LIGHTING 2",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.44": {
+      "signal": "DC LIGHTING 3",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.45": {
+      "signal": "PWM LIGHTING 1",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.46": {
+      "signal": "PWM LIGHTING 2",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.47": {
+      "signal": "PWM LIGHTING 3",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.48": {
+      "signal": "DISCRETE IN 8",
+      "hideGroup": "discrete in 8",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.49": {
+      "signal": "DISCRETE IN 9",
+      "hideGroup": "discrete in 9",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.50": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J271.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J271 backshell",
+      "termination": "screw"
+    },
+    "J272.1": {
+      "signal": "PITCH TRIM POWER IN",
+      "hideGroup": "pitch trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.2": {
+      "signal": "PITCH TRIM POWER GND",
+      "hideGroup": "pitch trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.3": {
+      "signal": "ROLL TRIM POWER IN",
+      "hideGroup": "roll trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.4": {
+      "signal": "ROLL TRIM POWER GND",
+      "hideGroup": "roll trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.5": {
+      "signal": "YAW TRIM POWER IN",
+      "hideGroup": "yaw trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.6": {
+      "signal": "YAW TRIM POWER GND",
+      "hideGroup": "yaw trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.7": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.8": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.9": {
+      "signal": "ROLL TRIM OUT 1",
+      "hideGroup": "roll trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.10": {
+      "signal": "ROLL TRIM OUT 2",
+      "hideGroup": "roll trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.11": {
+      "signal": "PITCH TRIM OUT 1",
+      "hideGroup": "pitch trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.12": {
+      "signal": "PITCH TRIM OUT 2",
+      "hideGroup": "pitch trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.13": {
+      "signal": "YAW TRIM OUT 1",
+      "hideGroup": "yaw trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.14": {
+      "signal": "YAW TRIM OUT 2",
+      "hideGroup": "yaw trim",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.15": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J272.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J272 backshell",
+      "termination": "screw"
+    },
+    "TB273.1": {
+      "signal": "KEEP ALIVE POWER IN",
+      "hideGroup": "power",
+      "termination": "screw terminal"
+    },
+    "TB273.2": {
+      "signal": "KEEP ALIVE POWER VOUT",
+      "hideGroup": "power",
+      "termination": "screw terminal"
+    },
+    "TB273.3": {
+      "signal": "LIGHT 1 POWER",
+      "hideGroup": "landing light",
+      "termination": "screw terminal"
+    },
+    "TB273.4": {
+      "signal": "LIGHT 2 POWER",
+      "hideGroup": "landing light",
+      "termination": "screw terminal"
+    },
+    "TB273.5": {
+      "signal": "FLAP POWER IN",
+      "hideGroup": "flaps",
+      "termination": "screw terminal"
+    },
+    "TB273.6": {
+      "signal": "FLAP POWER GROUND",
+      "hideGroup": "flaps",
+      "termination": "screw terminal"
+    },
+    "TB273.7": {
+      "signal": "FLAP POWER OUT 1",
+      "hideGroup": "flaps",
+      "termination": "screw terminal"
+    },
+    "TB273.8": {
+      "signal": "FLAP POWER OUT 2",
+      "hideGroup": "flaps",
+      "termination": "screw terminal"
+    },
+    "TB273.9": {
+      "signal": "LIGHT 1 OUTPUT",
+      "hideGroup": "landing light",
+      "termination": "screw terminal"
+    },
+    "TB273.10": {
+      "signal": "LIGHT 2 OUTPUT",
+      "hideGroup": "landing light",
+      "termination": "screw terminal"
+    }
+  },
+  "connectors": {
+    "J271": {
+      "description": "50-pin male D-Sub connector"
+    },
+    "J272": {
+      "description": "15-pin male D-Sub connector"
+    },
+    "TB273": {
+      "description": "10-position terminal block (screw terminals)"
+    }
+  },
+  "protocols": [
+    {
+      "type": "CAN",
+      "signals": {
+        "CAN-H": "::CAN HI",
+        "CAN-L": "::CAN LO"
+      }
+    }
+  ],
+  "symbol": "Device",
+  "pinOrderable": true
+}

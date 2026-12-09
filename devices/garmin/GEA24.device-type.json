@@ -1,0 +1,685 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GEA 24 engine/airframe unit (EAU)",
+  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "pins": {
+    "J241.1": {
+      "signal": "CAN HI",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J241.2": {
+      "signal": "CAN LO",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J241.3": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J241.4": {
+      "signal": "RS-232 RX",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J241.5": {
+      "signal": "RS-232 TX",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J241.6": {
+      "signal": "SIGNAL GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J241.7": {
+      "signal": "AIRCRAFT POWER 1",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J241.8": {
+      "signal": "AIRCRAFT POWER 2",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J241.9": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J241.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J241 backshell",
+      "termination": "screw"
+    },
+    "J242.1": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.2": {
+      "signal": ["CHT 6 LO", "CHT 2 RESISTIVE LO", "TEMP 4 LO"],
+      "hideGroup": "cht/egt 6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.3": {
+      "signal": ["EGT 6 LO", "TEMP 6 LO"],
+      "hideGroup": "cht/egt 6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.4": {
+      "signal": ["CHT 5 LO", "CHT 1 RESISTIVE LO", "TEMP 3 LO"],
+      "hideGroup": "cht/egt 5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.5": {
+      "signal": ["EGT 5 LO", "TEMP 5 LO"],
+      "hideGroup": "cht/egt 5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.6": {
+      "signal": "CHT 4 LO",
+      "hideGroup": "cht/egt 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.7": {
+      "signal": "EGT 4 LO",
+      "hideGroup": "cht/egt 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.8": {
+      "signal": "CHT 3 LO",
+      "hideGroup": "cht/egt 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.9": {
+      "signal": "EGT 3 LO",
+      "hideGroup": "cht/egt 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.10": {
+      "signal": "CHT 2 LO",
+      "hideGroup": "cht/egt 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.11": {
+      "signal": "EGT 2 LO",
+      "hideGroup": "cht/egt 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.12": {
+      "signal": "CHT 1 LO",
+      "hideGroup": "cht/egt 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.13": {
+      "signal": "EGT 1 LO",
+      "hideGroup": "cht/egt 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.14": {
+      "signal": ["CHT 6 HI", "CHT 2 RESISTIVE HI", "TEMP 4 HI"],
+      "hideGroup": "cht/egt 6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.15": {
+      "signal": ["EGT 6 HI", "TEMP 6 HI"],
+      "hideGroup": "cht/egt 6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.16": {
+      "signal": ["CHT 5 HI", "CHT 1 RESISTIVE HI", "TEMP 3 HI"],
+      "hideGroup": "cht/egt 5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.17": {
+      "signal": ["EGT 5 HI", "TEMP 5 HI"],
+      "hideGroup": "cht/egt 5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.18": {
+      "signal": "CHT 4 HI",
+      "hideGroup": "cht/egt 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.19": {
+      "signal": "EGT 4 HI",
+      "hideGroup": "cht/egt 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.20": {
+      "signal": "CHT 3 HI",
+      "hideGroup": "cht/egt 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.21": {
+      "signal": "EGT 3 HI",
+      "hideGroup": "cht/egt 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.22": {
+      "signal": "CHT 2 HI",
+      "hideGroup": "cht/egt 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.23": {
+      "signal": "EGT 2 HI",
+      "hideGroup": "cht/egt 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.24": {
+      "signal": "CHT 1 HI",
+      "hideGroup": "cht/egt 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.25": {
+      "signal": "EGT 1 HI",
+      "hideGroup": "cht/egt 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J242.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J242 backshell",
+      "termination": "screw"
+    },
+    "J243.1": {
+      "signal": "FUEL PRESS GND",
+      "hideGroup": "fuel pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.2": {
+      "signal": "FUEL PRESS",
+      "hideGroup": "fuel pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.3": {
+      "signal": "FUEL PRESS XDCR +12V",
+      "hideGroup": "fuel pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.4": {
+      "signal": "FUEL PRESS XDCR +5V",
+      "hideGroup": "fuel pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.5": {
+      "signal": "RPM XDCR GND 2",
+      "hideGroup": "rpm",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.6": {
+      "signal": "RPM 2",
+      "hideGroup": "rpm",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.7": {
+      "signal": "RPM XDCR GND 1",
+      "hideGroup": "rpm",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.8": {
+      "signal": "RPM 1",
+      "hideGroup": "rpm",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.9": {
+      "signal": "RPM XDCR +12V 1",
+      "hideGroup": "rpm",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.10": {
+      "signal": "RPM XDCR +12V 2",
+      "hideGroup": "rpm",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.11": {
+      "signal": ["RESERVED", "SPARE"],
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.12": {
+      "signal": "MANIFOLD PRESS GND",
+      "hideGroup": "manifold pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.13": {
+      "signal": "MANIFOLD PRESS",
+      "hideGroup": "manifold pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.14": {
+      "signal": "MANIFOLD PRESS XDCR +12V",
+      "hideGroup": "manifold pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.15": {
+      "signal": "MANIFOLD PRESS XDCR +5V",
+      "hideGroup": "manifold pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.16": {
+      "signal": "OIL PRESS GND",
+      "hideGroup": "oil pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.17": {
+      "signal": "OIL PRESS",
+      "hideGroup": "oil pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.18": {
+      "signal": "OIL PRESS XDCR +12V",
+      "hideGroup": "oil pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.19": {
+      "signal": "OIL PRESS XDCR +5V",
+      "hideGroup": "oil pressure",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.20": {
+      "signal": "FUEL XDCR GND 1",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.21": {
+      "signal": "FUEL RETURN",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.22": {
+      "signal": "FUEL XDCR GND 2",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.23": {
+      "signal": "FUEL FLOW",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.24": {
+      "signal": "FUEL XDCR +12V 1",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.25": {
+      "signal": "FUEL XDCR +12V 2",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.26": {
+      "signal": "GP +5V 1",
+      "hideGroup": "gp power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.27": {
+      "signal": "GP GND 1",
+      "hideGroup": "gp power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.28": {
+      "signal": ["GP7 LO", "TEMP 2 LO"],
+      "hideGroup": "gp7",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.29": {
+      "signal": ["GP7 HI", "TEMP 2 HI"],
+      "hideGroup": "gp7",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.30": {
+      "signal": ["GP6 LO", "TEMP 1 LO"],
+      "hideGroup": "gp6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.31": {
+      "signal": ["GP6 HI", "TEMP 1 HI"],
+      "hideGroup": "gp6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.32": {
+      "signal": "OIL TEMP LO",
+      "hideGroup": "oil temp",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.33": {
+      "signal": "OIL TEMP HI",
+      "hideGroup": "oil temp",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.34": {
+      "signal": "SHUNT 2 LO",
+      "hideGroup": "shunt 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.35": {
+      "signal": "SHUNT 2 HI",
+      "hideGroup": "shunt 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.36": {
+      "signal": "SHUNT 1 LO",
+      "hideGroup": "shunt 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.37": {
+      "signal": "SHUNT 1 HI",
+      "hideGroup": "shunt 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J243.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J243 backshell",
+      "termination": "screw"
+    },
+    "J244.1": {
+      "signal": "SYSTEM ID 1A",
+      "hideGroup": "system id",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.2": {
+      "signal": ["SYSTEM ID 1B", "GND"],
+      "hideGroup": "system id",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.3": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.4": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.5": {
+      "signal": "FUEL 1 QTY +5V",
+      "hideGroup": "fuel quantity 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.6": {
+      "signal": "FUEL 1 QTY",
+      "hideGroup": "fuel quantity 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.7": {
+      "signal": "FUEL 1 QTY GND",
+      "hideGroup": "fuel quantity 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.8": {
+      "signal": "FUEL 2 QTY +5V",
+      "hideGroup": "fuel quantity 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.9": {
+      "signal": "FUEL 2 QTY",
+      "hideGroup": "fuel quantity 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.10": {
+      "signal": "FUEL 2 QTY GND",
+      "hideGroup": "fuel quantity 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.11": {
+      "signal": ["GP3 +5V", "FUEL QTY 3 HI"],
+      "hideGroup": "gp3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.12": {
+      "signal": ["GP3", "FUEL QTY 3"],
+      "hideGroup": "gp3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.13": {
+      "signal": ["GP3 GND", "FUEL QTY 3 LO"],
+      "hideGroup": "gp3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.14": {
+      "signal": ["GP4 +5V", "FUEL QTY 4 HI"],
+      "hideGroup": "gp4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.15": {
+      "signal": ["GP4", "FUEL QTY 4"],
+      "hideGroup": "gp4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.16": {
+      "signal": ["GP4 GND", "FUEL QTY 4 LO"],
+      "hideGroup": "gp4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.17": {
+      "signal": "FADEC CAN 2 HI",
+      "hideGroup": "fadec can 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.18": {
+      "signal": ["GP1 +5V", "GP1 HI"],
+      "hideGroup": "gp1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.19": {
+      "signal": "GP1",
+      "hideGroup": "gp1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.20": {
+      "signal": ["GP1 GND", "GP1 LO"],
+      "hideGroup": "gp1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.21": {
+      "signal": ["GP2 +5V", "GP2 HI"],
+      "hideGroup": "gp2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.22": {
+      "signal": "GP2",
+      "hideGroup": "gp2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.23": {
+      "signal": ["GP2 GND", "GP2 LO"],
+      "hideGroup": "gp2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.24": {
+      "signal": "GP +5V 2",
+      "hideGroup": "gp power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.25": {
+      "signal": "VOLTS 1",
+      "hideGroup": "volts",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.26": {
+      "signal": "GP GND 2",
+      "hideGroup": "gp power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.27": {
+      "signal": "GP +5V 3",
+      "hideGroup": "gp power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.28": {
+      "signal": "VOLTS 2",
+      "hideGroup": "volts",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.29": {
+      "signal": "GP GND 3",
+      "hideGroup": "gp power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.30": {
+      "signal": ["GP5 +5V", "GP5 HI"],
+      "hideGroup": "gp5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.31": {
+      "signal": "GP5",
+      "hideGroup": "gp5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.32": {
+      "signal": ["GP5 GND", "GP5 LO"],
+      "hideGroup": "gp5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.33": {
+      "signal": "FADEC CAN 2 LO",
+      "hideGroup": "fadec can 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.34": {
+      "signal": "FUEL XDCR +12V 3",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.35": {
+      "signal": "FUEL XDCR +12V 4",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.36": {
+      "signal": "FUEL FLOW",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.37": {
+      "signal": "FUEL RETURN",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.38": {
+      "signal": "FUEL XDCR GND 3",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.39": {
+      "signal": "FUEL XDCR GND 4",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.40": {
+      "signal": "DISCRETE IN 1",
+      "hideGroup": "discrete in 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.41": {
+      "signal": "DISCRETE IN 2",
+      "hideGroup": "discrete in 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.42": {
+      "signal": "DISCRETE IN 3",
+      "hideGroup": "discrete in 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.43": {
+      "signal": "DISCRETE IN 4",
+      "hideGroup": "discrete in 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.44": {
+      "signal": ["DISCRETE OUT 1", "MASTER WARNING"],
+      "hideGroup": "discrete out 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.45": {
+      "signal": ["DISCRETE OUT 2", "MASTER CAUTION"],
+      "hideGroup": "discrete out 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.46": {
+      "signal": "SHUNT 2 HI",
+      "hideGroup": "shunt 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.47": {
+      "signal": "SHUNT 2 LO",
+      "hideGroup": "shunt 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.48": {
+      "signal": "FADEC CAN 3 HI",
+      "hideGroup": "fadec can 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.49": {
+      "signal": "FADEC CAN 3 LO",
+      "hideGroup": "fadec can 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.50": {
+      "signal": "GP +12V",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J244.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J244 backshell",
+      "termination": "screw"
+    }
+  },
+  "connectors": {
+    "J241": {
+      "description": "9-pin male D-Sub connector"
+    },
+    "J242": {
+      "description": "25-pin male D-Sub connector"
+    },
+    "J243": {
+      "description": "37-pin male D-Sub connector"
+    },
+    "J244": {
+      "description": "50-pin male D-Sub connector"
+    }
+  },
+  "protocols": [
+    {
+      "type": "CAN",
+      "signals": {
+        "CAN-H": "::CAN HI",
+        "CAN-L": "::CAN LO"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "1",
+      "signals": {
+        "TX": "::RS-232 TX",
+        "RX": "::RS-232 RX"
+      }
+    },
+    {
+      "type": "CAN",
+      "id": "FADEC 2",
+      "signals": {
+        "CAN-H": "::FADEC CAN 2 HI",
+        "CAN-L": "::FADEC CAN 2 LO"
+      }
+    },
+    {
+      "type": "CAN",
+      "id": "FADEC 3",
+      "signals": {
+        "CAN-H": "::FADEC CAN 3 HI",
+        "CAN-L": "::FADEC CAN 3 LO"
+      }
+    }
+  ],
+  "symbol": "Device",
+  "pinOrderable": true
+}

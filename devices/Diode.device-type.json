@@ -1,0 +1,24 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Inline diode holder, generic",
+  "pins": {
+    "1": {
+      "signal": "ANODE",
+      "termination": "wire"
+    },
+    "2": {
+      "signal": "CATHODE",
+      "termination": "wire"
+    }
+  },
+  "transfers": [
+    {
+      "from": "1",
+      "to": "2",
+      "rule": {
+        "type": "diode"
+      }
+    }
+  ],
+  "symbol": "Diode"
+}

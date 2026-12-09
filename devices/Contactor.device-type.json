@@ -1,0 +1,30 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "500A 12Vdc SPST-NO hermetically sealed contactor, M8 studs, dual coil with internal suppression",
+  "pins": {
+    "1": {
+      "signal": "A1+",
+      "portal": "Stud"
+    },
+    "2": {
+      "signal": "A2-",
+      "portal": "Stud"
+    },
+    "3": {
+      "signal": "COIL+"
+    },
+    "4": {
+      "signal": "COIL-"
+    }
+  },
+  "transfers": [
+    {
+      "from": "1",
+      "to": "2",
+      "rule": {
+        "type": "switched"
+      }
+    }
+  ],
+  "symbol": "Contactor"
+}

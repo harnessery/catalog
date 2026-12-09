@@ -1,0 +1,18 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Ground reference",
+  "pins": {
+    "1": {
+      "signal": "GND",
+      "portal": "Ground",
+      "termination": "ring terminal"
+    }
+  },
+  "symbol": "Ground",
+  "elementDefaults": {
+    "showLabel": false
+  },
+  "_meta": {
+    "generatedFrom": "Ground"
+  }
+}

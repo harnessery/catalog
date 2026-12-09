@@ -1,0 +1,855 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GI 275 electronic flight instrument (ADI / HSI / MFD). J2751 (78-pin HD D-Sub) is present on all models and carries power, RS-232 1/2, ARINC 429, Ethernet (HSDB), USB, RS-485, audio, lighting, discrete I/O, the OBS resolver, and analog nav inputs. J2752 (78-pin HD D-Sub) is present only on ADAHRS and ADAHRS+AP models and carries the CAN bus, RS-232 3, the OAT probe, and the autopilot / integrated-ADAHRS analog interfaces. A BNC connector (not part of the wire harness) feeds the optional VFR GPS antenna.",
+  "datasheets": [
+    "https://static.garmin.com/pumac/190-02246-14_20.pdf",
+    "https://static.garmin.com/pumac/190-01115-01_ba.pdf"
+  ],
+  "pins": {
+    "J2751.1": {
+      "signal": "CONFIG MODULE GROUND",
+      "hideGroup": "config module",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.2": {
+      "signal": "AIRCRAFT POWER 1",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.3": {
+      "signal": "AIRCRAFT POWER 2",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.4": {
+      "signal": "DISCRETE OUT 1 LO",
+      "hideGroup": "discrete out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.5": {
+      "signal": "VOR/LOC COMPOSITE IN LO",
+      "hideGroup": "vor/loc",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.6": {
+      "signal": "GLIDESLOPE DEVIATION +UP",
+      "hideGroup": "glideslope",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.7": {
+      "signal": "LATERAL -FLAG",
+      "hideGroup": "lateral",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.8": {
+      "signal": "ETHERNET OUT 2A",
+      "hideGroup": "ethernet 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.9": {
+      "signal": "ETHERNET OUT 2B",
+      "hideGroup": "ethernet 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.10": {
+      "signal": "OBS STATOR F",
+      "hideGroup": "obs",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.11": {
+      "signal": "GLIDESLOPE +FLAG",
+      "hideGroup": "glideslope",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.12": {
+      "signal": "DISCRETE IN 4 LO",
+      "hideGroup": "discrete in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.13": {
+      "signal": "OBS ROTOR H",
+      "hideGroup": "obs",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.14": {
+      "signal": "ARINC 429 IN 2B",
+      "hideGroup": "arinc 429 in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.15": {
+      "signal": "ARINC 429 IN 4B",
+      "hideGroup": "arinc 429 in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.16": {
+      "signal": "ARINC 429 OUT 1A",
+      "hideGroup": "arinc 429 out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.17": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.18": {
+      "signal": "RS-232 TX 2",
+      "hideGroup": "rs-232 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.19": {
+      "signal": "LRU GROUND",
+      "hideGroup": "lru power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.20": {
+      "signal": "LRU POWER OUT",
+      "hideGroup": "lru power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.21": {
+      "signal": "CONFIG MODULE POWER",
+      "hideGroup": "config module",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.22": {
+      "signal": "LIGHTING BUS HI",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.23": {
+      "signal": "DISCRETE IN 1 LO",
+      "hideGroup": "discrete in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.24": {
+      "signal": "DISCRETE OUT 3 LO",
+      "hideGroup": "discrete out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.25": {
+      "signal": "LATERAL DEVIATION +LEFT",
+      "hideGroup": "lateral",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.26": {
+      "signal": "LATERAL +FLAG",
+      "hideGroup": "lateral",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.27": {
+      "signal": "ETHERNET IN 2A",
+      "hideGroup": "ethernet 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.28": {
+      "signal": "ETHERNET IN 2B",
+      "hideGroup": "ethernet 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.29": {
+      "signal": "OBS STATOR D",
+      "hideGroup": "obs",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.30": {
+      "signal": "ALERT AUDIO OUT HI",
+      "hideGroup": "audio",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.31": {
+      "signal": "GLIDESLOPE -FLAG",
+      "hideGroup": "glideslope",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.32": {
+      "signal": "TO/FROM -FLAG",
+      "hideGroup": "to/from",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.33": {
+      "signal": "ARINC 429 IN 1B",
+      "hideGroup": "arinc 429 in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.34": {
+      "signal": "ARINC 429 IN 3B",
+      "hideGroup": "arinc 429 in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.35": {
+      "signal": "ARINC 429 OUT 2A",
+      "hideGroup": "arinc 429 out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.36": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.37": {
+      "signal": "RS-232 RX 2",
+      "hideGroup": "rs-232 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.38": {
+      "signal": "RS-232 TX 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.39": {
+      "signal": "USB DATA LO",
+      "hideGroup": "usb",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.40": {
+      "signal": "CONFIG MODULE DATA",
+      "hideGroup": "config module",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.41": {
+      "signal": "AIRCRAFT GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.42": {
+      "signal": "LIGHTING BUS LO",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.43": {
+      "signal": "DISCRETE OUT 2 LO",
+      "hideGroup": "discrete out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.44": {
+      "signal": "VOR/LOC COMPOSITE IN HI",
+      "hideGroup": "vor/loc",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.45": {
+      "signal": "GLIDESLOPE DEVIATION +DN",
+      "hideGroup": "glideslope",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.46": {
+      "signal": "ETHERNET OUT 1A",
+      "hideGroup": "ethernet 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.47": {
+      "signal": "ETHERNET OUT 1B",
+      "hideGroup": "ethernet 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.48": {
+      "signal": "ALERT AUDIO OUT LO",
+      "hideGroup": "audio",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.49": {
+      "signal": "RS-485 A",
+      "hideGroup": "rs-485",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.50": {
+      "signal": "TO/FROM +FLAG",
+      "hideGroup": "to/from",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.51": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.52": {
+      "signal": "ARINC 429 IN 1A",
+      "hideGroup": "arinc 429 in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.53": {
+      "signal": "ARINC 429 IN 3A",
+      "hideGroup": "arinc 429 in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.54": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.55": {
+      "signal": "ARINC 429 OUT 1B",
+      "hideGroup": "arinc 429 out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.56": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.57": {
+      "signal": "RS-232 RX 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.58": {
+      "signal": "USB DATA HI",
+      "hideGroup": "usb",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.59": {
+      "signal": "USB GROUND",
+      "hideGroup": "usb",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.60": {
+      "signal": "CONFIG MODULE CLOCK",
+      "hideGroup": "config module",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.61": {
+      "signal": "AIRCRAFT GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.62": {
+      "signal": "DISCRETE IN 2 LO",
+      "hideGroup": "discrete in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.63": {
+      "signal": "DISCRETE IN 3 LO",
+      "hideGroup": "discrete in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.64": {
+      "signal": "LATERAL DEVIATION +RIGHT",
+      "hideGroup": "lateral",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.65": {
+      "signal": "ETHERNET IN 1A",
+      "hideGroup": "ethernet 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.66": {
+      "signal": "ETHERNET IN 1B",
+      "hideGroup": "ethernet 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.67": {
+      "signal": "OBS STATOR G",
+      "hideGroup": "obs",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.68": {
+      "signal": "OBS STATOR E",
+      "hideGroup": "obs",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.69": {
+      "signal": "RS-485 B",
+      "hideGroup": "rs-485",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.70": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.71": {
+      "signal": "OBS ROTOR C",
+      "hideGroup": "obs",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.72": {
+      "signal": "ARINC 429 IN 2A",
+      "hideGroup": "arinc 429 in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.73": {
+      "signal": "ARINC 429 IN 4A",
+      "hideGroup": "arinc 429 in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.74": {
+      "signal": "ARINC 429 OUT 2B",
+      "hideGroup": "arinc 429 out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.75": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.76": {
+      "signal": "RS-232 GND 2",
+      "hideGroup": "rs-232 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.77": {
+      "signal": "RS-232 GND 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.78": {
+      "signal": "USB VBUS POWER",
+      "hideGroup": "usb",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2751.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J2751 backshell",
+      "termination": "screw"
+    },
+    "J2752.1": {
+      "signal": "DISCRETE OUT 7 LO",
+      "hideGroup": "discrete out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.2": {
+      "signal": "SPARE",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.3": {
+      "signal": "GYRO VALID COMMON",
+      "hideGroup": "relays",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.4": {
+      "signal": "DISCRETE IN 5 LO",
+      "hideGroup": "discrete in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.5": {
+      "signal": "VERTICAL -FLAG OUT",
+      "hideGroup": "flags out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.6": {
+      "signal": "PITCH AC OUT HI",
+      "hideGroup": "ap pitch/roll",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.7": {
+      "signal": "26 VAC REF LO",
+      "hideGroup": "synchro",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.8": {
+      "signal": "HEADING SYNCRO X",
+      "hideGroup": "synchro",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.9": {
+      "signal": "VERTICAL +UP OUT",
+      "hideGroup": "deviation out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.10": {
+      "signal": "LATERAL +RIGHT OUT",
+      "hideGroup": "deviation out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.11": {
+      "signal": "RADAR ROLL HI",
+      "hideGroup": "radar",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.12": {
+      "signal": "CAN LO",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.13": {
+      "signal": "A/P HEADING ERROR HI",
+      "hideGroup": "ap heading/course",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.14": {
+      "signal": "DISCRETE OUT 5 LO",
+      "hideGroup": "discrete out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.15": {
+      "signal": "YAW RATE HI",
+      "hideGroup": "yaw rate",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.16": {
+      "signal": "HEADING SYNCRO Y",
+      "hideGroup": "synchro",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.17": {
+      "signal": "DISCRETE OUT 9 LO",
+      "hideGroup": "discrete out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.18": {
+      "signal": "FD ENABLE HI",
+      "hideGroup": "flight director",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.19": {
+      "signal": "FD PITCH UP",
+      "hideGroup": "flight director",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.20": {
+      "signal": "DISCRETE OUT 6 LO",
+      "hideGroup": "discrete out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.21": {
+      "signal": "OAT PROBE IN LO",
+      "hideGroup": "oat",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.22": {
+      "signal": "AP INTERLOCK RELAY NC",
+      "hideGroup": "relays",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.23": {
+      "signal": "GYRO VALID RELAY NO",
+      "hideGroup": "relays",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.24": {
+      "signal": "VERTICAL +FLAG OUT",
+      "hideGroup": "flags out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.25": {
+      "signal": "LATERAL SUPER FLAG OUT",
+      "hideGroup": "flags out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.26": {
+      "signal": "ROLL AC OUT HI",
+      "hideGroup": "ap pitch/roll",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.27": {
+      "signal": "10 VAC REF HI",
+      "hideGroup": "synchro",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.28": {
+      "signal": "SPARE",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.29": {
+      "signal": "TO/FROM +FLAG OUT",
+      "hideGroup": "flags out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.30": {
+      "signal": "RADAR PITCH LO",
+      "hideGroup": "radar",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.31": {
+      "signal": "CAN HI",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.32": {
+      "signal": "A/P COURSE ERROR HI",
+      "hideGroup": "ap heading/course",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.33": {
+      "signal": "SPARE",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.34": {
+      "signal": "ROLL DC OUT",
+      "hideGroup": "ap pitch/roll",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.35": {
+      "signal": "BARO CORRECTION HI",
+      "hideGroup": "baro",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.36": {
+      "signal": "RS-232 GND 3",
+      "hideGroup": "rs-232 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.37": {
+      "signal": "DC REF IN",
+      "hideGroup": "ap pitch/roll",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.38": {
+      "signal": "FD ROLL RIGHT",
+      "hideGroup": "flight director",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.39": {
+      "signal": "TIME MARK A",
+      "hideGroup": "time mark",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.40": {
+      "signal": "DISCRETE OUT 8 LO",
+      "hideGroup": "discrete out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.41": {
+      "signal": "AP INTERLOCK RELAY COM",
+      "hideGroup": "relays",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.42": {
+      "signal": "GYRO VALID RELAY NC",
+      "hideGroup": "relays",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.43": {
+      "signal": "DISCRETE IN 6 LO",
+      "hideGroup": "discrete in",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.44": {
+      "signal": "VERTICAL SUPERFLAG OUT",
+      "hideGroup": "flags out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.45": {
+      "signal": "ROLL AC OUT LO",
+      "hideGroup": "ap pitch/roll",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.46": {
+      "signal": "10 VAC REF LO",
+      "hideGroup": "synchro",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.47": {
+      "signal": "HEADING SYNCRO Z",
+      "hideGroup": "synchro",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.48": {
+      "signal": "LATERAL +LEFT OUT",
+      "hideGroup": "deviation out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.49": {
+      "signal": "TO/FROM -FLAG OUT",
+      "hideGroup": "flags out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.50": {
+      "signal": "RADAR ROLL LO",
+      "hideGroup": "radar",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.51": {
+      "signal": "CAN TERMINATION A",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.52": {
+      "signal": "A/P HEADING ERROR LO",
+      "hideGroup": "ap heading/course",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.53": {
+      "signal": "SPARE",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.54": {
+      "signal": "BARO CORRECTION LO",
+      "hideGroup": "baro",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.55": {
+      "signal": "PITCH DC OUT",
+      "hideGroup": "ap pitch/roll",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.56": {
+      "signal": "RS-232 RX 3",
+      "hideGroup": "rs-232 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.57": {
+      "signal": "SPARE",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.58": {
+      "signal": "FD PITCH DOWN",
+      "hideGroup": "flight director",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.59": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.60": {
+      "signal": "OAT PROBE IN HI",
+      "hideGroup": "oat",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.61": {
+      "signal": "AP INTERLOCK RELAY NO",
+      "hideGroup": "relays",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.62": {
+      "signal": "OAT PROBE POWER",
+      "hideGroup": "oat",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.63": {
+      "signal": "LATERAL +FLAG OUT",
+      "hideGroup": "flags out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.64": {
+      "signal": "PITCH AC OUT LO",
+      "hideGroup": "ap pitch/roll",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.65": {
+      "signal": "26 VAC REF HI",
+      "hideGroup": "synchro",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.66": {
+      "signal": "LATERAL -FLAG OUT",
+      "hideGroup": "flags out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.67": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.68": {
+      "signal": "VERTICAL +DOWN OUT",
+      "hideGroup": "deviation out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.69": {
+      "signal": "RADAR PITCH HI",
+      "hideGroup": "radar",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.70": {
+      "signal": "CAN TERMINATION",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.71": {
+      "signal": "A/P COURSE ERROR LO",
+      "hideGroup": "ap heading/course",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.72": {
+      "signal": "DISCRETE OUT 4 LO",
+      "hideGroup": "discrete out",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.73": {
+      "signal": "YAW RATE LO",
+      "hideGroup": "yaw rate",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.74": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.75": {
+      "signal": "RS-232 TX 3",
+      "hideGroup": "rs-232 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.76": {
+      "signal": "SPARE GROUND",
+      "hideGroup": "spare",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.77": {
+      "signal": "FD ROLL LEFT",
+      "hideGroup": "flight director",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.78": {
+      "signal": "TIME MARK B",
+      "hideGroup": "time mark",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J2752.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J2752 backshell",
+      "termination": "screw"
+    },
+    "GPS.ANT": {
+      "signal": "GPS ANTENNA",
+      "hideGroup": "gps antenna",
+      "termination": "BNC coax connector"
+    }
+  },
+  "connectors": {
+    "J2751": {
+      "description": "78-pin female HD D-Sub connector (present on all models)"
+    },
+    "J2752": {
+      "description": "78-pin female HD D-Sub connector (ADAHRS and ADAHRS+AP models only)",
+      "removable": true
+    },
+    "GPS": {
+      "description": "GPS antenna BNC connector (optional VFR GPS)",
+      "removable": true
+    }
+  },
+  "protocols": [
+    {
+      "type": "CAN",
+      "signals": {
+        "CAN-H": "::CAN HI",
+        "CAN-L": "::CAN LO"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "1",
+      "signals": {
+        "TX": "::RS-232 TX 1",
+        "RX": "::RS-232 RX 1"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "2",
+      "signals": {
+        "TX": "::RS-232 TX 2",
+        "RX": "::RS-232 RX 2"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "3",
+      "signals": {
+        "TX": "::RS-232 TX 3",
+        "RX": "::RS-232 RX 3"
+      }
+    }
+  ],
+  "symbol": "Device",
+  "pinOrderable": true
+}

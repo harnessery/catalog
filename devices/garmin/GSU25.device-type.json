@@ -1,0 +1,181 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GSU 25 air data, attitude and heading reference system (ADAHRS)",
+  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "pins": {
+    "J251.1": {
+      "signal": "CAN HI",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J251.2": {
+      "signal": "CAN LO",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J251.3": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J251.4": {
+      "signal": "RS-232 RX 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J251.5": {
+      "signal": "RS-232 TX 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J251.6": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J251.7": {
+      "signal": "AIRCRAFT POWER 1",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J251.8": {
+      "signal": "AIRCRAFT POWER 2",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J251.9": {
+      "signal": "RS-232 GROUND 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J251.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J251 backshell",
+      "termination": "screw"
+    },
+    "J252.1": {
+      "signal": "OAT POWER",
+      "hideGroup": "oat",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.2": {
+      "signal": "OAT HIGH",
+      "hideGroup": "oat",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.3": {
+      "signal": "OAT LOW",
+      "hideGroup": "oat",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.4": {
+      "signal": "UNIT ID 1 GROUND",
+      "hideGroup": "unit id",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.5": {
+      "signal": "UNIT ID 1",
+      "hideGroup": "unit id",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.6": {
+      "signal": "+12V MAGNETOMETER POWER",
+      "hideGroup": "magnetometer",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.7": {
+      "signal": "MAGNETOMETER GROUND",
+      "hideGroup": "magnetometer",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.8": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.9": {
+      "signal": "RS-232 TX 3",
+      "hideGroup": "rs-232 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.10": {
+      "signal": "RS-232 RX 3",
+      "hideGroup": "rs-232 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.11": {
+      "signal": "RS-232 GROUND 3",
+      "hideGroup": "rs-232 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.12": {
+      "signal": "RS-485 RX A",
+      "hideGroup": "rs-485",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.13": {
+      "signal": "RS-485 RX B",
+      "hideGroup": "rs-485",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.14": {
+      "signal": "RS-232 GROUND 2",
+      "hideGroup": "rs-232 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.15": {
+      "signal": "RS-232 TX 2",
+      "hideGroup": "rs-232 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J252.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J252 backshell",
+      "termination": "screw"
+    }
+  },
+  "connectors": {
+    "J251": {
+      "description": "9-pin male D-Sub connector"
+    },
+    "J252": {
+      "description": "15-pin male D-Sub connector"
+    }
+  },
+  "protocols": [
+    {
+      "type": "CAN",
+      "signals": {
+        "CAN-H": "::CAN HI",
+        "CAN-L": "::CAN LO"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "1",
+      "signals": {
+        "TX": "::RS-232 TX 1",
+        "RX": "::RS-232 RX 1"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "2",
+      "signals": {
+        "TX": "::RS-232 TX 2"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "3",
+      "signals": {
+        "TX": "::RS-232 TX 3",
+        "RX": "::RS-232 RX 3"
+      }
+    }
+  ],
+  "symbol": "Device",
+  "pinOrderable": true
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Stewart Warner resistive fuel level sender — 2-wire: variable resistance output to the gauge and ground",
+  "pins": {
+    "SIGNAL": {
+      "signal": "FUEL LEVEL",
+      "termination": "ring terminal"
+    },
+    "GND": {
+      "signal": "GND",
+      "portal": "Ground",
+      "termination": "ring terminal"
+    }
+  },
+  "symbol": "StewartWarnerFuelSender"
+}

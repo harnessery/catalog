@@ -1,0 +1,1002 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GDU 116 AXIS flight display (116B/116C/116NC). GPS receiver (VFR on 116B, IFR on 116C/NC); 116C/NC add a 10W VHF COM radio and optional 4-place audio panel; 116NC adds a VHF NAV receiver.",
+  "datasheets": ["https://static.garmin.com/pumac/190-03123-20_05.pdf"],
+  "pins": {
+    "J1011.1": {
+      "signal": "CAN HI",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1011.2": {
+      "signal": "CAN LO",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1011.3": {
+      "signal": "BAT POWER",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1011.4": {
+      "signal": "RS-232 OUT 6",
+      "hideGroup": "rs-232 6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1011.5": {
+      "signal": "RS-232 IN 6",
+      "hideGroup": "rs-232 6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1011.6": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1011.7": {
+      "signal": "POWER OUT",
+      "hideGroup": "power out",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1011.8": {
+      "signal": "POWER OUT",
+      "hideGroup": "power out",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1011.9": {
+      "signal": "RS-232 SIGNAL GROUND 6",
+      "hideGroup": "rs-232 6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1011.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J1011 backshell",
+      "termination": "screw"
+    },
+    "J1012.1": {
+      "signal": "MONO AUDIO OUT HI",
+      "hideGroup": "audio out",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.2": {
+      "signal": "HSDB TX 1B",
+      "hideGroup": "hsdb 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.3": {
+      "signal": "HSDB TX 1A",
+      "hideGroup": "hsdb 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.4": {
+      "signal": "HSDB TX 2B",
+      "hideGroup": "hsdb 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.5": {
+      "signal": "HSDB TX 2A",
+      "hideGroup": "hsdb 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.6": {
+      "signal": "HSDB RX 2B",
+      "hideGroup": "hsdb 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.7": {
+      "signal": "HSDB RX 2A",
+      "hideGroup": "hsdb 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.8": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.9": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.10": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.11": {
+      "signal": "POWER INPUT",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.12": {
+      "signal": "POWER INPUT",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.13": {
+      "signal": "RS-232 OUT 3",
+      "hideGroup": "rs-232 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.14": {
+      "signal": "RS-232 IN 2",
+      "hideGroup": "rs-232 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.15": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.16": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.17": {
+      "signal": "CONFIG MODULE POWER OUT",
+      "hideGroup": "config module",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.18": {
+      "signal": "AUDIO MONO OUT LO",
+      "hideGroup": "audio out",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.19": {
+      "signal": "HSDB RX 1B",
+      "hideGroup": "hsdb 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.20": {
+      "signal": "HSDB RX 1A",
+      "hideGroup": "hsdb 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.21": {
+      "signal": "HSDB TX 3B",
+      "hideGroup": "hsdb 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.22": {
+      "signal": "HSDB TX 3A",
+      "hideGroup": "hsdb 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.23": {
+      "signal": "RS-232 IN 4",
+      "hideGroup": "rs-232 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.24": {
+      "signal": "RS-232 IN 5",
+      "hideGroup": "rs-232 5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.25": {
+      "signal": "REVERSIONARY MODE",
+      "hideGroup": "mode",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.26": {
+      "signal": "LIGHTING BUS #1",
+      "hideGroup": "lighting bus",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.27": {
+      "signal": "SIGNAL GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.28": {
+      "signal": "CAN BUS TERM",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.29": {
+      "signal": "RS-232 IN 3",
+      "hideGroup": "rs-232 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.30": {
+      "signal": "RS-232 OUT 2",
+      "hideGroup": "rs-232 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.31": {
+      "signal": "POWER INPUT",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.32": {
+      "signal": "POWER INPUT",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.33": {
+      "signal": "CONFIG MODULE CLOCK",
+      "hideGroup": "config module",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.34": {
+      "signal": "RS-232 SIGNAL GROUND 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.35": {
+      "signal": "RS-232 SIGNAL GROUND 2",
+      "hideGroup": "rs-232 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.36": {
+      "signal": "RS-232 SIGNAL GROUND 3",
+      "hideGroup": "rs-232 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.37": {
+      "signal": "RS-232 SIGNAL GROUND 4",
+      "hideGroup": "rs-232 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.38": {
+      "signal": "HSDB RX 3B",
+      "hideGroup": "hsdb 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.39": {
+      "signal": "HSDB RX 3A",
+      "hideGroup": "hsdb 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.40": {
+      "signal": "RS-232 OUT 4",
+      "hideGroup": "rs-232 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.41": {
+      "signal": "RS-232 OUT 5",
+      "hideGroup": "rs-232 5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.42": {
+      "signal": "DEMO MODE",
+      "hideGroup": "mode",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.43": {
+      "signal": "LIGHTING BUS #2",
+      "hideGroup": "lighting bus",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.44": {
+      "signal": "RS-232 SIGNAL GROUND 5",
+      "hideGroup": "rs-232 5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.45": {
+      "signal": "CAN LO",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.46": {
+      "signal": "CAN HI",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.47": {
+      "signal": "RS-232 IN 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.48": {
+      "signal": "RS-232 OUT 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.49": {
+      "signal": "CONFIG MODULE GROUND",
+      "hideGroup": "config module",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.50": {
+      "signal": "CONFIG MODULE DATA",
+      "hideGroup": "config module",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1012.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J1012 backshell",
+      "termination": "screw"
+    },
+    "J1013.1": {
+      "signal": "POWER INPUT",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.2": {
+      "signal": "ARINC 429 IN 1A",
+      "hideGroup": "arinc 429 in 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.3": {
+      "signal": "ARINC 429 IN 2A",
+      "hideGroup": "arinc 429 in 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.4": {
+      "signal": "ARINC 429 IN 3A",
+      "hideGroup": "arinc 429 in 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.5": {
+      "signal": "ARINC 429 IN 4A",
+      "hideGroup": "arinc 429 in 4",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.6": {
+      "signal": "ARINC 429 IN 5A",
+      "hideGroup": "arinc 429 in 5",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.7": {
+      "signal": "ARINC 429 IN 6A",
+      "hideGroup": "arinc 429 in 6",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.8": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.9": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.10": {
+      "signal": "RS-485 1B",
+      "hideGroup": "rs-485 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.11": {
+      "signal": "RS-485 2B",
+      "hideGroup": "rs-485 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.12": {
+      "signal": "DISCRETE IN 1 LO",
+      "hideGroup": "discrete in 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.13": {
+      "signal": "DISCRETE IN 2 LO",
+      "hideGroup": "discrete in 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.14": {
+      "signal": "DISCRETE IN 3 LO",
+      "hideGroup": "discrete in 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.15": {
+      "signal": "DISCRETE OUT 1 LO",
+      "hideGroup": "discrete out 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.16": {
+      "signal": "DISCRETE OUT 2 LO",
+      "hideGroup": "discrete out 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.17": {
+      "signal": "DISCRETE OUT 3 LO",
+      "hideGroup": "discrete out 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.18": {
+      "signal": "PPS I/O 1 HI",
+      "hideGroup": "pps",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.19": {
+      "signal": "PPS I/O 2 HI",
+      "hideGroup": "pps",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.20": {
+      "signal": "HSDB RX 4A",
+      "hideGroup": "hsdb 4",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.21": {
+      "signal": "HSDB TX 4A",
+      "hideGroup": "hsdb 4",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.22": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.23": {
+      "signal": "ARINC 429 IN 1B",
+      "hideGroup": "arinc 429 in 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.24": {
+      "signal": "ARINC 429 IN 2B",
+      "hideGroup": "arinc 429 in 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.25": {
+      "signal": "ARINC 429 IN 3B",
+      "hideGroup": "arinc 429 in 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.26": {
+      "signal": "ARINC 429 IN 4B",
+      "hideGroup": "arinc 429 in 4",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.27": {
+      "signal": "ARINC 429 IN 5B",
+      "hideGroup": "arinc 429 in 5",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.28": {
+      "signal": "ARINC 429 IN 6B",
+      "hideGroup": "arinc 429 in 6",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.29": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.30": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.31": {
+      "signal": "RS-485 1A",
+      "hideGroup": "rs-485 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.32": {
+      "signal": "RS-485 2A",
+      "hideGroup": "rs-485 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.33": {
+      "signal": "DISCRETE IN 4 LO",
+      "hideGroup": "discrete in 4",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.34": {
+      "signal": "DISCRETE IN 5 LO",
+      "hideGroup": "discrete in 5",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.35": {
+      "signal": "DISCRETE IN 6 LO",
+      "hideGroup": "discrete in 6",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.36": {
+      "signal": "DISCRETE OUT 4 LO",
+      "hideGroup": "discrete out 4",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.37": {
+      "signal": "DISCRETE OUT 5 LO",
+      "hideGroup": "discrete out 5",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.38": {
+      "signal": "DISCRETE OUT 6 LO",
+      "hideGroup": "discrete out 6",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.39": {
+      "signal": "PPS I/O 1 LO",
+      "hideGroup": "pps",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.40": {
+      "signal": "PPS I/O 2 LO",
+      "hideGroup": "pps",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.41": {
+      "signal": "HSDB RX 4B",
+      "hideGroup": "hsdb 4",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.42": {
+      "signal": "HSDB TX 4B",
+      "hideGroup": "hsdb 4",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.43": {
+      "signal": "ARINC 429 OUT 1A",
+      "hideGroup": "arinc 429 out 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.44": {
+      "signal": "ARINC 429 OUT 1B",
+      "hideGroup": "arinc 429 out 1",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.45": {
+      "signal": "ARINC 429 OUT 2A",
+      "hideGroup": "arinc 429 out 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.46": {
+      "signal": "ARINC 429 OUT 2B",
+      "hideGroup": "arinc 429 out 2",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.47": {
+      "signal": "ARINC 429 OUT 3A",
+      "hideGroup": "arinc 429 out 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.48": {
+      "signal": "ARINC 429 OUT 3B",
+      "hideGroup": "arinc 429 out 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.49": {
+      "signal": "RS-485 3B",
+      "hideGroup": "rs-485 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.50": {
+      "signal": "RS-485 3A",
+      "hideGroup": "rs-485 3",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.51": {
+      "signal": "DISCRETE IN 7 HI/LO",
+      "hideGroup": "discrete in 7",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.52": {
+      "signal": "DISCRETE IN 8 HI/LO",
+      "hideGroup": "discrete in 8",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.53": {
+      "signal": "DISCRETE IN 9 HI",
+      "hideGroup": "discrete in 9",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.54": {
+      "signal": "DISCRETE IN 10 HI",
+      "hideGroup": "discrete in 10",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.55": {
+      "signal": "DISCRETE OUT 7 LO",
+      "hideGroup": "discrete out 7",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.56": {
+      "signal": "DISCRETE OUT 8 LO",
+      "hideGroup": "discrete out 8",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.57": {
+      "signal": "RS-232 IN 7",
+      "hideGroup": "rs-232 7",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.58": {
+      "signal": "RS-232 OUT 7",
+      "hideGroup": "rs-232 7",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.59": {
+      "signal": "RS-232 SIGNAL GROUND 7",
+      "hideGroup": "rs-232 7",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.60": {
+      "signal": "RS-232 IN 8",
+      "hideGroup": "rs-232 8",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.61": {
+      "signal": "RS-232 OUT 8",
+      "hideGroup": "rs-232 8",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.62": {
+      "signal": "RS-232 SIGNAL GROUND 8",
+      "hideGroup": "rs-232 8",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J1013.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J1013 backshell",
+      "termination": "screw"
+    },
+    "J1015.1": {
+      "signal": "POWER INPUT",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.2": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.3": {
+      "signal": "HEADSET #1 (PILOT) LEFT",
+      "hideGroup": "headset 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.4": {
+      "signal": "HEADSET #2 (COPILOT) LEFT",
+      "hideGroup": "headset 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.5": {
+      "signal": "HEADSET #3/4 (PASSENGERS) LEFT",
+      "hideGroup": "headset 3/4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.6": {
+      "signal": ["MIC 1 PILOT AUDIO IN", "COM MIC AUDIO IN"],
+      "hideGroup": "mic 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.7": {
+      "signal": "MIC 2 IN",
+      "hideGroup": "mic 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.8": {
+      "signal": "MIC 3 IN",
+      "hideGroup": "mic 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.9": {
+      "signal": "MIC 4 IN",
+      "hideGroup": "mic 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.10": {
+      "signal": "ALERT AUDIO IN 1",
+      "hideGroup": "alert audio",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.11": {
+      "signal": "EXTERNAL NAV AUDIO IN",
+      "hideGroup": "external nav audio",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.12": {
+      "signal": "EXTERNAL COM AUDIO IN",
+      "hideGroup": "external com audio in",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.13": {
+      "signal": ["EXTERNAL COM MIC AUDIO OUT", "COM AUDIO OUT"],
+      "hideGroup": "external com audio out",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.14": {
+      "signal": "SPEAKER OUT",
+      "hideGroup": "speaker",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.15": {
+      "signal": "NAV AUDIO OUT",
+      "hideGroup": "nav audio out",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.16": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.17": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.18": {
+      "signal": "POWER INPUT",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.19": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.20": {
+      "signal": "HEADSET #1 (PILOT) RIGHT",
+      "hideGroup": "headset 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.21": {
+      "signal": "HEADSET #2 (COPILOT) RIGHT",
+      "hideGroup": "headset 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.22": {
+      "signal": "HEADSET #3/4 (PASSENGERS) RIGHT",
+      "hideGroup": "headset 3/4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.23": {
+      "signal": ["MIC 1 PILOT AUDIO LO", "COM MIC AUDIO LO"],
+      "hideGroup": "mic 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.24": {
+      "signal": "MIC 2 LO",
+      "hideGroup": "mic 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.25": {
+      "signal": "MIC 3 LO",
+      "hideGroup": "mic 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.26": {
+      "signal": "MIC 4 LO",
+      "hideGroup": "mic 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.27": {
+      "signal": "ALERT AUDIO IN LO",
+      "hideGroup": "alert audio",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.28": {
+      "signal": "EXTERNAL NAV AUDIO IN LO",
+      "hideGroup": "external nav audio",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.29": {
+      "signal": "EXTERNAL COM AUDIO IN LO",
+      "hideGroup": "external com audio in",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.30": {
+      "signal": ["EXTERNAL COM MIC AUDIO OUT LO", "COM AUDIO OUT LO"],
+      "hideGroup": "external com audio out",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.31": {
+      "signal": ["SPEAKER OUT LO", "NAV AUDIO OUT LO"],
+      "hideGroup": "nav audio out",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.32": {
+      "signal": "DISCRETE IN 5 LO",
+      "hideGroup": "discrete in 5",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.33": {
+      "signal": "DISCRETE IN 6 LO",
+      "hideGroup": "discrete in 6",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.34": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.35": {
+      "signal": "POWER INPUT",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.36": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.37": {
+      "signal": "HEADSET #1 (PILOT) GROUND",
+      "hideGroup": "headset 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.38": {
+      "signal": "HEADSET #2 (COPILOT) GROUND",
+      "hideGroup": "headset 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.39": {
+      "signal": "HEADSET #3/4 (PASSENGERS) GROUND",
+      "hideGroup": "headset 3/4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.40": {
+      "signal": ["MIC 1 PTT", "COM PTT"],
+      "hideGroup": "mic 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.41": {
+      "signal": "MIC 2 PTT (COPILOT)",
+      "hideGroup": "mic 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.42": {
+      "signal": "STEREO MUSIC IN LEFT",
+      "hideGroup": "music",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.43": {
+      "signal": "STEREO MUSIC IN RIGHT",
+      "hideGroup": "music",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.44": {
+      "signal": "STEREO MUSIC IN LO",
+      "hideGroup": "music",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.45": {
+      "signal": "EXTERNAL COM PTT KEY OUT",
+      "hideGroup": "external com",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.46": {
+      "signal": "EXTERNAL COM INTERLOCK OUT",
+      "hideGroup": "external com",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.47": {
+      "signal": "DISCRETE IN 1 LO",
+      "hideGroup": "discrete in 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.48": {
+      "signal": "DISCRETE IN 2 LO",
+      "hideGroup": "discrete in 2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.49": {
+      "signal": "DISCRETE IN 3 LO",
+      "hideGroup": "discrete in 3",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.50": {
+      "signal": "DISCRETE IN 4 LO",
+      "hideGroup": "discrete in 4",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J1015.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J1015 backshell",
+      "termination": "screw"
+    },
+    "GPS.ANT": {
+      "signal": "GPS ANTENNA",
+      "hideGroup": "gps antenna",
+      "termination": "BNC coax connector"
+    },
+    "COM.ANT": {
+      "signal": "COM ANTENNA",
+      "hideGroup": "com antenna",
+      "termination": "BNC coax connector"
+    },
+    "NAV.ANT": {
+      "signal": "NAV ANTENNA",
+      "hideGroup": "nav antenna",
+      "termination": "BNC coax connector"
+    }
+  },
+  "connectors": {
+    "J1011": {
+      "description": "9-pin male D-Sub connector"
+    },
+    "J1012": {
+      "description": "50-pin male D-Sub connector"
+    },
+    "J1013": {
+      "description": "62-pin female high-density D-Sub connector"
+    },
+    "J1015": {
+      "description": "50-pin female D-Sub connector (optional 4-place audio panel)",
+      "removable": true
+    },
+    "GPS": {
+      "description": "GPS antenna BNC connector"
+    },
+    "COM": {
+      "description": "COM antenna BNC connector (116C/116NC only)",
+      "removable": true
+    },
+    "NAV": {
+      "description": "NAV antenna BNC connector (116NC only)",
+      "removable": true
+    }
+  },
+  "protocols": [
+    {
+      "type": "CAN",
+      "signals": {
+        "CAN-H": "::CAN HI",
+        "CAN-L": "::CAN LO"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "1",
+      "signals": {
+        "TX": "::RS-232 OUT 1",
+        "RX": "::RS-232 IN 1"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "2",
+      "signals": {
+        "TX": "::RS-232 OUT 2",
+        "RX": "::RS-232 IN 2"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "3",
+      "signals": {
+        "TX": "::RS-232 OUT 3",
+        "RX": "::RS-232 IN 3"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "4",
+      "signals": {
+        "TX": "::RS-232 OUT 4",
+        "RX": "::RS-232 IN 4"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "5",
+      "signals": {
+        "TX": "::RS-232 OUT 5",
+        "RX": "::RS-232 IN 5"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "6",
+      "signals": {
+        "TX": "::RS-232 OUT 6",
+        "RX": "::RS-232 IN 6"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "7",
+      "signals": {
+        "TX": "::RS-232 OUT 7",
+        "RX": "::RS-232 IN 7"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "8",
+      "signals": {
+        "TX": "::RS-232 OUT 8",
+        "RX": "::RS-232 IN 8"
+      }
+    }
+  ],
+  "symbol": "Device",
+  "pinOrderable": true
+}

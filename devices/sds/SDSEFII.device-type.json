@@ -1,0 +1,169 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "SDS electronic fuel injection and ignition (EFII) engine control unit (EM-5/EM-6 ECU) — DB25 main harness connector for sensors, power, coil triggers, tach, and mixture knob, plus a DB9 Hall sensor connector",
+  "pins": {
+    "DB25.1": {
+      "signal": "SWITCHED 12V POWER",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.2": {
+      "signal": "TPS +5V",
+      "hideGroup": "tps",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.3": {
+      "signal": "KNOB +5V",
+      "hideGroup": "knob",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.4": {
+      "signal": "MAP +5V",
+      "hideGroup": "map",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.5": {
+      "signal": "NOT USED",
+      "hideGroup": "not used",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.6": {
+      "signal": "MAP SIGNAL",
+      "hideGroup": "map",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.7": {
+      "signal": "AIR TEMP +",
+      "hideGroup": "air temp",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.8": {
+      "signal": "COIL TRIGGER CHANNEL A (8 CYL)",
+      "hideGroup": "coil triggers",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.9": {
+      "signal": [
+        "COIL TRIGGER CHANNEL A (4 CYL)",
+        "COIL TRIGGER CHANNEL A (6 CYL)",
+        "COIL TRIGGER CHANNEL C (8 CYL)"
+      ],
+      "hideGroup": "coil triggers",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.10": {
+      "signal": ["COIL TRIGGER CHANNEL B (6 CYL)", "COIL TRIGGER CHANNEL D (8 CYL)"],
+      "hideGroup": "coil triggers",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.11": {
+      "signal": [
+        "COIL TRIGGER CHANNEL B (4 CYL)",
+        "COIL TRIGGER CHANNEL C (6 CYL)",
+        "COIL TRIGGER CHANNEL B (8 CYL)"
+      ],
+      "hideGroup": "coil triggers",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.12": {
+      "signal": "5V TACH OUTPUT",
+      "hideGroup": "tach",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.13": {
+      "signal": ["IGNITION ADVANCE / LOP ENABLE", "STARTER INPUT"],
+      "hideGroup": "inputs",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.14": {
+      "signal": "MIXTURE KNOB GROUND",
+      "hideGroup": "knob",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.15": {
+      "signal": "MAP GROUND",
+      "hideGroup": "map",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.16": {
+      "signal": "AIR TEMP GROUND",
+      "hideGroup": "air temp",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.17": {
+      "signal": "ENGINE TEMP GROUND",
+      "hideGroup": "engine temp",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.18": {
+      "signal": "ECU GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.19": {
+      "signal": "MIXTURE KNOB SIGNAL",
+      "hideGroup": "knob",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.20": {
+      "signal": "ENGINE TEMP +",
+      "hideGroup": "engine temp",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.21": {
+      "signal": "TPS SIGNAL",
+      "hideGroup": "tps",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.22": {
+      "signal": "12V TACH OUTPUT",
+      "hideGroup": "tach",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.23": {
+      "signal": "NOT USED",
+      "hideGroup": "not used",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.24": {
+      "signal": "O2 SENSOR INPUT",
+      "hideGroup": "o2",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB25.25": {
+      "signal": "TPS GROUND",
+      "hideGroup": "tps",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB9.3": {
+      "signal": "GROUND",
+      "hideGroup": "hall sensor",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB9.4": {
+      "signal": "TRIGGER",
+      "hideGroup": "hall sensor",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB9.5": {
+      "signal": "+5V",
+      "hideGroup": "hall sensor",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB9.8": {
+      "signal": "SYNC",
+      "hideGroup": "hall sensor",
+      "termination": "crimp contact (D-sub #20)"
+    }
+  },
+  "connectors": {
+    "DB25": {
+      "description": "25-pin D-Sub main harness connector"
+    },
+    "DB9": {
+      "description": "9-pin D-Sub Hall sensor connector"
+    }
+  },
+  "symbol": "Device",
+  "pinOrderable": true
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "FlyLed Landing lights: 3-pin device (LANDING, TAXI, GROUND)",
+  "datasheets": ["https://flyleds.com/info/"],
+  "pins": {
+    "1": {
+      "signal": "LANDING",
+      "termination": "wire"
+    },
+    "2": {
+      "signal": "TAXI",
+      "termination": "wire"
+    },
+    "3": {
+      "signal": "GROUND",
+      "termination": "wire"
+    }
+  },
+  "symbol": "Device",
+  "pinOrderable": true
+}

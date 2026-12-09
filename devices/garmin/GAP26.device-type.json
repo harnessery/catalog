@@ -1,0 +1,24 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GAP 26 heated/regulated pitot/AOA probe (with heater control box)",
+  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "pins": {
+    "BLUE": {
+      "signal": "PITOT TEMP",
+      "hideGroup": "pitot temp",
+      "termination": "wire"
+    },
+    "RED": {
+      "signal": "+12V POWER",
+      "hideGroup": "power",
+      "termination": "wire"
+    },
+    "BLACK": {
+      "signal": "GROUND",
+      "hideGroup": "power",
+      "termination": "wire"
+    }
+  },
+  "symbol": "Device",
+  "pinOrderable": true
+}

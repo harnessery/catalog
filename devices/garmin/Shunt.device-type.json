@@ -1,0 +1,36 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin G3X ammeter shunt probe (±50 mV @ 100 A), for GEA 24 shunt inputs",
+  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "pins": {
+    "STUD1": {
+      "signal": "STUD 1",
+      "portal": "Stud",
+      "termination": "stud"
+    },
+    "STUD2": {
+      "signal": "STUD 2",
+      "portal": "Stud",
+      "termination": "stud"
+    },
+    "SHUNT1": {
+      "signal": "SHUNT1",
+      "termination": "screw terminal"
+    },
+    "SHUNT2": {
+      "signal": "SHUNT2",
+      "termination": "screw terminal"
+    }
+  },
+  "transfers": [
+    {
+      "from": "STUD1",
+      "to": "STUD2",
+      "rule": {
+        "type": "passthrough"
+      }
+    }
+  ],
+  "symbol": "Shunt",
+  "pinOrderable": true
+}

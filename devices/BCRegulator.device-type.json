@@ -1,0 +1,52 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "B&C LR3D-14 14V external alternator voltage regulator",
+  "datasheets": [
+    "https://bandc.com/product/alternator-controller-regulator-14v-homebuilt/",
+    "https://bandc.com/wp-content/uploads/2020/11/lr3d_dgm_rev5-20.pdf"
+  ],
+  "pins": {
+    "1": {
+      "signal": "TEMP",
+      "portal": "Stud",
+      "termination": "screw terminal"
+    },
+    "2": {
+      "signal": "OV TEST",
+      "portal": "Stud",
+      "termination": "screw terminal"
+    },
+    "3": {
+      "signal": "SENSE",
+      "portal": "Stud",
+      "termination": "screw terminal"
+    },
+    "4": {
+      "signal": "FLD",
+      "portal": "Stud",
+      "termination": "screw terminal"
+    },
+    "5": {
+      "signal": "LAMP",
+      "portal": "Stud",
+      "termination": "screw terminal"
+    },
+    "6": {
+      "signal": "FLD SUPPLY",
+      "portal": "Stud",
+      "termination": "screw terminal"
+    },
+    "7": {
+      "signal": "GND",
+      "portal": "Stud",
+      "termination": "screw terminal"
+    },
+    "8": {
+      "signal": "GND STUD",
+      "portal": "Stud",
+      "termination": "screw terminal"
+    }
+  },
+  "symbol": "Device",
+  "pinOrderable": true
+}

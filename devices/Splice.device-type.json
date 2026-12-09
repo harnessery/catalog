@@ -1,0 +1,25 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Solder / crimp splice, generic",
+  "pins": {
+    "1": {
+      "signal": "1"
+    },
+    "2": {
+      "signal": "2"
+    }
+  },
+  "transfers": [
+    {
+      "from": "1",
+      "to": "2",
+      "rule": {
+        "type": "passthrough"
+      }
+    }
+  ],
+  "symbol": "Splice",
+  "_meta": {
+    "generatedFrom": "Splice"
+  }
+}

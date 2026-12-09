@@ -1,0 +1,27 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Inline fuse holder, generic",
+  "pins": {
+    "1": {
+      "signal": "1",
+      "termination": "wire"
+    },
+    "2": {
+      "signal": "2",
+      "termination": "wire"
+    }
+  },
+  "transfers": [
+    {
+      "from": "1",
+      "to": "2",
+      "rule": {
+        "type": "fuse"
+      }
+    }
+  ],
+  "symbol": "Fuse",
+  "_meta": {
+    "generatedFrom": "Fuse"
+  }
+}

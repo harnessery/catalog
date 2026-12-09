@@ -1,0 +1,82 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GMU 11 remote magnetometer",
+  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "pins": {
+    "J111.1": {
+      "signal": "CAN HI",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J111.2": {
+      "signal": "CAN LO",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J111.3": {
+      "signal": "UNIT ID",
+      "hideGroup": "unit id",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J111.4": {
+      "signal": "RS-232 RX 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J111.5": {
+      "signal": "RS-232 TX 1",
+      "hideGroup": "rs-232 1",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J111.6": {
+      "signal": "SIGNAL GROUND",
+      "hideGroup": "unit id",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J111.7": {
+      "signal": "AIRCRAFT POWER 1",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J111.8": {
+      "signal": "AIRCRAFT POWER 2",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J111.9": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J111.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J111 backshell",
+      "termination": "screw"
+    }
+  },
+  "connectors": {
+    "J111": {
+      "description": "9-pin male D-Sub connector"
+    }
+  },
+  "protocols": [
+    {
+      "type": "CAN",
+      "signals": {
+        "CAN-H": "::CAN HI",
+        "CAN-L": "::CAN LO"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "1",
+      "signals": {
+        "TX": "::RS-232 TX 1",
+        "RX": "::RS-232 RX 1"
+      }
+    }
+  ],
+  "symbol": "Device",
+  "pinOrderable": true
+}

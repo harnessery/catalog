@@ -1,0 +1,33 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "EarthX battery",
+  "datasheets": [
+    "https://earthxbatteries.com/our-manuals/",
+    "https://earthxbatteries.com/wp-content/uploads/2026/10/ETX_Manual_111017_AF.pdf"
+  ],
+  "pins": {
+    "+12V": {
+      "signal": "+12V",
+      "termination": "M6 stud, 35 in-lbs"
+    },
+    "GND": {
+      "signal": "GND",
+      "termination": "M6 stud, 35 in-lbs"
+    },
+    "FAULT": {
+      "signal": "FAULT",
+      "hideGroup": "fault",
+      "termination": "wire"
+    }
+  },
+  "transfers": [
+    {
+      "from": "2",
+      "to": "1",
+      "rule": {
+        "type": "power"
+      }
+    }
+  ],
+  "symbol": "EarthX"
+}

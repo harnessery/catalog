@@ -1,0 +1,21 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Amploc KEY100 open-loop Hall effect current sensor, 100A, keyhole through-wire, 3-pin connector (Molex 5051-03 / 22-01-1032 compatible)",
+  "datasheets": ["https://s3.amazonaws.com/amploc/PDFs/HANDBOOK+web.pdf"],
+  "pins": {
+    "1": {
+      "signal": "+5V",
+      "termination": "crimp contact (Molex 5051)"
+    },
+    "2": {
+      "signal": "GND",
+      "termination": "crimp contact (Molex 5051)"
+    },
+    "3": {
+      "signal": "CURRENT",
+      "termination": "crimp contact (Molex 5051)"
+    }
+  },
+  "symbol": "Device",
+  "pinOrderable": true
+}

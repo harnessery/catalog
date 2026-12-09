@@ -1,0 +1,32 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Ray Allen T2/T3 electric trim servo actuator",
+  "datasheets": [
+    "https://www.rayallencompany.com/products/servos.html",
+    "https://www.rayallencompany.com/RACmedia/T2-T3specs.pdf"
+  ],
+  "pinOrderable": true,
+  "pins": {
+    "ORANGE": {
+      "signal": "POS_HI",
+      "termination": "wire"
+    },
+    "BLUE": {
+      "signal": "POS_LO",
+      "termination": "wire"
+    },
+    "GREEN": {
+      "signal": "POS",
+      "termination": "wire"
+    },
+    "GRAY": {
+      "signal": "TRIM1",
+      "termination": "wire"
+    },
+    "WHITE": {
+      "signal": "TRIM2",
+      "termination": "wire"
+    }
+  },
+  "symbol": "Device"
+}

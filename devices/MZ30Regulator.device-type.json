@@ -1,0 +1,49 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Monkworkz MZ-30L Generator/Regulator (combined)",
+  "datasheets": [
+    "https://monkworkz.com/product/mz-30/",
+    "https://docs.google.com/document/d/1BckaSN06Lv4BYY07AfHk3YRvx8b60yybpX0qHB-Mymc/edit"
+  ],
+  "pins": {
+    "17": { "signal": "POWER OUT", "portal": "Stud", "termination": "screw terminal" },
+    "18": { "signal": "POWER GND", "portal": "Stud", "termination": "screw terminal" },
+    "OutputMolex.1": {
+      "signal": "ENABLE",
+      "hideGroup": "output molex",
+      "termination": "crimp contact (Molex)"
+    },
+    "OutputMolex.2": {
+      "signal": "ACTIVE HIGH",
+      "hideGroup": "output molex",
+      "termination": "crimp contact (Molex)"
+    },
+    "OutputMolex.3": {
+      "signal": "+I SHUNT",
+      "hideGroup": "output molex",
+      "termination": "crimp contact (Molex)"
+    },
+    "OutputMolex.4": {
+      "signal": "-I SHUNT",
+      "hideGroup": "output molex",
+      "termination": "crimp contact (Molex)"
+    },
+    "OutputMolex.5": {
+      "signal": "PROP CURRENT",
+      "hideGroup": "output molex",
+      "termination": "crimp contact (Molex)"
+    },
+    "OutputMolex.6": {
+      "signal": "GND",
+      "hideGroup": "output molex",
+      "termination": "crimp contact (Molex)"
+    }
+  },
+  "connectors": {
+    "OutputMolex": {
+      "description": "Output Molex Connector (6-pin)"
+    }
+  },
+  "symbol": "Device",
+  "pinOrderable": true
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "FlyLed Tail light: 2-pin device (TAIL+, TAIL-)",
+  "datasheets": ["https://flyleds.com/info/"],
+  "pins": {
+    "1": {
+      "signal": "TAIL+",
+      "termination": "wire"
+    },
+    "2": {
+      "signal": "TAIL-",
+      "termination": "wire"
+    }
+  },
+  "symbol": "Device",
+  "pinOrderable": true
+}

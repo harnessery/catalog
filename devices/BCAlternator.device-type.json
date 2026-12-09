@@ -1,0 +1,16 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Alternator. Two terminals: B+ output stud and FLD field terminal.",
+  "pins": {
+    "1": {
+      "signal": "B+",
+      "portal": "Stud",
+      "termination": "stud"
+    },
+    "2": {
+      "signal": "FLD",
+      "termination": "faston tab"
+    }
+  },
+  "symbol": "BCAlternator"
+}

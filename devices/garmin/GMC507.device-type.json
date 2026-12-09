@@ -1,0 +1,104 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GMC 507 autopilot (AFCS) mode controller",
+  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "pins": {
+    "J5701.1": {
+      "signal": "UNIT ID 1",
+      "hideGroup": "unit id",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.2": {
+      "signal": "UNIT ID 2",
+      "hideGroup": "unit id",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.3": {
+      "signal": "CAN HI",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.4": {
+      "signal": "CAN LO",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.5": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.6": {
+      "signal": "CAN TERMINATE 2",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.7": {
+      "signal": "AIRCRAFT POWER 1",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.8": {
+      "signal": "CAN TERMINATE 1",
+      "hideGroup": "can",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.9": {
+      "signal": "AIRCRAFT POWER 2",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.10": {
+      "signal": "TO/GA DISCRETE IN",
+      "hideGroup": "to/ga",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.11": {
+      "signal": "LIGHTING BUS HI",
+      "hideGroup": "lighting",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.12": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.13": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.14": {
+      "signal": "RESERVED",
+      "hideGroup": "reserved",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.15": {
+      "signal": "POWER GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (D-sub #22)"
+    },
+    "J5701.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "hideGroup": "J5701 backshell",
+      "termination": "screw"
+    }
+  },
+  "connectors": {
+    "J5701": {
+      "description": "15-pin male high-density D-Sub connector"
+    }
+  },
+  "protocols": [
+    {
+      "type": "CAN",
+      "signals": {
+        "CAN-H": "::CAN HI",
+        "CAN-L": "::CAN LO"
+      }
+    }
+  ],
+  "symbol": "Device",
+  "pinOrderable": true
+}
