@@ -66,16 +66,18 @@
       data-pin-id={`male.${suffix}`}
       data-pin-dir="left"
     />
-    <!-- Male line with a right-pointing arrowhead -->
+    <!-- Male line with a right-pointing arrowhead (-->). The line's pin half
+         continues the wire (its color and thickness); the other half belongs
+         to the arrow. -->
     <line
       x1={-20}
       y1={y}
-      x2={-1}
+      x2={-10}
       y2={y}
       class="selection wire-thickness tag-color"
       data-connected-pin-id={`male.${suffix}`}
     />
-    <path d="M-4,{y - 1.5} l3,1.5 l-3,1.5" />
+    <path d="M-10,{y} H-1 M-4,{y - 2} l3,2 l-3,2" />
     <!-- Pin number -->
     <UprightText
       class="pin"
@@ -91,16 +93,16 @@
   {/if}
 
   {#if femaleVisible}
-    <!-- Female line with arrow opening (>--) -->
+    <!-- Female line with arrow opening (>--), split as the male line. -->
     <line
-      x1={1}
+      x1={10}
       y1={y}
       x2={20}
       y2={y}
       class="selection wire-thickness tag-color"
       data-connected-pin-id={`female.${suffix}`}
     />
-    <path d="M-2,{y - 1.5} l3,1.5 l-3,1.5" />
+    <path d="M1,{y} H10 M-2,{y - 2} l3,2 l-3,2" />
     <!-- Female pin dot -->
     <circle
       cx={20}
