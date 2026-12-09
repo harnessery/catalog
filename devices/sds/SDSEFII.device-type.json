@@ -1,6 +1,7 @@
 {
   "$schema": "https://harnessery.com/schemas/device-type/v1",
-  "description": "SDS electronic fuel injection and ignition (EFII) engine control unit (EM-5/EM-6 ECU) — DB25 main harness connector for sensors, power, coil triggers, tach, and mixture knob, plus a DB9 Hall sensor connector",
+  "description": "SDS EM-6 electronic fuel injection and ignition (EFII) engine control unit: DB25 main harness (sensors, power, coil triggers, tach, mixture knob), 16-position Molex injector drive connector (injectors, grounds, optional switch inputs and outputs), and the DB9 Hall sensor connector",
+  "datasheets": ["http://www.sdsefi.com/em6acman14.9.pdf"],
   "pins": {
     "DB25.1": {
       "signal": "SWITCHED 12V POWER",
@@ -23,8 +24,8 @@
       "termination": "crimp contact (D-sub #20)"
     },
     "DB25.5": {
-      "signal": "NOT USED",
-      "hideGroup": "not used",
+      "signal": "FUTURE USE",
+      "hideGroup": "future use",
       "termination": "crimp contact (D-sub #20)"
     },
     "DB25.6": {
@@ -71,7 +72,7 @@
       "termination": "crimp contact (D-sub #20)"
     },
     "DB25.13": {
-      "signal": ["IGNITION ADVANCE / LOP ENABLE", "STARTER INPUT"],
+      "signal": ["STARTER INPUT", "LOP SWITCH INPUT"],
       "hideGroup": "inputs",
       "termination": "crimp contact (D-sub #20)"
     },
@@ -121,8 +122,8 @@
       "termination": "crimp contact (D-sub #20)"
     },
     "DB25.23": {
-      "signal": "NOT USED",
-      "hideGroup": "not used",
+      "signal": "FUTURE USE",
+      "hideGroup": "future use",
       "termination": "crimp contact (D-sub #20)"
     },
     "DB25.24": {
@@ -134,6 +135,81 @@
       "signal": "TPS GROUND",
       "hideGroup": "tps",
       "termination": "crimp contact (D-sub #20)"
+    },
+    "Molex.1": {
+      "signal": ["FUEL PUMP RELAY TRIGGER", "WIDEBAND RELAY TRIGGER"],
+      "hideGroup": "relay output",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.2": {
+      "signal": "FUEL FLOW OUTPUT",
+      "hideGroup": "fuel flow",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.3": {
+      "signal": "RPM SWITCH OUTPUT",
+      "hideGroup": "rpm switch",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.4": {
+      "signal": ["INJECTOR CYL 4 (4 CYL)", "INJECTORS CYL 5/6 (6 CYL)"],
+      "hideGroup": "injectors",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.5": {
+      "signal": ["INJECTOR CYL 3 (4 CYL)", "INJECTORS CYL 3/4 (6 CYL)"],
+      "hideGroup": "injectors",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.6": {
+      "signal": "INJECTOR CYL 2 (4 CYL)",
+      "hideGroup": "injectors",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.7": {
+      "signal": ["INJECTOR CYL 1 (4 CYL)", "INJECTORS CYL 1/2 (6 CYL)"],
+      "hideGroup": "injectors",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.8": {
+      "signal": "GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.9": {
+      "signal": ["CLOSED LOOP ENABLE", "STARTER INPUT (GROUND ACTIVE)"],
+      "hideGroup": "closed loop",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.10": {
+      "signal": ["OCTANE RETARD", "STARTER INPUT (GROUND ACTIVE)"],
+      "hideGroup": "octane",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.11": {
+      "signal": "FAULT LED",
+      "hideGroup": "fault led",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.12": {
+      "signal": "INJECTORS CYL 5/6 (6 CYL)",
+      "hideGroup": "injectors",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.13": {
+      "signal": "INJECTORS CYL 3/4 (6 CYL)",
+      "hideGroup": "injectors",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.15": {
+      "signal": "INJECTORS CYL 1/2 (6 CYL)",
+      "hideGroup": "injectors",
+      "termination": "crimp contact (Molex)"
+    },
+    "Molex.16": {
+      "signal": "GROUND",
+      "hideGroup": "power",
+      "termination": "crimp contact (Molex)"
     },
     "DB9.3": {
       "signal": "GROUND",
@@ -160,8 +236,11 @@
     "DB25": {
       "description": "25-pin D-Sub main harness connector"
     },
+    "Molex": {
+      "description": "16-position Molex injector drive connector"
+    },
     "DB9": {
-      "description": "9-pin D-Sub Hall sensor connector"
+      "description": "9-pin D-Sub Hall sensor connector (middle DB9 port)"
     }
   },
   "symbol": "Device",

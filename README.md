@@ -62,9 +62,9 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ### Engine
 
-| Device    | Description                                                                        |
-| --------- | ---------------------------------------------------------------------------------- |
-| `SDSEFII` | SDS electronic fuel injection and ignition engine control unit (EM-5 and EM-6 ECU) |
+| Device    | Description                                                               |
+| --------- | ------------------------------------------------------------------------- |
+| `SDSEFII` | SDS electronic fuel injection and ignition engine control unit (EM-6 ECU) |
 
 ### Sensors and actuators
 
