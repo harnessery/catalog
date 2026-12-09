@@ -11,8 +11,11 @@
     short?: string;
   }
   // Each half is drawn when its output stud is given (the `switched` /
-  // `unswitched` hide groups leave them out).
+  // `unswitched` hide groups leave them out). The second output goes through
+  // the relay when the relay's signal pins are given: a Power Fuse Module
+  // (37701) has none, and its second output is a plain fused one.
   const switched = $derived(Object.hasOwn(device.pins, '3'));
+  const relay = $derived(Object.hasOwn(device.pins, 'J1.1') || Object.hasOwn(device.pins, 'J1.2'));
   const unswitched = $derived(Object.hasOwn(device.pins, '2'));
   const fuseSwitched = $derived((device.pins['3']?.attributes ?? {}) as FusePinAttributes);
   const fuseUnswitched = $derived((device.pins['2']?.attributes ?? {}) as FusePinAttributes);
@@ -38,17 +41,21 @@
   {@const y = unswitched ? 7.5 : 0}
   <g transform="translate(-15,{y})">
     <title>{fuseSwitched.label}</title>
-    <path d="M-10,0 c10,-8 10,8 20,0 h1" />
+    <path d="M-10,0 c10,-8 10,8 20,0 h{relay ? 1 : 45}" />
     <path d="M-25,{-y} l10,{y} h5" />
-    <g transform="translate(33, 8)">
-      <RelayGroup />
-    </g>
-    <path d="M-25,14 h36" />
+    {#if relay}
+      <g transform="translate(33, 8)">
+        <RelayGroup />
+      </g>
+      <path d="M-25,14 h36" />
+    {/if}
     <circle cx="-10" cy="0" r="1" class="opaque" />
     <circle cx="10" cy="0" r="1" class="opaque" />
 
-    <circle cx="-25" cy="14" r="1" class="opaque" data-pin-id="J1.1" data-pin-dir="left" />
-    <circle cx="55" cy="14" r="1" class="opaque" data-pin-id="J1.2" data-pin-dir="right" />
+    {#if relay}
+      <circle cx="-25" cy="14" r="1" class="opaque" data-pin-id="J1.1" data-pin-dir="left" />
+      <circle cx="55" cy="14" r="1" class="opaque" data-pin-id="J1.2" data-pin-dir="right" />
+    {/if}
 
     <Stud x={55} y={0} size={4} pinId="3" dir="right" />
 

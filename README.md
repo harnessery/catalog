@@ -15,21 +15,22 @@ A template makes a device type from a few values you enter, such as a part numbe
 | `ForestGround` | A forest-of-tabs ground block                                                     | columns, rows, optional stud |
 | `FuseBlock`    | A fuse block with one or two input studs, as a common or split bus                | positions, dual input, split |
 | `Honeywell`    | A Honeywell TL toggle switch (SPST, SPDT, DPST or DPDT, 15 A)                     | part number                  |
-| `LemHoS`       | A LEM HO-S open-loop Hall effect current sensor                                   | part number                  |
 | `Switch`       | A generic switch                                                                  | poles, throw, momentary      |
 
 ## Devices
 
 ### Power and charging
 
-| Device          | Description                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------ |
-| `BCAlternator`  | Alternator with a B+ output stud and a field terminal                                            |
-| `BCRegulator`   | B&C LR3D-14 14 V external alternator voltage regulator                                           |
-| `MZ30Regulator` | Monkworkz MZ-30L generator and regulator, combined                                               |
-| `EarthX`        | EarthX battery                                                                                   |
-| `Contactor`     | 500 A 12 V SPST-NO sealed contactor, M8 studs, dual coil with suppression                        |
-| `Bussmann37702` | Eaton Bussmann 37702-1AN0025 power relay module: 70 A, 12 V, stud outputs, sealed coil connector |
+| Device          | Description                                                                                                           |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `BCAlternator`  | Alternator with a B+ output stud and a field terminal                                                                 |
+| `BCRegulator`   | B&C LR3D-14 14 V external alternator voltage regulator                                                                |
+| `MZ30Regulator` | Monkworkz MZ-30L generator and regulator, combined                                                                    |
+| `EarthX`        | EarthX battery                                                                                                        |
+| `Contactor`     | 500 A 12 V SPST-NO sealed contactor, M8 studs, dual coil with suppression                                             |
+| `Bussmann37701` | Eaton Bussmann 37701 power fuse module: two fused outputs, up to 60 A each, stud terminals                            |
+| `Bussmann37702` | Eaton Bussmann 37702 power relay module: 12 V relay, 70 A, a switched and a non-switched fused output, stud terminals |
+| `Bussmann37703` | Eaton Bussmann 37703 power relay module: as the 37702 with a 24 V relay, 25 A                                         |
 
 ### Garmin
 
@@ -67,11 +68,13 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ### Sensors and actuators
 
-| Device                    | Description                                               |
-| ------------------------- | --------------------------------------------------------- |
-| `Key100`                  | Amploc KEY100 open-loop Hall effect current sensor, 100 A |
-| `StewartWarnerFuelSender` | Stewart Warner resistive fuel level sender                |
-| `RayAllenT2T3`            | Ray Allen T2/T3 electric trim servo                       |
+| Device                                                                             | Description                                                                            |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `Key100`                                                                           | Amploc KEY100 open-loop Hall effect current sensor, 100 A                              |
+| `LemHO50S`, `LemHO100S`, `LemHO150S`, `LemHO200S`, `LemHO240S`, `LemHO250S`        | LEM HO-S open-loop Hall effect current sensors for a 5 V supply, 50 A to 250 A nominal |
+| `LemHO50S-3V3`, `LemHO100S-3V3`, `LemHO150S-3V3`, `LemHO200S-3V3`, `LemHO250S-3V3` | The same LEM HO-S sensors for a 3.3 V supply                                           |
+| `StewartWarnerFuelSender`                                                          | Stewart Warner resistive fuel level sender                                             |
+| `RayAllenT2T3`                                                                     | Ray Allen T2/T3 electric trim servo                                                    |
 
 ### Generic parts
 
@@ -84,7 +87,7 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ## Symbols
 
-Most devices are drawn with the generic `Device` symbol: a box with its pins and connectors. These have their own drawing: the alternator, the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann relay module, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, connectors, and the Contura, Honeywell and generic switches.
+Most devices are drawn with the generic `Device` symbol: a box with its pins and connectors. These have their own drawing: the alternator, the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, connectors, and the Contura, Honeywell and generic switches.
 
 Where a wire leaves a diagram, its end is drawn with a portal symbol: `Default`, `Power`, `Ground`, `Stud`, `GroundStud` or `Backshell`.
 
