@@ -8,28 +8,28 @@ A device you add is copied into your project. Your project changes only when you
 
 A template makes a device type from a few values you enter, such as a part number or a pin count.
 
-| Template        | What it makes                                                                               | You enter                    |
-| --------------- | ------------------------------------------------------------------------------------------- | ---------------------------- |
-| `Bussmann37702` | Eaton Bussmann 37702 power relay module: 70 A, 12 V, stud outputs, sealed signal connectors | nothing                      |
-| `Connector`     | A Deutsch connector with male and female sides                                              | number of pins, description  |
-| `Contura`       | A Carling Contura V-series rocker switch, drawn from its circuit and illumination           | part number                  |
-| `ForestGround`  | A forest-of-tabs ground block                                                               | columns, rows, optional stud |
-| `FuseBlock`     | A fuse block with one or two input studs, as a common or split bus                          | positions, dual input, split |
-| `Honeywell`     | A Honeywell TL toggle switch (SPST, SPDT, DPST or DPDT, 15 A)                               | part number                  |
-| `LemHoS`        | A LEM HO-S open-loop Hall effect current sensor                                             | part number                  |
-| `Switch`        | A generic switch                                                                            | poles, throw, momentary      |
+| Template       | What it makes                                                                     | You enter                    |
+| -------------- | --------------------------------------------------------------------------------- | ---------------------------- |
+| `Connector`    | A Deutsch connector with male and female sides                                    | number of pins, description  |
+| `Contura`      | A Carling Contura V-series rocker switch, drawn from its circuit and illumination | part number                  |
+| `ForestGround` | A forest-of-tabs ground block                                                     | columns, rows, optional stud |
+| `FuseBlock`    | A fuse block with one or two input studs, as a common or split bus                | positions, dual input, split |
+| `Honeywell`    | A Honeywell TL toggle switch (SPST, SPDT, DPST or DPDT, 15 A)                     | part number                  |
+| `LemHoS`       | A LEM HO-S open-loop Hall effect current sensor                                   | part number                  |
+| `Switch`       | A generic switch                                                                  | poles, throw, momentary      |
 
 ## Devices
 
 ### Power and charging
 
-| Device          | Description                                                               |
-| --------------- | ------------------------------------------------------------------------- |
-| `BCAlternator`  | Alternator with a B+ output stud and a field terminal                     |
-| `BCRegulator`   | B&C LR3D-14 14 V external alternator voltage regulator                    |
-| `MZ30Regulator` | Monkworkz MZ-30L generator and regulator, combined                        |
-| `EarthX`        | EarthX battery                                                            |
-| `Contactor`     | 500 A 12 V SPST-NO sealed contactor, M8 studs, dual coil with suppression |
+| Device          | Description                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| `BCAlternator`  | Alternator with a B+ output stud and a field terminal                                            |
+| `BCRegulator`   | B&C LR3D-14 14 V external alternator voltage regulator                                           |
+| `MZ30Regulator` | Monkworkz MZ-30L generator and regulator, combined                                               |
+| `EarthX`        | EarthX battery                                                                                   |
+| `Contactor`     | 500 A 12 V SPST-NO sealed contactor, M8 studs, dual coil with suppression                        |
+| `Bussmann37702` | Eaton Bussmann 37702-1AN0025 power relay module: 70 A, 12 V, stud outputs, sealed coil connector |
 
 ### Garmin
 
