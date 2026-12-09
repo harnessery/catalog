@@ -17,12 +17,12 @@
   // A side is drawn when its pins are given (hidden or removed sides are not).
   const maleVisible = $derived(Object.hasOwn(device.pins, 'male.1'));
   const femaleVisible = $derived(Object.hasOwn(device.pins, 'female.1'));
-  const bothVisible = $derived(maleVisible && femaleVisible);
   const totalHeight = $derived(pinCount * 10);
   const halfHeight = $derived(totalHeight / 2);
 
-  const areaX = $derived(maleVisible ? -22 : 0);
-  const areaWidth = $derived(bothVisible ? 44 : maleVisible || femaleVisible ? 22 : 0);
+  // The male pin is at x=-12, the female pin at x=10 (see the lines below).
+  const areaX = $derived(maleVisible ? -14 : 0);
+  const areaWidth = $derived((maleVisible ? 14 : 0) + (femaleVisible ? 12 : 0));
 
   /**
    * Row order as male pin suffixes. The male side is the connector's canonical
@@ -59,30 +59,30 @@
   {#if maleVisible}
     <!-- Male pin dot -->
     <circle
-      cx={-20}
+      cx={-12}
       cy={y}
       r={1}
       class="transparent"
       data-pin-id={`male.${suffix}`}
       data-pin-dir="left"
     />
-    <!-- Male line with a right-pointing arrowhead (-->). The line's pin half
-         continues the wire (its color and thickness); the other half belongs
-         to the arrow. -->
+    <!-- Male line with a right-pointing arrowhead. The line's pin part
+         continues the wire (its color and thickness); the rest belongs to the
+         arrow. -->
     <line
-      x1={-20}
+      x1={-12}
       y1={y}
-      x2={-10}
+      x2={-7}
       y2={y}
       class="selection wire-thickness tag-color"
       data-connected-pin-id={`male.${suffix}`}
     />
-    <path d="M-10,{y} H-1 M-4,{y - 2} l3,2 l-3,2" />
+    <path d="M-7,{y} H-1 M-4,{y - 2} l3,2 l-3,2" />
     <!-- Pin number -->
     <UprightText
       class="pin"
-      x0={-22}
-      x180={-22}
+      x0={-14}
+      x180={-14}
       y0={y - 3}
       y180={y + 3}
       text-anchor="end"
@@ -93,19 +93,21 @@
   {/if}
 
   {#if femaleVisible}
-    <!-- Female line with arrow opening (>--), split as the male line. -->
+    <!-- Female line with arrow opening (>--), split as the male line. Its
+         black part is shorter than the male's: the opening's outward fins make
+         a line look longer (Müller-Lyer), the arrowhead's inward fins shorter. -->
     <line
-      x1={10}
+      x1={5}
       y1={y}
-      x2={20}
+      x2={10}
       y2={y}
       class="selection wire-thickness tag-color"
       data-connected-pin-id={`female.${suffix}`}
     />
-    <path d="M1,{y} H10 M-2,{y - 2} l3,2 l-3,2" />
+    <path d="M1,{y} H5 M-2,{y - 2} l3,2 l-3,2" />
     <!-- Female pin dot -->
     <circle
-      cx={20}
+      cx={10}
       cy={y}
       r={1}
       class="transparent"
@@ -115,8 +117,8 @@
     <!-- Pin number -->
     <UprightText
       class="pin"
-      x0={22}
-      x180={22}
+      x0={12}
+      x180={12}
       y0={y - 3}
       y180={y + 3}
       text-anchor="start"
