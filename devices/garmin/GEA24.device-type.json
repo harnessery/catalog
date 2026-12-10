@@ -623,7 +623,7 @@
     },
     "J244.50": {
       "signal": "GP +12V",
-      "hideGroup": "power",
+      "hideGroup": "gp power +12v",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.SHELL": {
