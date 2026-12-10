@@ -5,83 +5,81 @@
   "pins": {
     "J281.1": {
       "signal": "CAN HI",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.2": {
       "signal": "CAN LO",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.3": {
       "signal": "CAN TERMINATE 1",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.4": {
       "signal": "CAN TERMINATE 2",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.5": {
       "signal": "ID STRAP 1",
-      "hideGroup": "id strap",
+      "groups": ["id strap"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.6": {
       "signal": "ID STRAP 2",
-      "hideGroup": "id strap",
+      "groups": ["id strap"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.7": {
       "signal": ["ID STRAP 3", "RS-232 TX (ROLL SERVO ONLY)"],
-      "hideGroup": "id strap",
+      "groups": ["id strap"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.8": {
       "signal": ["ID STRAP 4", "RS-232 RX (ROLL SERVO ONLY)"],
-      "hideGroup": "id strap",
+      "groups": ["id strap"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.9": {
       "signal": "AIRCRAFT GROUND",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.10": {
       "signal": "AIRCRAFT POWER",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.11": {
       "signal": "TRIM IN 1",
-      "hideGroup": "trim",
+      "groups": ["trim"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.12": {
       "signal": "TRIM IN 2",
-      "hideGroup": "trim",
+      "groups": ["trim"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.13": {
       "signal": "TRIM OUT 1",
-      "hideGroup": "trim",
+      "groups": ["trim"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.14": {
       "signal": "TRIM OUT 2",
-      "hideGroup": "trim",
+      "groups": ["trim"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.15": {
       "signal": "AP DISCONNECT",
-      "hideGroup": "ap disconnect",
       "termination": "crimp contact (D-sub #20)"
     },
     "J281.SHELL": {
       "signal": "BACKSHELL",
       "portal": "Backshell",
-      "hideGroup": "J281 backshell",
       "termination": "screw"
     }
   },
@@ -108,5 +106,6 @@
     }
   ],
   "symbol": "Device",
+  "pinsHideable": true,
   "pinOrderable": true
 }

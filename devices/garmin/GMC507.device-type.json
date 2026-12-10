@@ -5,83 +5,80 @@
   "pins": {
     "J5701.1": {
       "signal": "UNIT ID 1",
-      "hideGroup": "unit id",
+      "groups": ["unit id"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.2": {
       "signal": "UNIT ID 2",
-      "hideGroup": "unit id",
+      "groups": ["unit id"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.3": {
       "signal": "CAN HI",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.4": {
       "signal": "CAN LO",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.5": {
       "signal": "RESERVED",
-      "hideGroup": "reserved",
+      "groups": ["reserved"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.6": {
       "signal": "CAN TERMINATE 2",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.7": {
       "signal": "AIRCRAFT POWER 1",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.8": {
       "signal": "CAN TERMINATE 1",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.9": {
       "signal": "AIRCRAFT POWER 2",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.10": {
       "signal": "TO/GA DISCRETE IN",
-      "hideGroup": "to/ga",
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.11": {
       "signal": "LIGHTING BUS HI",
-      "hideGroup": "lighting",
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.12": {
       "signal": "RESERVED",
-      "hideGroup": "reserved",
+      "groups": ["reserved"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.13": {
       "signal": "RESERVED",
-      "hideGroup": "reserved",
+      "groups": ["reserved"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.14": {
       "signal": "RESERVED",
-      "hideGroup": "reserved",
+      "groups": ["reserved"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.15": {
       "signal": "POWER GROUND",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #22)"
     },
     "J5701.SHELL": {
       "signal": "BACKSHELL",
       "portal": "Backshell",
-      "hideGroup": "J5701 backshell",
       "termination": "screw"
     }
   },
@@ -100,5 +97,6 @@
     }
   ],
   "symbol": "Device",
+  "pinsHideable": true,
   "pinOrderable": true
 }

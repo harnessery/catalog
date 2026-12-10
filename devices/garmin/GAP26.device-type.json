@@ -5,20 +5,20 @@
   "pins": {
     "BLUE": {
       "signal": "PITOT TEMP",
-      "hideGroup": "pitot temp",
       "termination": "wire"
     },
     "RED": {
       "signal": "+12V POWER",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "wire"
     },
     "BLACK": {
       "signal": "GROUND",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "wire"
     }
   },
   "symbol": "Device",
+  "pinsHideable": true,
   "pinOrderable": true
 }

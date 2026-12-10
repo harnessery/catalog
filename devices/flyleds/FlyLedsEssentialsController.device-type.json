@@ -8,80 +8,81 @@
   "pins": {
     "1": {
       "signal": "GROUND",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "2": {
       "signal": "LEFT SHIELD",
-      "hideGroup": "left",
+      "groups": ["left"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "3": {
       "signal": "LEFT STROBE-",
-      "hideGroup": "left",
+      "groups": ["left"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "4": {
       "signal": "LEFT POSN+",
-      "hideGroup": "left",
+      "groups": ["left"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "5": {
       "signal": "POSN +12V",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "6": {
       "signal": "RIGHT STROBE-",
-      "hideGroup": "right",
+      "groups": ["right"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "7": {
       "signal": "TAIL SHIELD",
-      "hideGroup": "tail",
+      "groups": ["tail"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "8": {
       "signal": "TAIL-",
-      "hideGroup": "tail",
+      "groups": ["tail"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "9": {
       "signal": "FLOOD+",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "10": {
       "signal": "STROBE +12V",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "11": {
       "signal": "LEFT STROBE+",
-      "hideGroup": "left",
+      "groups": ["left"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "12": {
       "signal": "RIGHT STROBE+",
-      "hideGroup": "right",
+      "groups": ["right"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "13": {
       "signal": "RIGHT POSN+",
-      "hideGroup": "right",
+      "groups": ["right"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "14": {
       "signal": "RIGHT SHIELD",
-      "hideGroup": "right",
+      "groups": ["right"],
       "termination": "crimp contact (D-sub 15-pin)"
     },
     "15": {
       "signal": "TAIL+",
-      "hideGroup": "tail",
+      "groups": ["tail"],
       "termination": "crimp contact (D-sub 15-pin)"
     }
   },
   "symbol": "Device",
+  "pinsHideable": true,
   "pinOrderable": true
 }
