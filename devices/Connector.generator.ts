@@ -41,15 +41,18 @@ export function generateDeviceType({
   const allPins: Record<string, DeviceTypePinInfo> = {};
   const transfers: { from: string; to: string; rule: { type: 'passthrough' } }[] = [];
 
+  // Every pin hides on its own (the symbol closes up over the rows left
+  // out). A side is the shortcut group the editor derives for each connector;
+  // `pin N` is the shortcut for a position, both its male and female pins.
   for (let i = 1; i <= pinCount; i++) {
     allPins[`male.${i}`] = {
       signal: String(i),
-      hideGroup: 'male',
+      groups: [`pin ${i}`],
       termination: 'crimp contact',
     };
     allPins[`female.${i}`] = {
       signal: String(i),
-      hideGroup: 'female',
+      groups: [`pin ${i}`],
       termination: 'crimp contact',
     };
     transfers.push({ from: `male.${i}`, to: `female.${i}`, rule: { type: 'passthrough' } });
@@ -86,6 +89,7 @@ export function generateDeviceType({
       $schema: DEVICE_TYPE_SCHEMA_V1,
       description: description ?? `${pinCount}-pin Deutsch connector`,
       symbol: 'Connector',
+      pinsHideable: true,
       pinOrderable: true,
       attributes,
       pins: allPins,

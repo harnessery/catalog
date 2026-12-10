@@ -5,409 +5,404 @@
   "pins": {
     "J3251.1": {
       "signal": "ALT ENCODER/CONFIG MODULE CLOCK",
-      "hideGroup": "config module",
+      "groups": ["config module"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.2": {
       "signal": "USB DATA HI",
-      "hideGroup": "usb",
+      "groups": ["usb"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.3": {
       "signal": "TEMP PROBE IN",
-      "hideGroup": "temp probe",
+      "groups": ["temp probe"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.4": {
       "signal": "TIME MARK A",
-      "hideGroup": "time mark",
+      "groups": ["time mark"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.5": {
       "signal": "ARINC 429 OUT 1A",
-      "hideGroup": "arinc 429",
+      "groups": ["arinc 429"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.6": {
       "signal": "ARINC 429 OUT 1B",
-      "hideGroup": "arinc 429",
+      "groups": ["arinc 429"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.7": {
       "signal": "RS-232 TX 3",
-      "hideGroup": "rs-232 3",
+      "groups": ["rs-232 3"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.8": {
       "signal": "RS-232 TX 2",
-      "hideGroup": "rs-232 2",
+      "groups": ["rs-232 2"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.9": {
       "signal": "RS-232 TX 1",
-      "hideGroup": "rs-232 1",
+      "groups": ["rs-232 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.10": {
       "signal": "ALTITUDE A1",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.11": {
       "signal": "ALTITUDE B1",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.12": {
       "signal": "ALTITUDE C1",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.13": {
       "signal": "ALTITUDE D4",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.14": {
       "signal": "EXTERNAL STANDBY SELECT",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.15": {
       "signal": "CONFIGURABLE DISCRETE 1",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.16": {
       "signal": "CONFIGURABLE DISCRETE 2",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.17": {
       "signal": "XPDR FAIL 1",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.18": {
       "signal": "EXTERNAL SUPPRESSION",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.19": {
       "signal": "LIGHTING BUS HI",
-      "hideGroup": "lighting",
+      "groups": ["lighting"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.20": {
       "signal": "AIRCRAFT GROUND",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.21": {
       "signal": "AIRCRAFT POWER 1",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.22": {
       "signal": "ALT ENCODER/CONFIG MODULE DATA",
-      "hideGroup": "config module",
+      "groups": ["config module"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.23": {
       "signal": "ALT ENCODER/CONFIG MODULE GND",
-      "hideGroup": "config module",
+      "groups": ["config module"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.24": {
       "signal": "USB DATA LO",
-      "hideGroup": "usb",
+      "groups": ["usb"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.25": {
       "signal": "TEMP PROBE OUT",
-      "hideGroup": "temp probe",
+      "groups": ["temp probe"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.26": {
       "signal": "TIME MARK B",
-      "hideGroup": "time mark",
+      "groups": ["time mark"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.27": {
       "signal": "ARINC 429 IN 1A",
-      "hideGroup": "arinc 429",
+      "groups": ["arinc 429"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.28": {
       "signal": "ARINC 429 IN 1B",
-      "hideGroup": "arinc 429",
+      "groups": ["arinc 429"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.29": {
       "signal": "RS-232 RX 3",
-      "hideGroup": "rs-232 3",
+      "groups": ["rs-232 3"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.30": {
       "signal": "RS-232 RX 2",
-      "hideGroup": "rs-232 2",
+      "groups": ["rs-232 2"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.31": {
       "signal": "RS-232 RX 1",
-      "hideGroup": "rs-232 1",
+      "groups": ["rs-232 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.32": {
       "signal": "ALTITUDE A2",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.33": {
       "signal": "ALTITUDE B2",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.34": {
       "signal": "ALTITUDE C2",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.35": {
       "signal": "RESERVED",
-      "hideGroup": "reserved",
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.36": {
       "signal": "EXTERNAL IDENT SELECT",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.37": {
       "signal": "AUDIO INHIBIT 2",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.38": {
       "signal": "POWER CONTROL",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.39": {
       "signal": "SWITCHED POWER OUT",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.40": {
       "signal": "LIGHTING BUS LO",
-      "hideGroup": "lighting",
+      "groups": ["lighting"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.41": {
       "signal": "AIRCRAFT GROUND",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.42": {
       "signal": "AIRCRAFT POWER 1",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.43": {
       "signal": "ALT ENCODER/CONFIG MODULE POWER",
-      "hideGroup": "config module",
+      "groups": ["config module"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.44": {
       "signal": "USB VBUS POWER",
-      "hideGroup": "usb",
+      "groups": ["usb"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.45": {
       "signal": "USB GND",
-      "hideGroup": "usb",
+      "groups": ["usb"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.46": {
       "signal": "AUDIO OUT HI",
-      "hideGroup": "audio out",
+      "groups": ["audio out"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.47": {
       "signal": "AUDIO OUT LO",
-      "hideGroup": "audio out",
+      "groups": ["audio out"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.48": {
       "signal": "ARINC 429 IN 2A",
-      "hideGroup": "arinc 429",
+      "groups": ["arinc 429"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.49": {
       "signal": "ARINC 429 IN 2B",
-      "hideGroup": "arinc 429",
+      "groups": ["arinc 429"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.50": {
       "signal": "RS-232 GND 3",
-      "hideGroup": "rs-232 3",
+      "groups": ["rs-232 3"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.51": {
       "signal": "RS-232 GND 2",
-      "hideGroup": "rs-232 2",
+      "groups": ["rs-232 2"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.52": {
       "signal": "RS-232 GND 1",
-      "hideGroup": "rs-232 1",
+      "groups": ["rs-232 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.53": {
       "signal": "ALTITUDE A4",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.54": {
       "signal": "ALTITUDE B4",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.55": {
       "signal": "ALTITUDE C4",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.56": {
       "signal": "ALTITUDE GROUND",
-      "hideGroup": "altitude encoder",
+      "groups": ["altitude encoder"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.57": {
       "signal": "SQUAT SWITCH",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.58": {
       "signal": "AIR DATA SELECT",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.59": {
       "signal": "POWER CONFIG",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.60": {
       "signal": "GPS KEEP ALIVE",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.61": {
       "signal": "AIRCRAFT POWER 2",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.62": {
       "signal": "AIRCRAFT POWER 2",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3251.SHELL": {
       "signal": "BACKSHELL",
       "portal": "Backshell",
-      "hideGroup": "J3251 backshell",
       "termination": "screw"
     },
     "J3252.1": {
       "signal": "ETHERNET OUT 1B",
-      "hideGroup": "ethernet 1",
+      "groups": ["ethernet 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.2": {
       "signal": "ETHERNET IN 1B",
-      "hideGroup": "ethernet 1",
+      "groups": ["ethernet 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.3": {
       "signal": "ETHERNET OUT 2B",
-      "hideGroup": "ethernet 2",
+      "groups": ["ethernet 2"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.4": {
       "signal": "ETHERNET IN 2B",
-      "hideGroup": "ethernet 2",
+      "groups": ["ethernet 2"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.5": {
       "signal": "RS-232 TX 4",
-      "hideGroup": "rs-232 4",
+      "groups": ["rs-232 4"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.6": {
       "signal": "ETHERNET OUT 1A",
-      "hideGroup": "ethernet 1",
+      "groups": ["ethernet 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.7": {
       "signal": "ETHERNET IN 1A",
-      "hideGroup": "ethernet 1",
+      "groups": ["ethernet 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.8": {
       "signal": "ETHERNET OUT 2A",
-      "hideGroup": "ethernet 2",
+      "groups": ["ethernet 2"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.9": {
       "signal": "ETHERNET IN 2A",
-      "hideGroup": "ethernet 2",
+      "groups": ["ethernet 2"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.10": {
       "signal": "RS-232 RX 4",
-      "hideGroup": "rs-232 4",
+      "groups": ["rs-232 4"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.11": {
       "signal": "RS-422 A",
-      "hideGroup": "rs-422",
+      "groups": ["rs-422"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.12": {
       "signal": "RS-422 B",
-      "hideGroup": "rs-422",
+      "groups": ["rs-422"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.13": {
       "signal": "CONFIGURABLE DISCRETE 11",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.14": {
       "signal": "CONFIGURABLE DISCRETE 12",
-      "hideGroup": "discrete",
+      "groups": ["discrete"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.15": {
       "signal": "RS-232 GND 4",
-      "hideGroup": "rs-232 4",
+      "groups": ["rs-232 4"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J3252.SHELL": {
       "signal": "BACKSHELL",
       "portal": "Backshell",
-      "hideGroup": "J3252 backshell",
       "termination": "screw"
     },
     "XPDR.ANT": {
       "signal": "TRANSPONDER ANTENNA",
-      "hideGroup": "transponder antenna",
       "termination": "BNC coax connector"
     },
     "GPS.ANT": {
       "signal": "GPS ANTENNA",
-      "hideGroup": "gps antenna",
       "termination": "TNC coax connector"
     }
   },
@@ -461,5 +456,6 @@
     }
   ],
   "symbol": "Device",
+  "pinsHideable": true,
   "pinOrderable": true
 }

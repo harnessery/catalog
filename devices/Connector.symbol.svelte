@@ -14,49 +14,71 @@
   } = $props();
 
   const pinCount = $derived(Number(device.attributes.pinCount ?? 0));
-  // A side is drawn when its pins are given (hidden or removed sides are not).
-  const maleVisible = $derived(Object.hasOwn(device.pins, 'male.1'));
-  const femaleVisible = $derived(Object.hasOwn(device.pins, 'female.1'));
-  const totalHeight = $derived(pinCount * 10);
-  const halfHeight = $derived(totalHeight / 2);
-
-  // The male pin is at x=-12, the female pin at x=10 (see the lines below).
-  const areaX = $derived(maleVisible ? -14 : 0);
-  const areaWidth = $derived((maleVisible ? 14 : 0) + (femaleVisible ? 12 : 0));
 
   /**
-   * Row order as male pin suffixes. The male side is the connector's canonical
-   * pinout; the female side mirrors it, so the rows are derived from the male
-   * pins' position in the effective order. Without an explicit `pinOrder` the
-   * natural 1..N sequence is used.
+   * Position order as pin suffixes. The male side is the connector's canonical
+   * pinout; the female side mirrors it (male.N pairs with female.N), so the
+   * positions follow the male pins' place in the effective order, then any
+   * female pin whose male pin the order lacks (a removed male side). Without
+   * an explicit `pinOrder` the natural 1..N sequence is used.
    */
-  const maleOrder = $derived.by(() => {
+  const positionOrder = $derived.by(() => {
     if (!pinOrder) {
       return Array.from({ length: pinCount }, (_, idx) => idx + 1);
     }
     const suffixes: number[] = [];
-    for (const pinId of pinOrder) {
-      const match = /^male\.(\d+)$/.exec(pinId);
-      if (match) {
-        suffixes.push(Number(match[1]));
+    for (const side of ['male', 'female']) {
+      for (const pinId of pinOrder) {
+        const match = /^(male|female)\.(\d+)$/.exec(pinId);
+        if (match?.[1] === side && !suffixes.includes(Number(match[2]))) {
+          suffixes.push(Number(match[2]));
+        }
       }
     }
     return suffixes;
   });
+
+  /**
+   * The rows drawn: one per position with a pin given (hidden and removed pins
+   * are not), the rows closing up over the positions left out. Each row draws
+   * the half of each side whose pin is given.
+   */
+  const rows = $derived(
+    positionOrder
+      .map((suffix) => ({
+        suffix,
+        male: Object.hasOwn(device.pins, `male.${suffix}`),
+        female: Object.hasOwn(device.pins, `female.${suffix}`),
+      }))
+      .filter((row) => row.male || row.female),
+  );
+
+  const totalHeight = $derived(rows.length * 10);
+  const halfHeight = $derived(totalHeight / 2);
+
+  // A side's half of the footprint is there when a pin of that side is drawn
+  // (both halves when none is, so the footprint keeps a width).
+  const maleDrawn = $derived(rows.some((row) => row.male));
+  const femaleDrawn = $derived(rows.some((row) => row.female));
+  const maleArea = $derived(maleDrawn || !femaleDrawn);
+  const femaleArea = $derived(femaleDrawn || !maleDrawn);
+  // The male pin is at x=-12, the female pin at x=10 (see the lines below).
+  const areaX = $derived(maleArea ? -14 : 0);
+  const areaWidth = $derived((maleArea ? 14 : 0) + (femaleArea ? 12 : 0));
 </script>
 
 <!-- Footprint for selections -->
 <rect x={areaX} y={-halfHeight - 10} width={areaWidth} height={totalHeight + 20} class="area" />
 
 <!-- Pins and connections -->
-{#each maleOrder as suffix, idx (suffix)}
-  {@const y = (2 * idx - maleOrder.length + 1) * 5}
+{#each rows as { suffix, male, female }, idx (suffix)}
+  {@const y = (2 * idx - rows.length + 1) * 5}
   {@const signal =
     device.pins[`male.${suffix}`]?.signal ??
     device.pins[`female.${suffix}`]?.signal ??
     String(suffix)}
 
-  {#if maleVisible}
+  {#if male}
     <!-- Male pin dot -->
     <circle
       cx={-12}
@@ -92,7 +114,7 @@
     </UprightText>
   {/if}
 
-  {#if femaleVisible}
+  {#if female}
     <!-- Female line with arrow opening (>--), split as the male line. Its
          black part is shorter than the male's: the opening's outward fins make
          a line look longer (Müller-Lyer), the arrowhead's inward fins shorter. -->

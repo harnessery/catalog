@@ -5,134 +5,132 @@
   "pins": {
     "J251.1": {
       "signal": "CAN HI",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J251.2": {
       "signal": "CAN LO",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J251.3": {
       "signal": "RESERVED",
-      "hideGroup": "reserved",
+      "groups": ["reserved"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J251.4": {
       "signal": "RS-232 RX 1",
-      "hideGroup": "rs-232 1",
+      "groups": ["rs-232 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J251.5": {
       "signal": "RS-232 TX 1",
-      "hideGroup": "rs-232 1",
+      "groups": ["rs-232 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J251.6": {
       "signal": "POWER GROUND",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J251.7": {
       "signal": "AIRCRAFT POWER 1",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J251.8": {
       "signal": "AIRCRAFT POWER 2",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J251.9": {
       "signal": "RS-232 GROUND 1",
-      "hideGroup": "rs-232 1",
+      "groups": ["rs-232 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J251.SHELL": {
       "signal": "BACKSHELL",
       "portal": "Backshell",
-      "hideGroup": "J251 backshell",
       "termination": "screw"
     },
     "J252.1": {
       "signal": "OAT POWER",
-      "hideGroup": "oat",
+      "groups": ["oat"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.2": {
       "signal": "OAT HIGH",
-      "hideGroup": "oat",
+      "groups": ["oat"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.3": {
       "signal": "OAT LOW",
-      "hideGroup": "oat",
+      "groups": ["oat"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.4": {
       "signal": "UNIT ID 1 GROUND",
-      "hideGroup": "unit id",
+      "groups": ["unit id"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.5": {
       "signal": "UNIT ID 1",
-      "hideGroup": "unit id",
+      "groups": ["unit id"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.6": {
       "signal": "+12V MAGNETOMETER POWER",
-      "hideGroup": "magnetometer",
+      "groups": ["magnetometer"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.7": {
       "signal": "MAGNETOMETER GROUND",
-      "hideGroup": "magnetometer",
+      "groups": ["magnetometer"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.8": {
       "signal": "RESERVED",
-      "hideGroup": "reserved",
+      "groups": ["reserved"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.9": {
       "signal": "RS-232 TX 3",
-      "hideGroup": "rs-232 3",
+      "groups": ["rs-232 3"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.10": {
       "signal": "RS-232 RX 3",
-      "hideGroup": "rs-232 3",
+      "groups": ["rs-232 3"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.11": {
       "signal": "RS-232 GROUND 3",
-      "hideGroup": "rs-232 3",
+      "groups": ["rs-232 3"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.12": {
       "signal": "RS-485 RX A",
-      "hideGroup": "rs-485",
+      "groups": ["rs-485"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.13": {
       "signal": "RS-485 RX B",
-      "hideGroup": "rs-485",
+      "groups": ["rs-485"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.14": {
       "signal": "RS-232 GROUND 2",
-      "hideGroup": "rs-232 2",
+      "groups": ["rs-232 2"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.15": {
       "signal": "RS-232 TX 2",
-      "hideGroup": "rs-232 2",
+      "groups": ["rs-232 2"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J252.SHELL": {
       "signal": "BACKSHELL",
       "portal": "Backshell",
-      "hideGroup": "J252 backshell",
       "termination": "screw"
     }
   },
@@ -177,5 +175,6 @@
     }
   ],
   "symbol": "Device",
+  "pinsHideable": true,
   "pinOrderable": true
 }

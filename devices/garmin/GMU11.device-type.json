@@ -5,53 +5,52 @@
   "pins": {
     "J111.1": {
       "signal": "CAN HI",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J111.2": {
       "signal": "CAN LO",
-      "hideGroup": "can",
+      "groups": ["can"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J111.3": {
       "signal": "UNIT ID",
-      "hideGroup": "unit id",
+      "groups": ["unit id"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J111.4": {
       "signal": "RS-232 RX 1",
-      "hideGroup": "rs-232 1",
+      "groups": ["rs-232 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J111.5": {
       "signal": "RS-232 TX 1",
-      "hideGroup": "rs-232 1",
+      "groups": ["rs-232 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J111.6": {
       "signal": "SIGNAL GROUND",
-      "hideGroup": "unit id",
+      "groups": ["unit id"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J111.7": {
       "signal": "AIRCRAFT POWER 1",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J111.8": {
       "signal": "AIRCRAFT POWER 2",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J111.9": {
       "signal": "POWER GROUND",
-      "hideGroup": "power",
+      "groups": ["power"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J111.SHELL": {
       "signal": "BACKSHELL",
       "portal": "Backshell",
-      "hideGroup": "J111 backshell",
       "termination": "screw"
     }
   },
@@ -78,5 +77,6 @@
     }
   ],
   "symbol": "Device",
+  "pinsHideable": true,
   "pinOrderable": true
 }

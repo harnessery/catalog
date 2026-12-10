@@ -18,12 +18,12 @@
     "OAT.SHELL": {
       "signal": "BACKSHELL",
       "termination": "wire",
-      "hideGroup": "backshell",
       "portal": "Backshell"
     }
   },
   "connectors": {
     "OAT": {}
   },
-  "symbol": "Device"
+  "symbol": "Device",
+  "pinsHideable": true
 }
