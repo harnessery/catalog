@@ -59,7 +59,6 @@
   });
 
   const pitch = 10;
-  const bodyPad = 10;
   const gap = 10;
   const connectorWidth = 6;
   // A connector's shell pin drops this far below the connector rect before
@@ -117,8 +116,14 @@
     ),
   );
 
-  // regular pin section height
-  const regularHeight = $derived(pins.length > 0 ? (pins.length - 1) * pitch + bodyPad * 2 : 0);
+  // Regular pin section height: a pitch-high slot per pin, the pin at its
+  // middle (as in a connector band), and, before a connector, half a pitch
+  // more for the connector's name.
+  const regularHeight = $derived(
+    pins.length > 0
+      ? pins.length * pitch + (Object.keys(connectors).length > 0 ? pitch / 2 : 0)
+      : 0,
+  );
 
   // per-connector band heights (connectors with a shell pin reserve room for
   // the shell lead). A connector whose only visible pin is its shell
@@ -146,36 +151,21 @@
     return height;
   });
 
-  // total body height
-  const totalHeight = $derived.by(() => {
-    let h = regularHeight;
-    h += connectorsHeight;
-    // minimum body height
-    if (h < 20) {
-      h = 20;
-    }
-    return h;
-  });
+  // total body height (an empty body is still a pitch high)
+  const bodyHeight = $derived(Math.max(regularHeight + connectorsHeight, pitch));
 
-  const halfH = $derived(totalHeight / 2);
+  // The body is centered on the origin, its top rounded down to a half pitch so
+  // every pin (at a slot's middle) lands on a half pitch: on the grid.
+  const bodyTop = $derived(-Math.floor(bodyHeight / pitch) * (pitch / 2));
+  const bodyBottom = $derived(bodyTop + bodyHeight);
   const halfW = $derived(bodyWidth / 2);
 
-  // The body ends half a pitch past a regular pin at its top or bottom (a
-  // connector band keeps its own room). Only the drawn body is trimmed: the
-  // pins keep their offsets from the origin, so they stay on the grid.
-  const regularTrim = pitch / 2;
-  const bodyTop = $derived(-halfH + (pins.length > 0 ? regularTrim : 0));
-  const bodyBottom = $derived(
-    halfH - (pins.length > 0 && Object.keys(connectors).length === 0 ? regularTrim : 0),
-  );
-  const bodyHeight = $derived(bodyBottom - bodyTop);
-
   // Regular pin positions
-  const regularStartY = $derived(-totalHeight / 2 + bodyPad);
+  const regularStartY = $derived(bodyTop + pitch / 2);
 
   // Connector start positions
   const connectorYOffsets = $derived.by(() => {
-    let y = -totalHeight / 2 + regularHeight;
+    let y = bodyTop + regularHeight;
     const offsets: number[] = [];
     for (const height of connectorHeights) {
       offsets.push(y);
