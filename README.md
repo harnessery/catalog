@@ -25,7 +25,6 @@ A template makes a device type from a few values you enter, such as a part numbe
 | --------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `BCAlternator`  | Alternator with a B+ output stud and a field terminal                                                                 |
 | `BCRegulator`   | B&C LR3D-14 14 V external alternator voltage regulator                                                                |
-| `MZ30Regulator` | Monkworkz MZ-30L generator and regulator, combined                                                                    |
 | `EarthX`        | EarthX battery                                                                                                        |
 | `Contactor`     | 500 A 12 V SPST-NO sealed contactor, M8 studs, dual coil with suppression                                             |
 | `Bussmann37701` | Eaton Bussmann 37701 power fuse module: two fused outputs, up to 60 A each, stud terminals                            |
