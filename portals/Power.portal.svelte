@@ -2,9 +2,7 @@
   import type { SymbolDevice } from '@harnessery/sdk';
   import { UprightText, textWidth } from '@harnessery/sdk';
 
-  // The name and pin text: 5px (`caption small`, `pin`); the rating: 6px bold
-  // (`caption strong`).
-  const smallFontSize = 5;
+  // The rating: 6px bold (`caption strong`).
   const ratingFontSize = 6;
   // The reference chip, sized as a pill's reference segment: 4.5px bold
   // monospace (`reference`), 2.5px padding each side, 10px minimum length;
@@ -13,12 +11,10 @@
   const referencePadding = 2.5;
   const minReferenceLength = 10;
   const chipHeight = 6;
-  // The space between the name and the chip.
-  const chipGap = 1.5;
-  // The name line's center, six units above the arrow tip (y=-9).
-  const nameY = -15;
-  // The pin and rating line's center, beside the stem below the arrowhead,
-  // three units either side of it.
+  // The chip's center, six units above the arrow tip (y=-9).
+  const chipY = -15;
+  // The rating's center, right of the stem below the arrowhead, three units
+  // from it.
   const stemTextY = -2.5;
   const stemTextX = 3;
 
@@ -29,14 +25,14 @@
   }: {
     device: SymbolDevice;
     portalPin?: string;
-    // Where the bus is drawn ("2·A3"): a tinted chip after its name. Absent →
-    // the name alone.
+    // Where the bus is drawn ("2·A3"): a tinted chip above the arrow. Absent →
+    // no chip.
     portalReference?: string;
   } = $props();
 
   const pinId = $derived(portalPin ?? '?');
-  // What the arrow leads to: the represented device (the bus or fuse block).
-  const name = $derived(device.label ?? '?');
+  // Compact: no name and no pin, only the rating and the chip; the chip leads
+  // to where the bus or fuse block is drawn.
 
   // The fuse rating of the fuse-block position this portal represents — the
   // represented device's per-pin override (e.g. a FuseBlock output
@@ -46,10 +42,7 @@
     return typeof rating === 'string' ? rating : undefined;
   });
 
-  // The name line (name, then the chip), centered on the arrow. The name is
-  // end-anchored against the chip, so a name in a fallback font only shifts
-  // the line, never overlaps the chip.
-  const nameWidth = $derived(textWidth(name, smallFontSize));
+  // The chip, centered on the arrow.
   const chipWidth = $derived(
     portalReference
       ? Math.max(
@@ -59,23 +52,19 @@
         )
       : 0,
   );
-  const lineWidth = $derived(nameWidth + (portalReference ? chipGap + chipWidth : 0));
-  const chipX = $derived(lineWidth / 2 - chipWidth);
-  const nameX = $derived(portalReference ? chipX - chipGap : 0);
+  const chipX = $derived(-chipWidth / 2);
 
   // Footprint for selections: the arrow (tip at y=-9, pin at the origin), the
-  // name line above it, the pin left of the stem and the rating right of it.
-  const minX = $derived(
-    Math.min(-4.5, -lineWidth / 2 - 1, -stemTextX - textWidth(pinId, smallFontSize) - 1),
-  );
+  // chip above it and the rating right of the stem.
+  const minX = $derived(Math.min(-4.5, chipX - 1));
   const maxX = $derived(
     Math.max(
       4.5,
-      lineWidth / 2 + 1,
+      -chipX + 1,
       rating ? stemTextX + textWidth(rating, ratingFontSize, { weight: 'bold' }) + 1 : 0,
     ),
   );
-  const top = nameY - chipHeight / 2 - 1;
+  const top = $derived(portalReference ? chipY - chipHeight / 2 - 1 : -10);
 </script>
 
 <rect x={minX} y={top} width={maxX - minX} height={-top} class="area" />
@@ -92,17 +81,6 @@
 
 <!-- Portals always render unrotated, so both poses of the upright text share
      their coordinates. -->
-<UprightText
-  class="caption small"
-  x0={nameX}
-  x180={nameX}
-  y0={nameY}
-  y180={nameY}
-  text-anchor={portalReference ? 'end' : 'middle'}
-  dominant-baseline="central"
->
-  {name}
-</UprightText>
 {#if portalReference}
   <!-- The reference chip: `data-portal-reference` tells the editor this
        symbol draws the reference (and makes it followable in View). The tint
@@ -110,7 +88,7 @@
   <g data-portal-reference={portalReference}>
     <rect
       x={chipX}
-      y={nameY - chipHeight / 2}
+      y={chipY - chipHeight / 2}
       width={chipWidth}
       height={chipHeight}
       rx={1.5}
@@ -120,7 +98,7 @@
     <text
       class="reference"
       x={chipX + chipWidth / 2}
-      y={nameY}
+      y={chipY}
       text-anchor="middle"
       dominant-baseline="central"
     >
@@ -129,18 +107,7 @@
   </g>
 {/if}
 
-<!-- The pin (the fuse position) left of the stem, the rating right of it. -->
-<UprightText
-  class="pin"
-  x0={-stemTextX}
-  x180={-stemTextX}
-  y0={stemTextY}
-  y180={stemTextY}
-  text-anchor="end"
-  dominant-baseline="central"
->
-  {pinId}
-</UprightText>
+<!-- The rating (of the fuse position) right of the stem. -->
 {#if rating}
   <UprightText
     class="caption strong"
