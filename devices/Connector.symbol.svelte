@@ -73,10 +73,10 @@
 <!-- Pins and connections -->
 {#each rows as { suffix, male, female }, idx (suffix)}
   {@const y = (2 * idx - rows.length + 1) * 5}
-  {@const signal =
-    device.pins[`male.${suffix}`]?.signal ??
-    device.pins[`female.${suffix}`]?.signal ??
-    String(suffix)}
+  <!-- The signal name; a pin without one carries its number (the generator's
+       default), which the pin numbers already show. -->
+  {@const signal = device.pins[`male.${suffix}`]?.signal ?? device.pins[`female.${suffix}`]?.signal}
+  {@const named = signal !== undefined && signal !== '' && signal !== String(suffix)}
 
   {#if male}
     <!-- Male pin dot -->
@@ -150,10 +150,12 @@
     </UprightText>
   {/if}
 
-  <!-- Signal text -->
-  <UprightText class="pin small" x0={0} x180={0} y0={y - 3} y180={y + 3} text-anchor="middle">
-    {signal}
-  </UprightText>
+  {#if named}
+    <!-- Signal text -->
+    <UprightText class="pin small" x0={0} x180={0} y0={y - 3} y180={y + 3} text-anchor="middle">
+      {signal}
+    </UprightText>
+  {/if}
 {/each}
 
 <!-- Label -->
