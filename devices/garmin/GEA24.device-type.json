@@ -312,12 +312,12 @@
     },
     "J243.26": {
       "signal": "GP +5V 1",
-      "hideGroup": "gp power",
+      "hideGroup": "gp power 1",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.27": {
       "signal": "GP GND 1",
-      "hideGroup": "gp power",
+      "hideGroup": "gp power 1",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.28": {
@@ -493,7 +493,7 @@
     },
     "J244.24": {
       "signal": "GP +5V 2",
-      "hideGroup": "gp power",
+      "hideGroup": "gp power 2",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.25": {
@@ -503,12 +503,12 @@
     },
     "J244.26": {
       "signal": "GP GND 2",
-      "hideGroup": "gp power",
+      "hideGroup": "gp power 2",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.27": {
       "signal": "GP +5V 3",
-      "hideGroup": "gp power",
+      "hideGroup": "gp power 3",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.28": {
@@ -518,7 +518,7 @@
     },
     "J244.29": {
       "signal": "GP GND 3",
-      "hideGroup": "gp power",
+      "hideGroup": "gp power 3",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.30": {
