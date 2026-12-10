@@ -73,10 +73,8 @@
   const pinWidth = $derived(showPin ? textWidth(pinId, fontSize) : 0);
 
   // The text, upright whatever the pose: the chip past the bars, on the side
-  // they point to; the pin beside the wire. A free
-  // cap's wire comes in from above, so the pin sits left of it, above the
-  // origin; a glued cap's peer device lies behind the pin, so the pin sits
-  // beside the bars instead.
+  // they point to; the pin beside the bars, clear of the wire (a free cap's
+  // wire comes in from above, and may turn just above the cap).
   const layout = $derived.by(() => {
     const far = glyphLength + chipOffset;
     // The chip's left end and center.
@@ -89,9 +87,8 @@
             ? { left: glyphLength + chipGap + 1, y: 0 }
             : { left: -glyphLength - chipGap - 1 - chipWidth, y: 0 };
     const pinCenterY = glyphLength - glyphHalfWidth;
-    const pin = !glued
-      ? { x: -glyphHalfWidth, y: -4, anchor: 'end' as const }
-      : barsSide === 'down'
+    const pin =
+      barsSide === 'down'
         ? { x: -glyphHalfWidth - 1.5, y: pinCenterY, anchor: 'end' as const }
         : barsSide === 'up'
           ? { x: -glyphHalfWidth - 1.5, y: -pinCenterY, anchor: 'end' as const }

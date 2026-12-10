@@ -13,9 +13,9 @@
   const chipHeight = 6;
   // The chip's center, six units above the arrow tip (y=-9).
   const chipY = -15;
-  // The rating's center, right of the stem below the arrowhead, three units
-  // from it.
-  const stemTextY = -2.5;
+  // The rating's center, beside the arrowhead (y=-9 to -5), three units
+  // right of the stem.
+  const stemTextY = -6;
   const stemTextX = 3;
 
   let {
@@ -36,7 +36,7 @@
 
   // The fuse rating of the fuse-block position this portal represents — the
   // represented device's per-pin override (e.g. a FuseBlock output
-  // position). Shown bold right of the stem when the pin carries one.
+  // position). Shown bold beside the arrowhead when the pin carries one.
   const rating = $derived.by(() => {
     const rating = device.pins[portalPin ?? '']?.attributes.rating;
     return typeof rating === 'string' ? rating : undefined;
@@ -107,7 +107,7 @@
   </g>
 {/if}
 
-<!-- The rating (of the fuse position) right of the stem. -->
+<!-- The rating (of the fuse position) beside the arrowhead. -->
 {#if rating}
   <UprightText
     class="caption strong"
