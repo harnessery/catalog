@@ -282,32 +282,32 @@
     },
     "J243.20": {
       "signal": "FUEL XDCR GND 1",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel flow J243",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.21": {
       "signal": "FUEL RETURN",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel return J243",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.22": {
       "signal": "FUEL XDCR GND 2",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel return J243",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.23": {
       "signal": "FUEL FLOW",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel flow J243",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.24": {
       "signal": "FUEL XDCR +12V 1",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel flow J243",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.25": {
       "signal": "FUEL XDCR +12V 2",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel return J243",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.26": {
@@ -543,32 +543,32 @@
     },
     "J244.34": {
       "signal": "FUEL XDCR +12V 3",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel flow J244",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.35": {
       "signal": "FUEL XDCR +12V 4",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel return J244",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.36": {
       "signal": "FUEL FLOW",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel flow J244",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.37": {
       "signal": "FUEL RETURN",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel return J244",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.38": {
       "signal": "FUEL XDCR GND 3",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel flow J244",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.39": {
       "signal": "FUEL XDCR GND 4",
-      "hideGroup": "fuel flow",
+      "hideGroup": "fuel return J244",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.40": {
