@@ -2,7 +2,7 @@
   import type { PortalFacing, SymbolDevice } from '@harnessery/sdk';
   import { UprightText, textWidth } from '@harnessery/sdk';
 
-  // The name and pin text: 5px sans-serif (`caption small`, `pin`).
+  // The pin text: 5px sans-serif (`pin`).
   const fontSize = 5;
   // The reference chip, sized as a pill's reference segment: 4.5px bold
   // monospace (`reference`), 2.5px padding each side, 10px minimum length;
@@ -11,14 +11,14 @@
   const referencePadding = 2.5;
   const minReferenceLength = 10;
   const chipHeight = 6;
-  // The space between the name and the chip.
+  // The chip's distance from the glyph, beside a sideways glyph.
   const chipGap = 1.5;
   // The glyph's length from the pin to the last bar, and its half width.
   const glyphLength = 7.5;
   const glyphHalfWidth = 3;
-  // The name line's distance past the last bar, to its center (or near end,
+  // The chip's distance past the last bar, to its center (or near end,
   // beside a sideways glyph).
-  const nameOffset = 5.5;
+  const chipOffset = 5.5;
 
   let {
     device,
@@ -37,16 +37,17 @@
     side?: PortalFacing;
     // Whether the cap is glued onto the visible peer pin (no wire waypoints).
     glued?: boolean;
-    // Where the ground point is drawn ("2·D1"): a tinted chip after its name.
-    // Absent → the name alone.
+    // Where the ground point is drawn ("2·D1"): a tinted chip past the bars.
+    // Absent → no chip.
     portalReference?: string;
   } = $props();
 
   const SIDE_ANGLE = { right: 0, down: 90, left: 180, up: 270 } as const;
 
   const pinId = $derived(portalPin ?? '1');
-  // What the ground leads to: the ground point (the represented device).
-  const name = $derived(device.label ?? '?');
+  // No name: the glyph says ground. The pin number tells the tabs of a ground
+  // block apart; a single-pin ground has nothing to tell apart.
+  const showPin = $derived(Object.keys(device.pins).length > 1);
 
   // The way the bars point: down (the canonical pose, used whenever the cap
   // is free), or along the glued peer pin's intrinsic direction, away from
@@ -60,7 +61,6 @@
     return side === 0 ? -90 : side === 90 ? 0 : side === 180 ? 90 : 180;
   });
 
-  const nameWidth = $derived(textWidth(name, fontSize));
   const chipWidth = $derived(
     portalReference
       ? Math.max(
@@ -70,25 +70,24 @@
         )
       : 0,
   );
-  const lineWidth = $derived(nameWidth + (portalReference ? chipGap + chipWidth : 0));
-  const pinWidth = $derived(textWidth(pinId, fontSize));
+  const pinWidth = $derived(showPin ? textWidth(pinId, fontSize) : 0);
 
-  // The text, upright whatever the pose: the name line (name, then the chip)
-  // past the bars, on the side they point to; the pin beside the wire. A free
+  // The text, upright whatever the pose: the chip past the bars, on the side
+  // they point to; the pin beside the wire. A free
   // cap's wire comes in from above, so the pin sits left of it, above the
   // origin; a glued cap's peer device lies behind the pin, so the pin sits
   // beside the bars instead.
   const layout = $derived.by(() => {
-    const far = glyphLength + nameOffset;
-    // The name line's left end and center.
-    const line =
+    const far = glyphLength + chipOffset;
+    // The chip's left end and center.
+    const chip =
       barsSide === 'down'
-        ? { left: -lineWidth / 2, y: far }
+        ? { left: -chipWidth / 2, y: far }
         : barsSide === 'up'
-          ? { left: -lineWidth / 2, y: -far }
+          ? { left: -chipWidth / 2, y: -far }
           : barsSide === 'right'
             ? { left: glyphLength + chipGap + 1, y: 0 }
-            : { left: -glyphLength - chipGap - 1 - lineWidth, y: 0 };
+            : { left: -glyphLength - chipGap - 1 - chipWidth, y: 0 };
     const pinCenterY = glyphLength - glyphHalfWidth;
     const pin = !glued
       ? { x: -glyphHalfWidth, y: -4, anchor: 'end' as const }
@@ -101,21 +100,10 @@
             : { x: -pinCenterY, y: -glyphHalfWidth - 3, anchor: 'middle' as const };
     const pinLeft =
       pin.anchor === 'end' ? pin.x - pinWidth : pin.anchor === 'middle' ? pin.x - pinWidth / 2 : 0;
-    const chipX = line.left + lineWidth - chipWidth;
-    // The name is anchored at its end by the glyph (beside a sideways glyph)
-    // or by the chip, so a misestimated width never runs into either.
-    const nameText =
-      barsSide === 'right'
-        ? { x: line.left, anchor: 'start' as const }
-        : portalReference
-          ? { x: chipX - chipGap, anchor: 'end' as const }
-          : barsSide === 'left'
-            ? { x: line.left + lineWidth, anchor: 'end' as const }
-            : { x: 0, anchor: 'middle' as const };
-    return { line, pin, pinLeft, chipX, nameText };
+    return { chip, pin, pinLeft };
   });
 
-  // Footprint for selections: the glyph in its pose, the name line and the pin.
+  // Footprint for selections: the glyph in its pose, the chip and the pin.
   const footprint = $derived.by(() => {
     const vertical = barsSide === 'down' || barsSide === 'up';
     const sign = barsSide === 'down' || barsSide === 'right' ? 1 : -1;
@@ -133,11 +121,28 @@
           minY: -glyphHalfWidth,
           maxY: glyphHalfWidth,
         };
-    const { line, pin, pinLeft } = layout;
-    const minX = Math.min(glyph.minX, line.left, pinLeft) - 1;
-    const maxX = Math.max(glyph.maxX, line.left + lineWidth, pinLeft + pinWidth) + 1;
-    const minY = Math.min(glyph.minY, line.y - chipHeight / 2, pin.y - 2.5) - 1;
-    const maxY = Math.max(glyph.maxY, line.y + chipHeight / 2, pin.y + 2.5) + 1;
+    let minX = glyph.minX;
+    let maxX = glyph.maxX;
+    let minY = glyph.minY;
+    let maxY = glyph.maxY;
+    if (portalReference) {
+      const { chip } = layout;
+      minX = Math.min(minX, chip.left);
+      maxX = Math.max(maxX, chip.left + chipWidth);
+      minY = Math.min(minY, chip.y - chipHeight / 2);
+      maxY = Math.max(maxY, chip.y + chipHeight / 2);
+    }
+    if (showPin) {
+      const { pin, pinLeft } = layout;
+      minX = Math.min(minX, pinLeft);
+      maxX = Math.max(maxX, pinLeft + pinWidth);
+      minY = Math.min(minY, pin.y - 2.5);
+      maxY = Math.max(maxY, pin.y + 2.5);
+    }
+    minX -= 1;
+    maxX += 1;
+    minY -= 1;
+    maxY += 1;
     return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
   });
 </script>
@@ -167,25 +172,14 @@
 
 <!-- Portals always render unrotated, so both poses of the upright text share
      their coordinates. -->
-<UprightText
-  class="caption small"
-  x0={layout.nameText.x}
-  x180={layout.nameText.x}
-  y0={layout.line.y}
-  y180={layout.line.y}
-  text-anchor={layout.nameText.anchor}
-  dominant-baseline="central"
->
-  {name}
-</UprightText>
 {#if portalReference}
   <!-- The reference chip: `data-portal-reference` tells the editor this
        symbol draws the reference (and makes it followable in View). The tint
        follows the wire's color (`data-connected-pin-id`). -->
   <g data-portal-reference={portalReference}>
     <rect
-      x={layout.chipX}
-      y={layout.line.y - chipHeight / 2}
+      x={layout.chip.left}
+      y={layout.chip.y - chipHeight / 2}
       width={chipWidth}
       height={chipHeight}
       rx={1.5}
@@ -194,8 +188,8 @@
     />
     <text
       class="reference"
-      x={layout.chipX + chipWidth / 2}
-      y={layout.line.y}
+      x={layout.chip.left + chipWidth / 2}
+      y={layout.chip.y}
       text-anchor="middle"
       dominant-baseline="central"
     >
@@ -204,15 +198,17 @@
   </g>
 {/if}
 
-<!-- The pin (the tab number) -->
-<UprightText
-  class="pin"
-  x0={layout.pin.x}
-  x180={layout.pin.x}
-  y0={layout.pin.y}
-  y180={layout.pin.y}
-  text-anchor={layout.pin.anchor}
-  dominant-baseline="central"
->
-  {pinId}
-</UprightText>
+{#if showPin}
+  <!-- The pin (the tab number) -->
+  <UprightText
+    class="pin"
+    x0={layout.pin.x}
+    x180={layout.pin.x}
+    y0={layout.pin.y}
+    y180={layout.pin.y}
+    text-anchor={layout.pin.anchor}
+    dominant-baseline="central"
+  >
+    {pinId}
+  </UprightText>
+{/if}

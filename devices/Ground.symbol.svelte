@@ -11,10 +11,8 @@
   } = $props();
 
   const pinId = $derived(portalPin ?? '1');
-  // Ground device symbol: shows only the device label. The pin number is
-  // rendered only when this symbol is reused as a portal (portalPin set).
-  // The Ground portal symbol is a 50% smaller variant of this symbol.
-  const label = $derived(portalPin ? `${device.label ?? '?'}:${pinId}` : (device.label ?? '?'));
+  // Ground device symbol: shows only the device label, never its single pin.
+  const label = $derived(device.label ?? '?');
   const part = $derived(device.part);
 </script>
 
