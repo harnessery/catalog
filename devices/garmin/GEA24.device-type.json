@@ -352,12 +352,12 @@
     },
     "J243.34": {
       "signal": "SHUNT 2 LO",
-      "hideGroup": "shunt 2",
+      "hideGroup": "shunt 2 J243",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.35": {
       "signal": "SHUNT 2 HI",
-      "hideGroup": "shunt 2",
+      "hideGroup": "shunt 2 J243",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.36": {
@@ -498,7 +498,7 @@
     },
     "J244.25": {
       "signal": "VOLTS 1",
-      "hideGroup": "volts",
+      "hideGroup": "volts 1",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.26": {
@@ -513,7 +513,7 @@
     },
     "J244.28": {
       "signal": "VOLTS 2",
-      "hideGroup": "volts",
+      "hideGroup": "volts 2",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.29": {
@@ -603,12 +603,12 @@
     },
     "J244.46": {
       "signal": "SHUNT 2 HI",
-      "hideGroup": "shunt 2",
+      "hideGroup": "shunt 2 J244",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.47": {
       "signal": "SHUNT 2 LO",
-      "hideGroup": "shunt 2",
+      "hideGroup": "shunt 2 J244",
       "termination": "crimp contact (D-sub #20)"
     },
     "J244.48": {
