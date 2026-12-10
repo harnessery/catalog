@@ -60,6 +60,12 @@ A template makes a device type from a few values you enter, such as a part numbe
 | `FlyLedsBeacon`               | Tail or belly beacon                  |
 | `FlyLedsTail`                 | Tail light                            |
 
+### Engine
+
+| Device     | Description                                   |
+| ---------- | --------------------------------------------- |
+| `FuelPump` | Electric fuel pump, generic: +12 V and ground |
+
 ### Sensors and actuators
 
 | Device                                                                             | Description                                                                            |
