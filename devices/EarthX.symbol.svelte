@@ -16,11 +16,22 @@
 <line x1="-15" y1="3" x2="15" y2="3" class="thick selection" />
 <line x1="-7.5" y1="9" x2="7.5" y2="9" class="thick selection" />
 
+<!-- Each terminal lead: the half at the body is a short black lead at the
+     wire's gauge (untagged); the half at the pin continues the wire (its
+     color and thickness). -->
+<line
+  x1="0"
+  y1="-15.75"
+  x2="0"
+  y2="-9"
+  class="thick selection wire-thickness"
+  data-connected-pin-id="+12V"
+/>
 <line
   x1="0"
   y1="-22.5"
   x2="0"
-  y2="-9"
+  y2="-15.75"
   class="thick selection wire-thickness tag-color"
   data-connected-pin-id="+12V"
 />
@@ -28,6 +39,14 @@
 <line
   x1="0"
   y1="9"
+  x2="0"
+  y2="15.75"
+  class="thick selection wire-thickness"
+  data-connected-pin-id="GND"
+/>
+<line
+  x1="0"
+  y1="15.75"
   x2="0"
   y2="22.5"
   class="thick selection wire-thickness tag-color"
