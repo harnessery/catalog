@@ -160,6 +160,16 @@
   const halfH = $derived(totalHeight / 2);
   const halfW = $derived(bodyWidth / 2);
 
+  // The body ends half a pitch past a regular pin at its top or bottom (a
+  // connector band keeps its own room). Only the drawn body is trimmed: the
+  // pins keep their offsets from the origin, so they stay on the grid.
+  const regularTrim = pitch / 2;
+  const bodyTop = $derived(-halfH + (pins.length > 0 ? regularTrim : 0));
+  const bodyBottom = $derived(
+    halfH - (pins.length > 0 && Object.keys(connectors).length === 0 ? regularTrim : 0),
+  );
+  const bodyHeight = $derived(bodyBottom - bodyTop);
+
   // Regular pin positions
   const regularStartY = $derived(-totalHeight / 2 + bodyPad);
 
@@ -182,13 +192,13 @@
 </script>
 
 <!-- Body -->
-<rect x={-halfW} y={-halfH} width={bodyWidth} height={totalHeight} class="opaque selection" />
+<rect x={-halfW} y={bodyTop} width={bodyWidth} height={bodyHeight} class="opaque selection" />
 
 <!-- Footprint (hit target + geometry box): the body rect extended past the
      pin stubs — regular pins end at halfW+6, connector pins at halfW+12 (the
      shell lead included), studs at halfW+4 — so a wire clearing the footprint
      is clear of the leads too. -->
-<rect x={-halfW - 12} y={-halfH} width={bodyWidth + 24} height={totalHeight} class="area" />
+<rect x={-halfW - 12} y={bodyTop} width={bodyWidth + 24} height={bodyHeight} class="area" />
 
 <!-- Regular pins -->
 {#each pins as pinId, idx (pinId)}
@@ -371,8 +381,8 @@
     class="label"
     x0={0}
     x180={0}
-    y0={-halfH - 3}
-    y180={halfH + 3}
+    y0={bodyTop - 3}
+    y180={bodyBottom + 3}
     text-anchor="middle"
     dominant-baseline="text-bottom"
   >
@@ -384,8 +394,8 @@
     class="part"
     x0={0}
     x180={0}
-    y0={halfH + 3}
-    y180={-halfH - 3}
+    y0={bodyBottom + 3}
+    y180={bodyTop - 3}
     text-anchor="middle"
     dominant-baseline="hanging"
   >
