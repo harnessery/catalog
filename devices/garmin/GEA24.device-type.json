@@ -206,33 +206,33 @@
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.5": {
-      "signal": "RPM XDCR GND 2",
-      "hideGroup": "rpm",
+      "signal": "RPM 2 GND",
+      "hideGroup": "rpm 2",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.6": {
       "signal": "RPM 2",
-      "hideGroup": "rpm",
+      "hideGroup": "rpm 2",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.7": {
-      "signal": "RPM XDCR GND 1",
-      "hideGroup": "rpm",
+      "signal": "RPM 1 GND",
+      "hideGroup": "rpm 1",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.8": {
       "signal": "RPM 1",
-      "hideGroup": "rpm",
+      "hideGroup": "rpm 1",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.9": {
-      "signal": "RPM XDCR +12V 1",
-      "hideGroup": "rpm",
+      "signal": "RPM 1 +12V",
+      "hideGroup": "rpm 1",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.10": {
-      "signal": "RPM XDCR +12V 2",
-      "hideGroup": "rpm",
+      "signal": "RPM 2 +12V",
+      "hideGroup": "rpm 2",
       "termination": "crimp contact (D-sub #20)"
     },
     "J243.11": {
