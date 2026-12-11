@@ -28,6 +28,5 @@
       "termination": "wire"
     }
   },
-  "symbol": "Device",
   "pinsHideable": true
 }

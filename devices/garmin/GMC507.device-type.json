@@ -96,7 +96,6 @@
       }
     }
   ],
-  "symbol": "Device",
   "pinsHideable": true,
   "pinOrderable": true
 }

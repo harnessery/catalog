@@ -2,7 +2,6 @@
   "$schema": "https://harnessery.com/schemas/device-type/v1",
   "description": "LEM HO-S open-loop Hall effect current sensor, IPN 50A, 5V supply, ±125A measuring range, 800 mV @ IPN around 2.5 V Uref, OCD output, 15 × 8 mm aperture, 5-pin JST PH connector",
   "datasheets": ["https://www.lem.com/sites/default/files/products_datasheets/ho-50__250-s_v7.pdf"],
-  "symbol": "Device",
   "pinsHideable": true,
   "part": "HO 50-S-0100",
   "pins": {

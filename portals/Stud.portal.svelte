@@ -2,14 +2,14 @@
   import type { PortalFacing, SymbolDevice } from '@harnessery/sdk';
   import { Stud, textWidth } from '@harnessery/sdk';
 
-  // Netlist-label pill metrics — the same model as the Default portal's
+  // Netlist-label pill metrics — the same model as the built-in default portal's
   // label: the 5px label, 4px padding each side, 22px minimum length, 7px
   // thickness — a capsule rounded on both ends.
   const labelFontSize = 5;
   const pillPadding = 4;
   const minPillLength = 22;
   const pillThickness = 7;
-  // The reference segment, as the Default portal's: 4.5px bold monospace,
+  // The reference segment, as the built-in default portal's: 4.5px bold monospace,
   // 2.5px padding each side, 10px minimum length.
   const referenceFontSize = 4.5;
   const referencePadding = 2.5;

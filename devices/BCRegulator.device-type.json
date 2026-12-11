@@ -47,7 +47,6 @@
       "termination": "screw terminal"
     }
   },
-  "symbol": "Device",
   "pinsHideable": true,
   "pinOrderable": true
 }

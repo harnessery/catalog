@@ -16,7 +16,6 @@
       "termination": "crimp contact (Molex 5051)"
     }
   },
-  "symbol": "Device",
   "pinsHideable": true,
   "pinOrderable": true
 }
