@@ -22,7 +22,7 @@
   const part = $derived(device.part);
 </script>
 
-{#snippet stud({
+{#snippet studTerminal({
   x = 0,
   y = 0,
   size = 6,
@@ -97,7 +97,7 @@
       <circle cx="55" cy="14" r="1" class="opaque" data-pin-id="J1.2" data-pin-dir="right" />
     {/if}
 
-    {@render stud({ x: 55, y: 0, size: 4, pinId: '3', dir: 'right' })}
+    {@render studTerminal({ x: 55, y: 0, size: 4, pinId: '3', dir: 'right' })}
 
     {#if fuseSwitched.short}
       <UprightText class="caption" x0={57} x180={57} y0={-5} y180={5} text-anchor="start">
@@ -122,7 +122,7 @@
     <path d="M-25,{-y} l10,{y} h5" />
     <circle cx="-10" cy="0" r="1" class="opaque" />
     <circle cx="10" cy="0" r="1" class="opaque" />
-    {@render stud({ x: switched ? 55 : 25, y: 0, size: 4, pinId: '2', dir: 'right' })}
+    {@render studTerminal({ x: switched ? 55 : 25, y: 0, size: 4, pinId: '2', dir: 'right' })}
 
     {#if fuseUnswitched.short}
       <UprightText
@@ -144,7 +144,7 @@
   </g>
 {/if}
 
-{@render stud({ x: switched ? -40 : -25, y: 0, size: 4, pinId: '1', dir: 'left' })}
+{@render studTerminal({ x: switched ? -40 : -25, y: 0, size: 4, pinId: '1', dir: 'left' })}
 
 <!-- Label -->
 {#if device.label}

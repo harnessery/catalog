@@ -5,7 +5,7 @@
   let { device }: { device: SymbolDevice } = $props();
 </script>
 
-{#snippet stud({
+{#snippet studTerminal({
   x = 0,
   y = 0,
   size = 6,
@@ -50,8 +50,8 @@
 <rect x="-12" y="-5" width="24" height="10" class="opaque selection" />
 
 <!-- Studs: current path in/out, mounted on the left/right body edges -->
-{@render stud({ x: -12, y: 0, size: 4, pinId: 'STUD1', dir: 'left' })}
-{@render stud({ x: 12, y: 0, size: 4, pinId: 'STUD2', dir: 'right' })}
+{@render studTerminal({ x: -12, y: 0, size: 4, pinId: 'STUD1', dir: 'left' })}
+{@render studTerminal({ x: 12, y: 0, size: 4, pinId: 'STUD2', dir: 'right' })}
 
 <!-- Sense terminals: pin circles at the top boundary -->
 <circle cx={-6} cy={-5} r="1" class="opaque" data-pin-id="SHUNT1" data-pin-dir="up" />

@@ -48,7 +48,7 @@
   const length = $derived(sections.reduce((sum, section) => sum + section.length, 0));
 </script>
 
-{#snippet stud({
+{#snippet studTerminal({
   x = 0,
   y = 0,
   size = 6,
@@ -181,9 +181,9 @@
     class="opaque hatch selection"
   />
 {/if}
-{@render stud({ x: 0, y: -length / 2, size: 6, pinId: 'STUD1', dir: 'up' })}
+{@render studTerminal({ x: 0, y: -length / 2, size: 6, pinId: 'STUD1', dir: 'up' })}
 {#if hasStud2}
-  {@render stud({ x: 0, y: length / 2, size: 6, pinId: 'STUD2', dir: 'down' })}
+  {@render studTerminal({ x: 0, y: length / 2, size: 6, pinId: 'STUD2', dir: 'down' })}
 {/if}
 
 <!-- Fuses, two per row; each section starts a new row -->

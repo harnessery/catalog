@@ -19,7 +19,7 @@
   const leftPad = $derived(stud ? pad + 16 : pad);
 </script>
 
-{#snippet stud({
+{#snippet studTerminal({
   x = 0,
   y = 0,
   size = 6,
@@ -69,7 +69,7 @@
 />
 
 {#if stud}
-  {@render stud({ x: studX, y: 0, size: 6, pinId: w * h + 1, dir: 'left' })}
+  {@render studTerminal({ x: studX, y: 0, size: 6, pinId: w * h + 1, dir: 'left' })}
 {/if}
 
 {#each { length: h }, row (row)}
