@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { Stud, UprightText, RelayGroup } from '@harnessery/sdk';
+  import { UprightText } from '@harnessery/sdk';
 
   let { device }: { device: SymbolDevice } = $props();
 
@@ -21,6 +21,46 @@
   const fuseUnswitched = $derived((device.pins['2']?.attributes ?? {}) as FusePinAttributes);
   const part = $derived(device.part);
 </script>
+
+{#snippet stud({
+  x = 0,
+  y = 0,
+  size = 6,
+  pinId,
+  dir,
+}: {
+  x?: number;
+  y?: number;
+  size?: number;
+  pinId?: string | number;
+  dir?: 'right' | 'left' | 'up' | 'down';
+})}
+  {@const sx = Number(x)}
+  {@const sy = Number(y)}
+  {@const hr = size * (Math.sqrt(3) / 2)}
+  {@const vr = size * 0.5}
+  <circle
+    cx={sx}
+    cy={sy}
+    r={size}
+    class="opaque selection"
+    data-pin-id={pinId}
+    data-pin-dir={dir}
+  />
+  <polygon
+    points={`${sx},${sy - size} ${sx + hr},${sy - vr} ${sx + hr},${sy + vr} ${sx},${sy + size} ${sx - hr},${sy + vr} ${sx - hr},${sy - vr}`}
+  />
+  <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
+{/snippet}
+
+{#snippet relayGroup()}
+  <path d="M-22,-8 h13.5 l14.4,-4.5 M8.5,-8 h13.5" />
+  <circle cx="-8.5" cy="-8" r="1" class="opaque" />
+  <circle cx="8.5" cy="-8" r="1" class="opaque" />
+  <path d="M0,0 v-10.25" stroke-dasharray="2 1" />
+  <rect x="-8" y="0" width="16" height="12" class="opaque" />
+  <path d="M-22,6 h14 M22,6 h-14" class="opaque" />
+{/snippet}
 
 <!-- Body -->
 {#if unswitched && switched}
@@ -45,7 +85,7 @@
     <path d="M-25,{-y} l10,{y} h5" />
     {#if relay}
       <g transform="translate(33, 8)">
-        <RelayGroup />
+        {@render relayGroup()}
       </g>
       <path d="M-25,14 h36" />
     {/if}
@@ -57,7 +97,7 @@
       <circle cx="55" cy="14" r="1" class="opaque" data-pin-id="J1.2" data-pin-dir="right" />
     {/if}
 
-    <Stud x={55} y={0} size={4} pinId="3" dir="right" />
+    {@render stud({ x: 55, y: 0, size: 4, pinId: '3', dir: 'right' })}
 
     {#if fuseSwitched.short}
       <UprightText class="caption" x0={57} x180={57} y0={-5} y180={5} text-anchor="start">
@@ -82,7 +122,7 @@
     <path d="M-25,{-y} l10,{y} h5" />
     <circle cx="-10" cy="0" r="1" class="opaque" />
     <circle cx="10" cy="0" r="1" class="opaque" />
-    <Stud x={switched ? 55 : 25} y={0} size={4} pinId="2" dir="right" />
+    {@render stud({ x: switched ? 55 : 25, y: 0, size: 4, pinId: '2', dir: 'right' })}
 
     {#if fuseUnswitched.short}
       <UprightText
@@ -104,7 +144,7 @@
   </g>
 {/if}
 
-<Stud x={switched ? -40 : -25} y={0} size={4} pinId="1" dir="left" />
+{@render stud({ x: switched ? -40 : -25, y: 0, size: 4, pinId: '1', dir: 'left' })}
 
 <!-- Label -->
 {#if device.label}

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { Stud, UprightText } from '@harnessery/sdk';
+  import { UprightText } from '@harnessery/sdk';
 
   let { device }: { device: SymbolDevice } = $props();
 
@@ -47,6 +47,37 @@
   });
   const length = $derived(sections.reduce((sum, section) => sum + section.length, 0));
 </script>
+
+{#snippet stud({
+  x = 0,
+  y = 0,
+  size = 6,
+  pinId,
+  dir,
+}: {
+  x?: number;
+  y?: number;
+  size?: number;
+  pinId?: string | number;
+  dir?: 'right' | 'left' | 'up' | 'down';
+})}
+  {@const sx = Number(x)}
+  {@const sy = Number(y)}
+  {@const hr = size * (Math.sqrt(3) / 2)}
+  {@const vr = size * 0.5}
+  <circle
+    cx={sx}
+    cy={sy}
+    r={size}
+    class="opaque selection"
+    data-pin-id={pinId}
+    data-pin-dir={dir}
+  />
+  <polygon
+    points={`${sx},${sy - size} ${sx + hr},${sy - vr} ${sx + hr},${sy + vr} ${sx},${sy + size} ${sx - hr},${sy + vr} ${sx - hr},${sy - vr}`}
+  />
+  <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
+{/snippet}
 
 {#snippet fuse(position: number, y: number, side: 'left' | 'right')}
   {@const sign = side === 'left' ? -1 : 1}
@@ -150,9 +181,9 @@
     class="opaque hatch selection"
   />
 {/if}
-<Stud x={0} y={-length / 2} size={6} pinId="STUD1" dir="up" />
+{@render stud({ x: 0, y: -length / 2, size: 6, pinId: 'STUD1', dir: 'up' })}
 {#if hasStud2}
-  <Stud x={0} y={length / 2} size={6} pinId="STUD2" dir="down" />
+  {@render stud({ x: 0, y: length / 2, size: 6, pinId: 'STUD2', dir: 'down' })}
 {/if}
 
 <!-- Fuses, two per row; each section starts a new row -->

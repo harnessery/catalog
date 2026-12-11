@@ -1,9 +1,40 @@
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { Stud, UprightText } from '@harnessery/sdk';
+  import { UprightText } from '@harnessery/sdk';
 
   let { device }: { device: SymbolDevice } = $props();
 </script>
+
+{#snippet stud({
+  x = 0,
+  y = 0,
+  size = 6,
+  pinId,
+  dir,
+}: {
+  x?: number;
+  y?: number;
+  size?: number;
+  pinId?: string | number;
+  dir?: 'right' | 'left' | 'up' | 'down';
+})}
+  {@const sx = Number(x)}
+  {@const sy = Number(y)}
+  {@const hr = size * (Math.sqrt(3) / 2)}
+  {@const vr = size * 0.5}
+  <circle
+    cx={sx}
+    cy={sy}
+    r={size}
+    class="opaque selection"
+    data-pin-id={pinId}
+    data-pin-dir={dir}
+  />
+  <polygon
+    points={`${sx},${sy - size} ${sx + hr},${sy - vr} ${sx + hr},${sy + vr} ${sx},${sy + size} ${sx - hr},${sy + vr} ${sx - hr},${sy - vr}`}
+  />
+  <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
+{/snippet}
 
 <!-- The shunt renders as a body rectangle with the current-path studs mounted
      on the left/right body edges (like Contactor / BCAlternator) and the sense
@@ -19,8 +50,8 @@
 <rect x="-12" y="-5" width="24" height="10" class="opaque selection" />
 
 <!-- Studs: current path in/out, mounted on the left/right body edges -->
-<Stud x={-12} y={0} size={4} pinId="STUD1" dir="left" />
-<Stud x={12} y={0} size={4} pinId="STUD2" dir="right" />
+{@render stud({ x: -12, y: 0, size: 4, pinId: 'STUD1', dir: 'left' })}
+{@render stud({ x: 12, y: 0, size: 4, pinId: 'STUD2', dir: 'right' })}
 
 <!-- Sense terminals: pin circles at the top boundary -->
 <circle cx={-6} cy={-5} r="1" class="opaque" data-pin-id="SHUNT1" data-pin-dir="up" />
