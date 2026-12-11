@@ -86,9 +86,9 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ## Symbols
 
-Most devices are drawn with the generic `Device` symbol: a box with its pins and connectors. These have their own drawing: the alternator, the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, connectors, and the Contura, Honeywell and generic switches.
+Most devices name no symbol and are drawn with the editor's built-in generic device symbol: a box with its pins and connectors. These have their own drawing: the alternator, the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, connectors, and the Contura, Honeywell and generic switches.
 
-Where a wire leaves a diagram, its end is drawn with a portal symbol: `Default`, `Power`, `Ground`, `Stud`, `GroundStud` or `Backshell`.
+Where a wire leaves a diagram, its end is drawn with a portal symbol: the editor's built-in default portal for a pin that names none, or the catalog's `Power`, `Ground`, `Stud`, `GroundStud` or `Backshell`.
 
 ## Datasheets
 

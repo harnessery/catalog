@@ -24,6 +24,5 @@
   "connectors": {
     "OAT": {}
   },
-  "symbol": "Device",
   "pinsHideable": true
 }

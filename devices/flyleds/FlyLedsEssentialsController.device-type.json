@@ -82,7 +82,6 @@
       "termination": "crimp contact (D-sub 15-pin)"
     }
   },
-  "symbol": "Device",
   "pinsHideable": true,
   "pinOrderable": true
 }
