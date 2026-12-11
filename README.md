@@ -47,7 +47,6 @@ A template makes a device type from a few values you enter, such as a part numbe
 | `GSU25`  | GSU 25 air data, attitude and heading reference system (ADAHRS)          |
 | `GTP59`  | GTP 59 outside air temperature probe                                     |
 | `GTX345` | GTX 345 Mode S ES transponder with ADS-B In and Out                      |
-| `Shunt`  | G3X ammeter shunt, for the GEA 24 shunt inputs                           |
 
 ### FlyLEDs
 
@@ -67,13 +66,14 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ### Sensors and actuators
 
-| Device                                                                             | Description                                                                            |
-| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `Key100`                                                                           | Amploc KEY100 open-loop Hall effect current sensor, 100 A                              |
-| `LemHO50S`, `LemHO100S`, `LemHO150S`, `LemHO200S`, `LemHO240S`, `LemHO250S`        | LEM HO-S open-loop Hall effect current sensors for a 5 V supply, 50 A to 250 A nominal |
-| `LemHO50S-3V3`, `LemHO100S-3V3`, `LemHO150S-3V3`, `LemHO200S-3V3`, `LemHO250S-3V3` | The same LEM HO-S sensors for a 3.3 V supply                                           |
-| `StewartWarnerFuelSender`                                                          | Stewart Warner resistive fuel level sender                                             |
-| `RayAllenT2T3`                                                                     | Ray Allen T2/T3 electric trim servo                                                    |
+| Device                                                                             | Description                                                                                  |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `Key100`                                                                           | Amploc KEY100 open-loop Hall effect current sensor, 100 A                                    |
+| `LemHO50S`, `LemHO100S`, `LemHO150S`, `LemHO200S`, `LemHO240S`, `LemHO250S`        | LEM HO-S open-loop Hall effect current sensors for a 5 V supply, 50 A to 250 A nominal       |
+| `LemHO50S-3V3`, `LemHO100S-3V3`, `LemHO150S-3V3`, `LemHO200S-3V3`, `LemHO250S-3V3` | The same LEM HO-S sensors for a 3.3 V supply                                                 |
+| `Shunt`                                                                            | Ammeter shunt, 50 mV at 100 A; for example, the Garmin G3X shunt for the GEA 24 shunt inputs |
+| `StewartWarnerFuelSender`                                                          | Stewart Warner resistive fuel level sender                                                   |
+| `RayAllenT2T3`                                                                     | Ray Allen T2/T3 electric trim servo                                                          |
 
 ### Generic parts
 
