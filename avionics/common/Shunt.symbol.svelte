@@ -6,10 +6,9 @@
 </script>
 
 <!-- The shunt renders as a body rectangle with the current-path studs mounted
-     on the left/right body edges (like Contactor / BCAlternator / MZ30) and
-     the sense terminals as pin circles at the top boundary (like Contactor's
-     X1/X2 or MZ30's molex pins). No leads: a wire attaches directly at a stud
-     or a sense pin circle. -->
+     on the left/right body edges (like Contactor / BCAlternator) and the sense
+     terminals as pin circles at the top boundary (like Contactor's X1/X2). No
+     leads: a wire attaches directly at a stud or a sense pin circle. -->
 
 <!-- Footprint for selections: covers the whole symbol (body, studs, sense pins,
      label, part) with a margin so clicks land on the device even on the thin

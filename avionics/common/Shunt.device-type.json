@@ -1,6 +1,6 @@
 {
   "$schema": "https://harnessery.com/schemas/device-type/v1",
-  "description": "Garmin G3X ammeter shunt probe (±50 mV @ 100 A), for GEA 24 shunt inputs",
+  "description": "Ammeter shunt (±50 mV @ 100 A): current studs and sense terminals. For example, the Garmin G3X shunt for the GEA 24 shunt inputs",
   "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
   "pins": {
     "STUD1": {
