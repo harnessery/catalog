@@ -11,8 +11,5 @@
   "symbol": "Ground",
   "elementDefaults": {
     "showLabel": false
-  },
-  "_meta": {
-    "generatedFrom": "Ground"
   }
 }
