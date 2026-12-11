@@ -14,7 +14,7 @@
   // The chip's distance from the glyph, beside a sideways glyph.
   const chipGap = 1.5;
   // The glyph's length from the pin to the last bar, and its half width.
-  const glyphLength = 7.5;
+  const glyphLength = 5.25;
   const glyphHalfWidth = 3;
   // The chip's distance past the last bar, to its center (or near end,
   // beside a sideways glyph).
@@ -153,17 +153,16 @@
 />
 
 <!-- Traditional ground symbol: pin at the origin, vertical stem down to three
-     horizontal thick bars. The stem's pin half continues the wire (its color
-     and thickness); the other half belongs to the glyph. The flare stays down
+     horizontal thick bars. The stem is a short black lead; the wire's own color
+     starts at the pin. The flare stays down
      whenever the cap is free; a
      glued cap rotates the glyph so the flare points along the peer pin's
      intrinsic direction, away from the wire. The pin stays at the origin. -->
 <g transform="rotate({angle})">
-  <path d="M0,0 V2.25" class="selection wire-thickness tag-color" data-connected-pin-id={pinId} />
-  <path d="M0,2.25 V4.5" class="selection" />
-  <line x1={-3} y1={4.5} x2={3} y2={4.5} class="selection" />
-  <line x1={-2} y1={6} x2={2} y2={6} class="selection" />
-  <line x1={-1} y1={7.5} x2={1} y2={7.5} class="selection" />
+  <path d="M0,0 V2.25" class="selection" />
+  <line x1={-3} y1={2.25} x2={3} y2={2.25} class="selection" />
+  <line x1={-2} y1={3.75} x2={2} y2={3.75} class="selection" />
+  <line x1={-1} y1={5.25} x2={1} y2={5.25} class="selection" />
 </g>
 <circle cx="0" cy="0" r="1" class="transparent" data-pin-id={pinId} />
 
