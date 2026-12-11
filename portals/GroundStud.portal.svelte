@@ -98,7 +98,7 @@
   });
 </script>
 
-{#snippet stud({
+{#snippet studTerminal({
   x = 0,
   y = 0,
   size = 6,
@@ -155,7 +155,7 @@
 </g>
 
 <!-- Stud bolt at the origin — the pin, the wire attachment point -->
-{@render stud({ x: 0, y: 0, size: 4, pinId })}
+{@render studTerminal({ x: 0, y: 0, size: 4, pinId })}
 
 <!-- Label above the stud, then the reference chip: `data-portal-reference`
      tells the editor this symbol draws the reference (and makes it followable

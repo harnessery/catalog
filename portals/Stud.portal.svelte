@@ -162,7 +162,7 @@
   const maxY = $derived(Math.max(geometry.rectY + geometry.pillHeight, studSize));
 </script>
 
-{#snippet stud({
+{#snippet studTerminal({
   x = 0,
   y = 0,
   size = 6,
@@ -272,7 +272,7 @@
      stud circle (r = studSize) is the label's virtual circle at its
      beginning; the pill's near end-cap is centered on it, so the stud sits
      inside the label's rounded end. -->
-{@render stud({ x: 0, y: 0, size: studSize, pinId })}
+{@render studTerminal({ x: 0, y: 0, size: studSize, pinId })}
 
 <!-- Label, offset past the stud inside the pill. A vertical pill reads
      bottom-to-top (the same reading direction as every other label), rotated

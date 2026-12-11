@@ -5,7 +5,7 @@
   let { device }: { device: SymbolDevice } = $props();
 </script>
 
-{#snippet stud({
+{#snippet studTerminal({
   x = 0,
   y = 0,
   size = 6,
@@ -51,10 +51,10 @@
 <rect x={-26} y={-20} width={52} height={40} class="area" />
 {@render relayGroup()}
 
-{@render stud({ x: -22, y: -8, size: 4, pinId: '1', dir: 'left' })}
+{@render studTerminal({ x: -22, y: -8, size: 4, pinId: '1', dir: 'left' })}
 <UprightText x0={-24} x180={-24} y0={-14} y180={0} class="pin" text-anchor="end">+A1</UprightText>
 
-{@render stud({ x: 22, y: -8, size: 4, pinId: '2', dir: 'right' })}
+{@render studTerminal({ x: 22, y: -8, size: 4, pinId: '2', dir: 'right' })}
 <UprightText x0={24} x180={24} y0={-14} y180={0} class="pin" text-anchor="start">
   A2&minus;
 </UprightText>

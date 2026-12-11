@@ -5,7 +5,7 @@
   let { device }: { device: SymbolDevice } = $props();
 </script>
 
-{#snippet stud({
+{#snippet studTerminal({
   x = 0,
   y = 0,
   size = 6,
@@ -57,7 +57,7 @@
 </UprightText>
 
 <!-- Pin 1: B+ output stud (right side) -->
-{@render stud({ x: 22, y: 0, size: 4, pinId: '1', dir: 'right' })}
+{@render studTerminal({ x: 22, y: 0, size: 4, pinId: '1', dir: 'right' })}
 <UprightText x0={24} x180={24} y0={-6} y180={6} class="pin" text-anchor="start">B+</UprightText>
 
 <!-- Pin 2: FLD field terminal (left side) -->
