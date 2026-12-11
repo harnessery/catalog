@@ -9,16 +9,15 @@
 
 <!-- Footprint (hit target + geometry box): the battery body and both leads,
      plus the fault lead when it is drawn. -->
-<rect x="-15" y="-23.5" width={hasFault ? 43.5 : 30} height="47" class="area" />
+<rect x="-15" y="-16.75" width={hasFault ? 43.5 : 30} height="33.5" class="area" />
 
 <line x1="-15" y1="-9" x2="15" y2="-9" class="thick selection" />
 <line x1="-7.5" y1="-3" x2="7.5" y2="-3" class="thick selection" />
 <line x1="-15" y1="3" x2="15" y2="3" class="thick selection" />
 <line x1="-7.5" y1="9" x2="7.5" y2="9" class="thick selection" />
 
-<!-- Each terminal lead: the half at the body is a short black lead at the
-     wire's gauge (untagged); the half at the pin continues the wire (its
-     color and thickness). -->
+<!-- Each terminal lead is a short black lead at the wire's gauge; the pin is
+     at its end, where the wire's own color starts. -->
 <line
   x1="0"
   y1="-15.75"
@@ -27,15 +26,7 @@
   class="thick selection wire-thickness"
   data-connected-pin-id="+12V"
 />
-<line
-  x1="0"
-  y1="-22.5"
-  x2="0"
-  y2="-15.75"
-  class="thick selection wire-thickness tag-color"
-  data-connected-pin-id="+12V"
-/>
-<circle cx="0" cy="-22.5" r="1" class="transparent" data-pin-id="+12V" data-pin-dir="up" />
+<circle cx="0" cy="-15.75" r="1" class="transparent" data-pin-id="+12V" data-pin-dir="up" />
 <line
   x1="0"
   y1="9"
@@ -44,17 +35,9 @@
   class="thick selection wire-thickness"
   data-connected-pin-id="GND"
 />
-<line
-  x1="0"
-  y1="15.75"
-  x2="0"
-  y2="22.5"
-  class="thick selection wire-thickness tag-color"
-  data-connected-pin-id="GND"
-/>
-<circle cx="0" cy="22.5" r="1" class="transparent" data-pin-id="GND" data-pin-dir="down" />
-<text x="6" y="-15" class="biglabel">+</text>
-<text x="6" y="22.5" class="biglabel">&minus;</text>
+<circle cx="0" cy="15.75" r="1" class="transparent" data-pin-id="GND" data-pin-dir="down" />
+<text x="6" y="-10" class="biglabel">+</text>
+<text x="6" y="17.5" class="biglabel">&minus;</text>
 
 {#if hasFault}
   <!-- Fault indicator (right side) -->
