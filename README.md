@@ -4,6 +4,15 @@ The default device catalog for [Harnessery](https://github.com/harnessery), a wi
 
 A device you add is copied into your project. Your project changes only when you update a device from the catalog yourself.
 
+## Folders
+
+The catalog is a tree of folders, shown in the editor's catalog dialogs. A folder is only for browsing: a device is named without it.
+
+- **The top level is what a part does**: `avionics`, `bus`, `common`, `engine`, `lighting`, `power`, `switches`.
+- **A manufacturer gets its own folder only for a family of parts**, such as `avionics/garmin` or `lighting/flyleds`. Any other manufacturer's part goes in the folder for what it does, with the manufacturer in its name and description, so a search finds it.
+- **`common` holds parts that are not any one manufacturer's**: fuses, diodes, splices, connectors.
+- **`unsupported`** holds rare or one-off parts, kept but not maintained like the rest.
+
 ## Templates
 
 A template makes a device type from a few values you enter, such as a part number or a pin count.
@@ -30,6 +39,7 @@ A template makes a device type from a few values you enter, such as a part numbe
 | `Bussmann37701` | Eaton Bussmann 37701 power fuse module: two fused outputs, up to 60 A each, stud terminals                            |
 | `Bussmann37702` | Eaton Bussmann 37702 power relay module: 12 V relay, 70 A, a switched and a non-switched fused output, stud terminals |
 | `Bussmann37703` | Eaton Bussmann 37703 power relay module: as the 37702 with a 24 V relay, 25 A                                         |
+| `Shunt`         | Ammeter shunt, 50 mV at 100 A; for example, the Garmin G3X shunt for the GEA 24 shunt inputs                          |
 
 ### Garmin
 
@@ -66,14 +76,13 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ### Sensors and actuators
 
-| Device                                                                             | Description                                                                                  |
-| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `Key100`                                                                           | Amploc KEY100 open-loop Hall effect current sensor, 100 A                                    |
-| `LemHO50S`, `LemHO100S`, `LemHO150S`, `LemHO200S`, `LemHO240S`, `LemHO250S`        | LEM HO-S open-loop Hall effect current sensors for a 5 V supply, 50 A to 250 A nominal       |
-| `LemHO50S-3V3`, `LemHO100S-3V3`, `LemHO150S-3V3`, `LemHO200S-3V3`, `LemHO250S-3V3` | The same LEM HO-S sensors for a 3.3 V supply                                                 |
-| `Shunt`                                                                            | Ammeter shunt, 50 mV at 100 A; for example, the Garmin G3X shunt for the GEA 24 shunt inputs |
-| `StewartWarnerFuelSender`                                                          | Stewart Warner resistive fuel level sender                                                   |
-| `RayAllenT2T3`                                                                     | Ray Allen T2/T3 electric trim servo                                                          |
+| Device                                                                             | Description                                                                            |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `Key100`                                                                           | Amploc KEY100 open-loop Hall effect current sensor, 100 A                              |
+| `LemHO50S`, `LemHO100S`, `LemHO150S`, `LemHO200S`, `LemHO240S`, `LemHO250S`        | LEM HO-S open-loop Hall effect current sensors for a 5 V supply, 50 A to 250 A nominal |
+| `LemHO50S-3V3`, `LemHO100S-3V3`, `LemHO150S-3V3`, `LemHO200S-3V3`, `LemHO250S-3V3` | The same LEM HO-S sensors for a 3.3 V supply                                           |
+| `StewartWarnerFuelSender`                                                          | Stewart Warner resistive fuel level sender                                             |
+| `RayAllenT2T3`                                                                     | Ray Allen T2/T3 electric trim servo                                                    |
 
 ### Generic parts
 
