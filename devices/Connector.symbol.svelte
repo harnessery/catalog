@@ -90,7 +90,7 @@
     />
     <!-- Male line with a right-pointing arrowhead; the pin is at the line's
          end, where the wire's own color starts. -->
-    <path d="M-7,{y} H-1 M-4,{y - 2} l3,2 l-3,2" />
+    <path d="M-7,{y} H-1 M-4,{y - 2} l3,2 l-3,2" class="selection" />
     <!-- Pin number -->
     <UprightText
       class="pin"
@@ -109,7 +109,7 @@
     <!-- Female line with arrow opening (>--), the pin at the line's end. It is
          shorter than the male's: the opening's outward fins make a line look
          longer (Müller-Lyer), the arrowhead's inward fins shorter. -->
-    <path d="M1,{y} H5 M-2,{y - 2} l3,2 l-3,2" />
+    <path d="M1,{y} H5 M-2,{y - 2} l3,2 l-3,2" class="selection" />
     <!-- Female pin dot -->
     <circle
       cx={5}
