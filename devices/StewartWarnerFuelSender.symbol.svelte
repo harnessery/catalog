@@ -17,7 +17,7 @@
 <!-- Ground lead (bottom): the low lead is immediately grounded, so it flows
      into an integrated ground symbol (vertical stem + three horizontal bars,
      matching the Ground device). -->
-<path d="M0,12 V20" class="selection wire-thickness tag-color" data-connected-pin-id="GND" />
+<path d="M0,12 V20" class="selection wire-thickness" data-connected-pin-id="GND" />
 <path d="M0,20 V24.5" class="selection" />
 <line x1={-3} y1={24.5} x2={3} y2={24.5} class="selection" />
 <line x1={-2} y1={26} x2={2} y2={26} class="selection" />

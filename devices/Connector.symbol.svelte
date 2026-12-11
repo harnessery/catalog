@@ -62,9 +62,9 @@
   const femaleDrawn = $derived(rows.some((row) => row.female));
   const maleArea = $derived(maleDrawn || !femaleDrawn);
   const femaleArea = $derived(femaleDrawn || !maleDrawn);
-  // The male pin is at x=-12, the female pin at x=10 (see the lines below).
-  const areaX = $derived(maleArea ? -14 : 0);
-  const areaWidth = $derived((maleArea ? 14 : 0) + (femaleArea ? 12 : 0));
+  // The male pin is at x=-7, the female pin at x=5 (see the lines below).
+  const areaX = $derived(maleArea ? -9 : 0);
+  const areaWidth = $derived((maleArea ? 9 : 0) + (femaleArea ? 7 : 0));
 </script>
 
 <!-- Footprint for selections -->
@@ -81,30 +81,21 @@
   {#if male}
     <!-- Male pin dot -->
     <circle
-      cx={-12}
+      cx={-7}
       cy={y}
       r={1}
       class="transparent"
       data-pin-id={`male.${suffix}`}
       data-pin-dir="left"
     />
-    <!-- Male line with a right-pointing arrowhead. The line's pin part
-         continues the wire (its color and thickness); the rest belongs to the
-         arrow. -->
-    <line
-      x1={-12}
-      y1={y}
-      x2={-7}
-      y2={y}
-      class="selection wire-thickness tag-color"
-      data-connected-pin-id={`male.${suffix}`}
-    />
+    <!-- Male line with a right-pointing arrowhead; the pin is at the line's
+         end, where the wire's own color starts. -->
     <path d="M-7,{y} H-1 M-4,{y - 2} l3,2 l-3,2" />
     <!-- Pin number -->
     <UprightText
       class="pin"
-      x0={-14}
-      x180={-14}
+      x0={-9}
+      x180={-9}
       y0={y - 3}
       y180={y + 3}
       text-anchor="end"
@@ -115,21 +106,13 @@
   {/if}
 
   {#if female}
-    <!-- Female line with arrow opening (>--), split as the male line. Its
-         black part is shorter than the male's: the opening's outward fins make
-         a line look longer (Müller-Lyer), the arrowhead's inward fins shorter. -->
-    <line
-      x1={5}
-      y1={y}
-      x2={10}
-      y2={y}
-      class="selection wire-thickness tag-color"
-      data-connected-pin-id={`female.${suffix}`}
-    />
+    <!-- Female line with arrow opening (>--), the pin at the line's end. It is
+         shorter than the male's: the opening's outward fins make a line look
+         longer (Müller-Lyer), the arrowhead's inward fins shorter. -->
     <path d="M1,{y} H5 M-2,{y - 2} l3,2 l-3,2" />
     <!-- Female pin dot -->
     <circle
-      cx={10}
+      cx={5}
       cy={y}
       r={1}
       class="transparent"
@@ -139,8 +122,8 @@
     <!-- Pin number -->
     <UprightText
       class="pin"
-      x0={12}
-      x180={12}
+      x0={7}
+      x180={7}
       y0={y - 3}
       y180={y + 3}
       text-anchor="start"
