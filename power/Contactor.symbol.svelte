@@ -1,20 +1,60 @@
 <script lang="ts">
-  import { Stud, UprightText, RelayGroup } from '@harnessery/sdk';
+  import { UprightText } from '@harnessery/sdk';
   import type { SymbolDevice } from '@harnessery/sdk';
 
   let { device }: { device: SymbolDevice } = $props();
 </script>
 
+{#snippet stud({
+  x = 0,
+  y = 0,
+  size = 6,
+  pinId,
+  dir,
+}: {
+  x?: number;
+  y?: number;
+  size?: number;
+  pinId?: string | number;
+  dir?: 'right' | 'left' | 'up' | 'down';
+})}
+  {@const sx = Number(x)}
+  {@const sy = Number(y)}
+  {@const hr = size * (Math.sqrt(3) / 2)}
+  {@const vr = size * 0.5}
+  <circle
+    cx={sx}
+    cy={sy}
+    r={size}
+    class="opaque selection"
+    data-pin-id={pinId}
+    data-pin-dir={dir}
+  />
+  <polygon
+    points={`${sx},${sy - size} ${sx + hr},${sy - vr} ${sx + hr},${sy + vr} ${sx},${sy + size} ${sx - hr},${sy + vr} ${sx - hr},${sy - vr}`}
+  />
+  <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
+{/snippet}
+
+{#snippet relayGroup()}
+  <path d="M-22,-8 h13.5 l14.4,-4.5 M8.5,-8 h13.5" />
+  <circle cx="-8.5" cy="-8" r="1" class="opaque" />
+  <circle cx="8.5" cy="-8" r="1" class="opaque" />
+  <path d="M0,0 v-10.25" stroke-dasharray="2 1" />
+  <rect x="-8" y="0" width="16" height="12" class="opaque" />
+  <path d="M-22,6 h14 M22,6 h-14" class="opaque" />
+{/snippet}
+
 <rect x="-22" y="-20" width="44" height="40" class="opaque selection" />
 <!-- Footprint (hit target + geometry box): the body rect extended past the
      stud terminals (r=4 at x=±22). -->
 <rect x={-26} y={-20} width={52} height={40} class="area" />
-<RelayGroup />
+{@render relayGroup()}
 
-<Stud x={-22} y={-8} size={4} pinId="1" dir="left" />
+{@render stud({ x: -22, y: -8, size: 4, pinId: '1', dir: 'left' })}
 <UprightText x0={-24} x180={-24} y0={-14} y180={0} class="pin" text-anchor="end">+A1</UprightText>
 
-<Stud x={22} y={-8} size={4} pinId="2" dir="right" />
+{@render stud({ x: 22, y: -8, size: 4, pinId: '2', dir: 'right' })}
 <UprightText x0={24} x180={24} y0={-14} y180={0} class="pin" text-anchor="start">
   A2&minus;
 </UprightText>

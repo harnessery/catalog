@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { Stud, UprightText } from '@harnessery/sdk';
+  import { UprightText } from '@harnessery/sdk';
 
   let {
     device,
@@ -18,6 +18,37 @@
   const studX = $derived(-totalW / 2 - 12);
   const leftPad = $derived(stud ? pad + 16 : pad);
 </script>
+
+{#snippet stud({
+  x = 0,
+  y = 0,
+  size = 6,
+  pinId,
+  dir,
+}: {
+  x?: number;
+  y?: number;
+  size?: number;
+  pinId?: string | number;
+  dir?: 'right' | 'left' | 'up' | 'down';
+})}
+  {@const sx = Number(x)}
+  {@const sy = Number(y)}
+  {@const hr = size * (Math.sqrt(3) / 2)}
+  {@const vr = size * 0.5}
+  <circle
+    cx={sx}
+    cy={sy}
+    r={size}
+    class="opaque selection"
+    data-pin-id={pinId}
+    data-pin-dir={dir}
+  />
+  <polygon
+    points={`${sx},${sy - size} ${sx + hr},${sy - vr} ${sx + hr},${sy + vr} ${sx},${sy + size} ${sx - hr},${sy + vr} ${sx - hr},${sy - vr}`}
+  />
+  <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
+{/snippet}
 
 <rect
   x={-totalW / 2 - leftPad}
@@ -38,7 +69,7 @@
 />
 
 {#if stud}
-  <Stud x={studX} y={0} size={6} pinId={w * h + 1} dir="left" />
+  {@render stud({ x: studX, y: 0, size: 6, pinId: w * h + 1, dir: 'left' })}
 {/if}
 
 {#each { length: h }, row (row)}

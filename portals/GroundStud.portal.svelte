@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PortalFacing, SymbolDevice } from '@harnessery/sdk';
-  import { Stud, textWidth } from '@harnessery/sdk';
+  import { textWidth } from '@harnessery/sdk';
 
   // The label: 6px (`label`), its glyphs centered about 2.2 units above the
   // baseline.
@@ -98,6 +98,37 @@
   });
 </script>
 
+{#snippet stud({
+  x = 0,
+  y = 0,
+  size = 6,
+  pinId,
+  dir,
+}: {
+  x?: number;
+  y?: number;
+  size?: number;
+  pinId?: string | number;
+  dir?: 'right' | 'left' | 'up' | 'down';
+})}
+  {@const sx = Number(x)}
+  {@const sy = Number(y)}
+  {@const hr = size * (Math.sqrt(3) / 2)}
+  {@const vr = size * 0.5}
+  <circle
+    cx={sx}
+    cy={sy}
+    r={size}
+    class="opaque selection"
+    data-pin-id={pinId}
+    data-pin-dir={dir}
+  />
+  <polygon
+    points={`${sx},${sy - size} ${sx + hr},${sy - vr} ${sx + hr},${sy + vr} ${sx},${sy + size} ${sx - hr},${sy + vr} ${sx - hr},${sy - vr}`}
+  />
+  <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
+{/snippet}
+
 {#if portalReference}
   <!-- Footprint for selections: stud, flare and the label line -->
   <rect
@@ -124,7 +155,7 @@
 </g>
 
 <!-- Stud bolt at the origin — the pin, the wire attachment point -->
-<Stud x={0} y={0} size={4} {pinId} />
+{@render stud({ x: 0, y: 0, size: 4, pinId })}
 
 <!-- Label above the stud, then the reference chip: `data-portal-reference`
      tells the editor this symbol draws the reference (and makes it followable

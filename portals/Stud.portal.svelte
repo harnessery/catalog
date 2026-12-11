@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { PortalFacing, SymbolDevice } from '@harnessery/sdk';
-  import { Stud, textWidth } from '@harnessery/sdk';
+  import { textWidth } from '@harnessery/sdk';
 
   // Netlist-label pill metrics — the same model as the built-in default portal's
   // label: the 5px label, 4px padding each side, 22px minimum length, 7px
@@ -162,6 +162,37 @@
   const maxY = $derived(Math.max(geometry.rectY + geometry.pillHeight, studSize));
 </script>
 
+{#snippet stud({
+  x = 0,
+  y = 0,
+  size = 6,
+  pinId,
+  dir,
+}: {
+  x?: number;
+  y?: number;
+  size?: number;
+  pinId?: string | number;
+  dir?: 'right' | 'left' | 'up' | 'down';
+})}
+  {@const sx = Number(x)}
+  {@const sy = Number(y)}
+  {@const hr = size * (Math.sqrt(3) / 2)}
+  {@const vr = size * 0.5}
+  <circle
+    cx={sx}
+    cy={sy}
+    r={size}
+    class="opaque selection"
+    data-pin-id={pinId}
+    data-pin-dir={dir}
+  />
+  <polygon
+    points={`${sx},${sy - size} ${sx + hr},${sy - vr} ${sx + hr},${sy + vr} ${sx},${sy + size} ${sx - hr},${sy + vr} ${sx - hr},${sy - vr}`}
+  />
+  <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
+{/snippet}
+
 <!-- Footprint for selections: pill + stud -->
 <rect x={minX - 2} y={minY - 3} width={maxX - minX + 4} height={maxY - minY + 6} class="area" />
 
@@ -241,7 +272,7 @@
      stud circle (r = studSize) is the label's virtual circle at its
      beginning; the pill's near end-cap is centered on it, so the stud sits
      inside the label's rounded end. -->
-<Stud x={0} y={0} size={studSize} {pinId} />
+{@render stud({ x: 0, y: 0, size: studSize, pinId })}
 
 <!-- Label, offset past the stud inside the pill. A vertical pill reads
      bottom-to-top (the same reading direction as every other label), rotated

@@ -3,7 +3,7 @@
   // Off on the symbol is typically with arrow pointing "up". But the real switch is "down".
 
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { SwitchPole, UprightText } from '@harnessery/sdk';
+  import { UprightText } from '@harnessery/sdk';
 
   // Contura part-number letters, kept in step with the generator's tables
   // (ConturaInternal.ts): the symbol must be self-contained to run as a
@@ -85,6 +85,79 @@
     } satisfies Visuals;
   });
 </script>
+
+{#snippet switchPole({
+  polePin,
+  topPin,
+  topMomentary,
+  tie,
+  bottomPin,
+  bottomMomentary,
+  arrow,
+}: {
+  polePin: number;
+  topPin?: number | undefined;
+  topMomentary?: boolean | undefined;
+  bottomPin?: number | undefined;
+  bottomMomentary?: boolean | undefined;
+  tie?: 'top' | 'bottom' | undefined;
+  arrow: 'up' | 'center' | 'down';
+})}
+  {#if tie === 'top'}
+    <path d="M8.8,0 A16.8,16.8 0,0,0 8,-5" />
+  {/if}
+  {#if tie === 'bottom'}
+    <path d="M8.8,0 A16.8,16.8 0,0,1 8,5" />
+  {/if}
+  {#if tie || arrow === 'center'}
+    <circle cx="8.8" cy="0" r="1" class="opaque" />
+  {/if}
+
+  {#if topPin}
+    <path d="M8,-5 h8" />
+    <circle cx="16" cy="-5" r="1" class="opaque" data-pin-id={topPin} data-pin-dir="right" />
+    <UprightText class="pin" x0={18} x180={18} y0={-6} y180={-4} text-anchor="start">
+      {topPin}
+    </UprightText>
+  {/if}
+  <circle cx="8" cy="-5" r="1" class="opaque" />
+  {#if topMomentary}
+    <path d="M8,-6 l-0.87,1.5 h1.74 Z" class="solid thin" />
+  {/if}
+
+  {#if bottomPin}
+    <path d="M8,5 h8" />
+    <circle cx="16" cy="5" r="1" class="opaque" data-pin-id={bottomPin} data-pin-dir="right" />
+    <UprightText class="pin" x0={18} x180={18} y0={4} y180={6} text-anchor="start">
+      {bottomPin}
+    </UprightText>
+  {/if}
+  <circle cx="8" cy="5" r="1" class="opaque" />
+  {#if bottomMomentary}
+    <path d="M8,4 l-0.87,1.5 h1.74 Z" class="solid thin" />
+  {/if}
+
+  <path d="M-16,0 h8" />
+  <circle cx="-8" cy="0" r="0.5" class="solid" />
+  <circle cx="-16" cy="0" r="1" class="opaque" data-pin-id={polePin} data-pin-dir="left" />
+  <UprightText class="pin" x0={-18} x180={-18} y0={-1} y180={1} text-anchor="end">
+    {polePin}
+  </UprightText>
+
+  {#if arrow === 'center'}
+    <line x1="-8" y1="0" x2="7.08" y2="0" />
+    <path d="M7.08,0 l-3.24,0.87" />
+    <path d="M7.08,0 l-3.24,-0.87" />
+  {:else if arrow === 'up'}
+    <line x1="-8" y1="0" x2="6.4" y2="-4.5" />
+    <path d="M6.4,-4.5 l-2.83214,1.79415" />
+    <path d="M6.4,-4.5 l-3.34978,-0.1377" />
+  {:else}
+    <line x1="-8" y1="0" x2="6.4" y2="4.5" />
+    <path d="M6.4,4.5 l-2.83214,-1.79415" />
+    <path d="M6.4,4.5 l-3.34978,0.1377" />
+  {/if}
+{/snippet}
 
 <rect
   x={-16}
@@ -196,28 +269,28 @@
 <!-- Double pole vs single pole -->
 <!-- FIXME: probably, want flexibility around where middle points connects to -->
 <g transform="translate(0, {visuals.dualPole ? visuals.offset - 10 : visuals.offset})">
-  <SwitchPole
-    polePin={2}
-    topPin={DOWN_OFF.includes(circuit) || circuit === 'H' ? undefined : 1}
-    tie={POLE_TIED.includes(circuit) ? 'bottom' : undefined}
-    bottomPin={3}
-    arrow={visuals.arrow}
-    topMomentary={DOWN_MOMENTARY.includes(circuit)}
-    bottomMomentary={UP_MOMENTARY.includes(circuit)}
-  />
+  {@render switchPole({
+    polePin: 2,
+    topPin: DOWN_OFF.includes(circuit) || circuit === 'H' ? undefined : 1,
+    tie: POLE_TIED.includes(circuit) ? 'bottom' : undefined,
+    bottomPin: 3,
+    arrow: visuals.arrow,
+    topMomentary: DOWN_MOMENTARY.includes(circuit),
+    bottomMomentary: UP_MOMENTARY.includes(circuit),
+  })}
 </g>
 
 {#if visuals.dualPole}
   <g transform="translate(0, {visuals.offset + 10})">
-    <SwitchPole
-      polePin={5}
-      topPin={DOWN_OFF.includes(circuit) || circuit === 'S' || circuit === 'R' ? undefined : 4}
-      bottomPin={circuit !== 'H' ? 6 : undefined}
-      tie={POLE_TIED.includes(circuit) ? 'top' : undefined}
-      arrow={visuals.arrow}
-      topMomentary={DOWN_MOMENTARY.includes(circuit)}
-      bottomMomentary={UP_MOMENTARY.includes(circuit)}
-    />
+    {@render switchPole({
+      polePin: 5,
+      topPin: DOWN_OFF.includes(circuit) || circuit === 'S' || circuit === 'R' ? undefined : 4,
+      bottomPin: circuit !== 'H' ? 6 : undefined,
+      tie: POLE_TIED.includes(circuit) ? 'top' : undefined,
+      arrow: visuals.arrow,
+      topMomentary: DOWN_MOMENTARY.includes(circuit),
+      bottomMomentary: UP_MOMENTARY.includes(circuit),
+    })}
   </g>
   <!-- Pole tie -->
   {#if visuals.arrow === 'center'}
