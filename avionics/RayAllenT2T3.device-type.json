@@ -5,7 +5,6 @@
     "https://www.rayallencompany.com/products/servos.html",
     "https://www.rayallencompany.com/RACmedia/T2-T3specs.pdf"
   ],
-  "pinOrderable": true,
   "pins": {
     "ORANGE": {
       "signal": "POS_HI",
@@ -28,5 +27,6 @@
       "termination": "wire"
     }
   },
-  "pinsHideable": true
+  "pinsHideable": true,
+  "symbol": "MotorPot"
 }

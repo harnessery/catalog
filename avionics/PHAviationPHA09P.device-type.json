@@ -1,0 +1,32 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "PH Aviation PHA-09P electric flap actuator (sold by RVMax): 12 V, 4 A full load, 5 in stroke, internal limit switches and a 10 kΩ position potentiometer",
+  "datasheets": [
+    "https://www.wheelswelded.com/assets/files/flapmotor-58c6430e0329a74dbf01622f8a570850.pdf"
+  ],
+  "part": "PHA-09P-12V",
+  "pins": {
+    "YELLOW": {
+      "signal": "POS_HI",
+      "termination": "wire"
+    },
+    "RED": {
+      "signal": "POS",
+      "termination": "wire"
+    },
+    "WHITE": {
+      "signal": "POS_LO",
+      "termination": "wire"
+    },
+    "BROWN": {
+      "signal": "FLAP1",
+      "termination": "wire"
+    },
+    "BLUE": {
+      "signal": "FLAP2",
+      "termination": "wire"
+    }
+  },
+  "pinsHideable": true,
+  "symbol": "MotorPot"
+}

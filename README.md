@@ -83,6 +83,7 @@ A template makes a device type from a few values you enter, such as a part numbe
 | `LemHO50S-3V3`, `LemHO100S-3V3`, `LemHO150S-3V3`, `LemHO200S-3V3`, `LemHO250S-3V3` | The same LEM HO-S sensors for a 3.3 V supply                                           |
 | `StewartWarnerFuelSender`                                                          | Stewart Warner resistive fuel level sender                                             |
 | `RayAllenT2T3`                                                                     | Ray Allen T2/T3 electric trim servo                                                    |
+| `PHAviationPHA09P`                                                                 | PH Aviation PHA-09P electric flap actuator, sold by RVMax                              |
 
 ### Generic parts
 
@@ -95,7 +96,7 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ## Symbols
 
-Most devices name no symbol and are drawn with the editor's built-in generic device symbol: a box with its pins and connectors. These have their own drawing: the alternator, the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, connectors, and the Contura, Honeywell and generic switches.
+Most devices name no symbol and are drawn with the editor's built-in generic device symbol: a box with its pins and connectors. These have their own drawing: the alternator, the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, the trim servo and flap actuator (a motor driving a position potentiometer), connectors, and the Contura, Honeywell and generic switches.
 
 Where a wire leaves a diagram, its end is drawn with a portal symbol: the editor's built-in default portal for a pin that names none, or the catalog's `Power`, `Ground`, `Stud`, `GroundStud` or `Backshell`.
 
