@@ -8,9 +8,10 @@ A device you add is copied into your project. Your project changes only when you
 
 The catalog is a tree of folders, shown in the editor's catalog dialogs. A folder is only for browsing: a device is named without it.
 
-- **The top level is what a part does**: `avionics`, `bus`, `common`, `engine`, `lighting`, `power`, `switches`.
+- **The top level is what a part does**: `avionics`, `bus`, `common`, `engine`, `lighting`, `placeholders`, `power`, `switches`.
 - **A manufacturer gets its own folder only for a family of parts**, such as `avionics/garmin` or `lighting/flyleds`. Any other manufacturer's part goes in the folder for what it does, with the manufacturer in its name and description, so a search finds it.
 - **`common` holds parts that are not any one manufacturer's**: fuses, diodes, splices, connectors.
+- **`placeholders`** holds the stand-ins a template uses for a pin it cannot know, each to be replaced with a real pin.
 - **`unsupported`** holds rare or one-off parts, kept but not maintained like the rest.
 
 ## Templates
@@ -93,11 +94,21 @@ A template makes a device type from a few values you enter, such as a part numbe
 | `Splice` | Solder or crimp splice |
 | `Ground` | Ground reference       |
 
+### Placeholders
+
+A placeholder stands in for a pin a template could not know, such as the bus that feeds a circuit. It is drawn as a dashed box with a "?", validation reports it as a warning, and "Connect to…" replaces it with a real pin. Its notes say what the real pin should be.
+
+| Device         | Stands for                                     | Its notes say                   |
+| -------------- | ---------------------------------------------- | ------------------------------- |
+| `PowerFeed`    | A protected feed from a bus                    | The current to protect for      |
+| `GroundReturn` | A ground point not chosen yet                  | Airframe or avionics ground     |
+| `SignalEnd`    | Any other single wire (a P-lead, a dimmer bus) | What is expected at the far end |
+
 ## Symbols
 
-Most devices name no symbol and are drawn with the editor's built-in generic device symbol: a box with its pins and connectors. These have their own drawing: the alternator, the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, the trim servo and flap actuator (a motor driving a position potentiometer), connectors, and the Contura, Honeywell and generic switches.
+Most devices name no symbol and are drawn with the editor's built-in generic device symbol: a box with its pins and connectors. These have their own drawing: the alternator, the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, the trim servo and flap actuator (a motor driving a position potentiometer), connectors, the Contura, Honeywell and generic switches, and the placeholders.
 
-Where a wire leaves a diagram, its end is drawn with a portal symbol: the editor's built-in default portal for a pin that names none, or the catalog's `Power`, `Ground`, `Stud`, `GroundStud` or `Backshell`.
+Where a wire leaves a diagram, its end is drawn with a portal symbol: the editor's built-in default portal for a pin that names none, or the catalog's `Power`, `Ground`, `Stud`, `GroundStud` or `Backshell`, or a placeholder's own (`PowerFeed`, `GroundReturn`, `SignalEnd`).
 
 ## Datasheets
 

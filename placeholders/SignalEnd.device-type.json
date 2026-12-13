@@ -1,0 +1,12 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Placeholder for the far end of any other single wire, such as a P-lead or a dimmer bus; its notes say what is expected there. Replace it with a real pin: Connect to…",
+  "pins": {
+    "1": {
+      "signal": "SIGNAL",
+      "portal": "SignalEnd"
+    }
+  },
+  "placeholder": true,
+  "symbol": "SignalEnd"
+}

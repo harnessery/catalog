@@ -1,0 +1,12 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Placeholder for a ground point not chosen yet; its notes say airframe or avionics ground. Replace it with a real pin: Connect to…",
+  "pins": {
+    "1": {
+      "signal": "GND",
+      "portal": "GroundReturn"
+    }
+  },
+  "placeholder": true,
+  "symbol": "GroundReturn"
+}
