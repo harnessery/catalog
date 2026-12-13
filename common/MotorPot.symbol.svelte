@@ -26,9 +26,9 @@
 
   const MOTOR_RADIUS = 6;
   const MOTOR_X = -6;
-  const MOTOR_Y = 15;
-  const POT_TOP = -17;
-  const WIPER_Y = -10;
+  const MOTOR_Y = -15;
+  const POT_TOP = 3;
+  const WIPER_Y = 10;
 
   // Leads run out to a pin column far enough out for the longest wire name
   // written over them, on a 5-unit grid.
@@ -47,16 +47,16 @@
     fromX: number;
   }
 
-  // At y = 10 and 20 the motor circle's right edge is at x = -6 + sqrt(36 - 25).
+  // At y = -20 and -10 the motor circle's right edge is at x = -6 + sqrt(36 - 25).
   const motorEdgeX = MOTOR_X + Math.sqrt(MOTOR_RADIUS ** 2 - 5 ** 2);
 
   const leads = $derived(
     [
-      potHigh === undefined ? undefined : { pinId: potHigh, y: -20, fromX: 0 },
+      motorPins[0] === undefined ? undefined : { pinId: motorPins[0], y: -20, fromX: motorEdgeX },
+      motorPins[1] === undefined ? undefined : { pinId: motorPins[1], y: -10, fromX: motorEdgeX },
+      potHigh === undefined ? undefined : { pinId: potHigh, y: 0, fromX: 0 },
       potWiper === undefined ? undefined : { pinId: potWiper, y: WIPER_Y, fromX: 3.5 },
-      potLow === undefined ? undefined : { pinId: potLow, y: 0, fromX: 0 },
-      motorPins[0] === undefined ? undefined : { pinId: motorPins[0], y: 10, fromX: motorEdgeX },
-      motorPins[1] === undefined ? undefined : { pinId: motorPins[1], y: 20, fromX: motorEdgeX },
+      potLow === undefined ? undefined : { pinId: potLow, y: 20, fromX: 0 },
     ].filter((lead): lead is Lead => lead !== undefined),
   );
 </script>
@@ -67,7 +67,7 @@
      color). -->
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
   <!-- Potentiometer track, ends bent toward the pin column -->
-  <path d="M0,-20 V{POT_TOP} l3,1 l-6,2 l6,2 l-6,2 l6,2 l-6,2 l6,2 l-3,1 V0" class="selection" />
+  <path d="M0,0 V{POT_TOP} l3,1 l-6,2 l6,2 l-6,2 l6,2 l-6,2 l6,2 l-3,1 V20" class="selection" />
 
   <!-- Wiper arrow -->
   <path d="M6,{WIPER_Y - 1.5} l-2.5,1.5 l2.5,1.5" class="selection" />
@@ -77,7 +77,7 @@
 
   <!-- Mechanical link: the motor moves the wiper -->
   <path
-    d="M{MOTOR_X},{MOTOR_Y - MOTOR_RADIUS} V{WIPER_Y} H-3.5"
+    d="M{MOTOR_X},{MOTOR_Y + MOTOR_RADIUS} V{WIPER_Y} H-3.5"
     stroke-dasharray="1.5 1"
     class="selection"
   />
@@ -102,9 +102,9 @@
      padded past the pin column. -->
   <rect
     x={MOTOR_X - MOTOR_RADIUS - 1}
-    y={-21}
+    y={MOTOR_Y - MOTOR_RADIUS - 1}
     width={pinX + 1 - (MOTOR_X - MOTOR_RADIUS - 1)}
-    height={MOTOR_Y + MOTOR_RADIUS + 1 + 21}
+    height={21 - (MOTOR_Y - MOTOR_RADIUS - 1)}
     class="area"
   />
 </g>
