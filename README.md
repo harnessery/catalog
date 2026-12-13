@@ -76,14 +76,13 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ### Sensors and actuators
 
-| Device                                                                             | Description                                                                            |
-| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `Key100`                                                                           | Amploc KEY100 open-loop Hall effect current sensor, 100 A                              |
-| `LemHO50S`, `LemHO100S`, `LemHO150S`, `LemHO200S`, `LemHO240S`, `LemHO250S`        | LEM HO-S open-loop Hall effect current sensors for a 5 V supply, 50 A to 250 A nominal |
-| `LemHO50S-3V3`, `LemHO100S-3V3`, `LemHO150S-3V3`, `LemHO200S-3V3`, `LemHO250S-3V3` | The same LEM HO-S sensors for a 3.3 V supply                                           |
-| `StewartWarnerFuelSender`                                                          | Stewart Warner resistive fuel level sender                                             |
-| `RayAllenT2T3`                                                                     | Ray Allen T2/T3 electric trim servo                                                    |
-| `PHAviationPHA09P`                                                                 | PH Aviation PHA-09P electric flap actuator, sold by RVMax                              |
+| Device                    | Description                                                                                                                 |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `Key100`                  | Amploc KEY100 open-loop Hall effect current sensor, 100 A                                                                   |
+| `LemHOS`                  | LEM HO-S open-loop Hall effect current sensor, 50 A to 250 A nominal, 5 V or 3.3 V supply; each device sets its part number |
+| `StewartWarnerFuelSender` | Stewart Warner resistive fuel level sender                                                                                  |
+| `RayAllenT2T3`            | Ray Allen T2/T3 electric trim servo                                                                                         |
+| `PHAviationPHA09P`        | PH Aviation PHA-09P electric flap actuator, sold by RVMax                                                                   |
 
 ### Generic parts
 
