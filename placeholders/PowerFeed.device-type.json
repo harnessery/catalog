@@ -1,0 +1,12 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Placeholder for a protected feed from a bus, not chosen yet; its notes say the current to protect for. Replace it with a real pin: Connect to…",
+  "pins": {
+    "1": {
+      "signal": "POWER",
+      "portal": "PowerFeed"
+    }
+  },
+  "placeholder": true,
+  "symbol": "PowerFeed"
+}
