@@ -1,12 +1,13 @@
 {
   "$schema": "https://harnessery.com/schemas/device-type/v1",
-  "description": "LEM HO-S open-loop Hall effect current sensor, IPN 250A, 3.3V supply, voltage output around Uref, OCD output, 15 × 8 mm aperture, 5-pin JST PH connector",
-  "datasheets": ["https://www.lem.com/sites/default/files/products_datasheets/ho-50__250-s_v7.pdf"],
+  "description": "LEM HO-S open-loop Hall effect current sensor, IPN 50 A to 250 A, 5 V or 3.3 V supply by part number (HO 100-S-0100, HO 100-S/SP33-1106, …), voltage output around Uref, OCD output, 15 × 8 mm aperture, 5-pin JST PH connector",
+  "datasheets": [
+    "https://www.lem.com/sites/default/files/products_datasheets/ho-50__250-s_v7.pdf"
+  ],
   "pinsHideable": true,
-  "part": "HO 250-S/SP33-1106",
   "pins": {
     "1": {
-      "signal": "+3.3V",
+      "signal": "VCC",
       "termination": "crimp contact (JST SPH-00xT, PHR-5 housing)"
     },
     "2": {
