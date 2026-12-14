@@ -5,12 +5,9 @@
   let { device }: { device: SymbolDevice } = $props();
 
   // The machine: a circle with "ALT" and a sine wave. B+ is a stud on the
-  // right edge; the field and the case ground leave downward on short leads,
-  // their pins on the 10-unit grid below the circle.
+  // right edge, the field terminal on the left edge (toward a regulator
+  // beside it) and the case ground at the bottom.
   const radius = 20;
-  const leadX = 10;
-  const leadTop = Math.sqrt(radius * radius - leadX * leadX);
-  const pinY = 30;
 </script>
 
 {#snippet studTerminal({
@@ -45,14 +42,8 @@
 {/snippet}
 
 <!-- Footprint (hit target + geometry box): the circle, padded past the B+
-     stud (r=4 at x=20) and down to the two lead pins. -->
-<rect
-  x={-radius - 1}
-  y={-radius - 1}
-  width={2 * radius + 6}
-  height={radius + pinY + 2}
-  class="area"
-/>
+     stud (r=4 at x=20). -->
+<rect x={-radius - 1} y={-radius - 1} width={2 * radius + 6} height={2 * radius + 2} class="area" />
 
 <circle cx="0" cy="0" r={radius} class="opaque selection" />
 <UprightText
@@ -84,63 +75,31 @@
 {@render studTerminal({ x: radius, y: 0, size: 4, pinId: 'B+', dir: 'right' })}
 <UprightText class="pin" x0={26} x180={26} y0={-6} y180={-6} text-anchor="start">B+</UprightText>
 
-<!-- Field (right lead) and case ground (left lead): short black leads at the
-     wire's gauge, the pin at the end where the wire's own color starts. -->
-<line
-  x1={leadX}
-  y1={leadTop}
-  x2={leadX}
-  y2={pinY}
-  class="selection wire-thickness"
-  data-connected-pin-id="FLD"
-/>
-<circle cx={leadX} cy={pinY} r="1" class="transparent" data-pin-id="FLD" data-pin-dir="down" />
+<!-- Field terminal (left) and case ground (bottom), on the circle's edge. -->
+<circle cx={-radius} cy="0" r="1" class="opaque" data-pin-id="FLD" data-pin-dir="left" />
+<UprightText class="pin" x0={-22} x180={-22} y0={-4} y180={-4} text-anchor="end">FLD</UprightText>
+<circle cx="0" cy={radius} r="1" class="opaque" data-pin-id="GND" data-pin-dir="down" />
 <UprightText
   class="pin"
-  x0={leadX + 2}
-  x180={leadX + 2}
-  y0={pinY - 4}
-  y180={pinY - 4}
+  x0={3}
+  x180={3}
+  y0={radius + 5}
+  y180={radius + 5}
   text-anchor="start"
-  dominant-baseline="central"
->
-  FLD
-</UprightText>
-<line
-  x1={-leadX}
-  y1={leadTop}
-  x2={-leadX}
-  y2={pinY}
-  class="selection wire-thickness"
-  data-connected-pin-id="GND"
-/>
-<circle cx={-leadX} cy={pinY} r="1" class="transparent" data-pin-id="GND" data-pin-dir="down" />
-<UprightText
-  class="pin"
-  x0={-leadX - 2}
-  x180={-leadX - 2}
-  y0={pinY - 4}
-  y180={pinY - 4}
-  text-anchor="end"
   dominant-baseline="central"
 >
   GND
 </UprightText>
 
-<!-- The label on the side away from the leads, level at every rotation:
-     above the circle, below it when upside down (the leads then point up),
-     and above it when it lies on either side. -->
+<!-- The label on the side that has no terminal: above the circle, below it
+     when upside down; beside it, along the circle, when it lies. -->
 {#if device.label}
   <UprightText
     class="label"
     x0={0}
     y0={-radius - 3}
-    x90={-radius - 3}
-    y90={0}
     x180={0}
     y180={-radius - 7}
-    x270={-radius - 7}
-    y270={0}
     text-anchor="middle"
   >
     {device.label}
@@ -151,12 +110,8 @@
     class="part"
     x0={0}
     y0={-radius - 10}
-    x90={-radius - 10}
-    y90={0}
     x180={0}
     y180={-radius - 14}
-    x270={-radius - 14}
-    y270={0}
     text-anchor="middle"
   >
     {device.part}

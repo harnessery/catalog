@@ -4,9 +4,9 @@
 
   let { device }: { device: SymbolDevice } = $props();
 
-  // A box marked "VR" with a terminal on each side: the field supply in at
-  // the top, the field out on the left (toward the alternator), the warning
-  // lamp output on the right and ground at the bottom.
+  // A box marked "VR": the field supply in at the top, ground at the
+  // bottom, and the two outputs on the right: the warning lamp above the
+  // field (toward an alternator beside it).
   const halfWidth = 30;
   const halfHeight = 20;
   const hasLamp = $derived(Object.hasOwn(device.pins, 'LAMP'));
@@ -31,14 +31,14 @@
 
 <UprightText
   class="biglabel"
-  x0={0}
+  x0={-8}
   y0={0}
   x90={0}
-  y90={0}
-  x180={0}
+  y90={8}
+  x180={8}
   y180={0}
   x270={0}
-  y270={0}
+  y270={-8}
   text-anchor="middle"
   dominant-baseline="central"
 >
@@ -58,14 +58,14 @@
   IN
 </UprightText>
 
-<circle cx={-halfWidth} cy="0" r="1" class="opaque" data-pin-id="FLD" data-pin-dir="left" />
+<circle cx={halfWidth} cy="10" r="1" class="opaque" data-pin-id="FLD" data-pin-dir="right" />
 <UprightText
   class="pin"
-  x0={-halfWidth + 3}
-  y0={0}
-  x180={-halfWidth + 3}
-  y180={0}
-  text-anchor="start"
+  x0={halfWidth - 3}
+  y0={10}
+  x180={halfWidth - 3}
+  y180={10}
+  text-anchor="end"
   dominant-baseline="central"
 >
   FLD
@@ -85,13 +85,13 @@
 </UprightText>
 
 {#if hasLamp}
-  <circle cx={halfWidth} cy="0" r="1" class="opaque" data-pin-id="LAMP" data-pin-dir="right" />
+  <circle cx={halfWidth} cy="-10" r="1" class="opaque" data-pin-id="LAMP" data-pin-dir="right" />
   <UprightText
     class="pin"
     x0={halfWidth - 3}
-    y0={0}
+    y0={-10}
     x180={halfWidth - 3}
-    y180={0}
+    y180={-10}
     text-anchor="end"
     dominant-baseline="central"
   >
@@ -99,8 +99,8 @@
   </UprightText>
 {/if}
 
-<!-- The label off the upper-left corner, clear of the wires that leave the
-     middle of each side, level at every rotation. -->
+<!-- The label off the upper-left corner, clear of the wires, level at every
+     rotation. -->
 {#if device.label}
   <UprightText
     class="label"
