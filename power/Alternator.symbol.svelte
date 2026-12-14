@@ -6,8 +6,11 @@
 
   // The machine: a circle with "ALT" and a sine wave. B+ is a stud on the
   // right edge, the field terminal on the left edge (toward a regulator
-  // beside it) and the case ground at the bottom.
+  // beside it) and the case ground at the bottom. The ground is a hide
+  // group: hidden, the alternator grounds through its case and mount, and
+  // its terminal is not drawn.
   const radius = 20;
+  const hasGround = $derived(Object.hasOwn(device.pins, 'GND'));
 </script>
 
 {#snippet studTerminal({
@@ -75,21 +78,24 @@
 {@render studTerminal({ x: radius, y: 0, size: 4, pinId: 'B+', dir: 'right' })}
 <UprightText class="pin" x0={26} x180={26} y0={-6} y180={-6} text-anchor="start">B+</UprightText>
 
-<!-- Field terminal (left) and case ground (bottom), on the circle's edge. -->
+<!-- Field terminal (left) and case ground (bottom, when given), on the
+     circle's edge. -->
 <circle cx={-radius} cy="0" r="1" class="opaque" data-pin-id="FLD" data-pin-dir="left" />
 <UprightText class="pin" x0={-22} x180={-22} y0={-4} y180={-4} text-anchor="end">FLD</UprightText>
-<circle cx="0" cy={radius} r="1" class="opaque" data-pin-id="GND" data-pin-dir="down" />
-<UprightText
-  class="pin"
-  x0={3}
-  x180={3}
-  y0={radius + 5}
-  y180={radius + 5}
-  text-anchor="start"
-  dominant-baseline="central"
->
-  GND
-</UprightText>
+{#if hasGround}
+  <circle cx="0" cy={radius} r="1" class="opaque" data-pin-id="GND" data-pin-dir="down" />
+  <UprightText
+    class="pin"
+    x0={3}
+    x180={3}
+    y0={radius + 5}
+    y180={radius + 5}
+    text-anchor="start"
+    dominant-baseline="central"
+  >
+    GND
+  </UprightText>
+{/if}
 
 <!-- The label on the side that has no terminal: above the circle, below it
      when upside down; beside it, along the circle, when it lies. -->
