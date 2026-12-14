@@ -31,20 +31,19 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ### Power and charging
 
-| Device                  | Description                                                                                                                          |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `Battery`               | Battery, generic: positive and negative terminals                                                                                    |
-| `Alternator`            | Alternator, generic, externally regulated: B+ output stud, field terminal and case ground                                            |
-| `VoltageRegulator`      | Voltage regulator, generic, for an externally regulated alternator: field supply in, field out, ground and a low-voltage lamp output |
-| `OverVoltageProtection` | Over-voltage protection, generic crowbar module on the alternator field supply                                                       |
-| `BCAlternator`          | Alternator with a B+ output stud and a field terminal                                                                                |
-| `BCRegulator`           | B&C LR3D-14 14 V external alternator voltage regulator                                                                               |
-| `EarthX`                | EarthX battery                                                                                                                       |
-| `Contactor`             | 500 A 12 V SPST-NO sealed contactor, M8 studs, dual coil with suppression                                                            |
-| `Bussmann37701`         | Eaton Bussmann 37701 power fuse module: two fused outputs, up to 60 A each, stud terminals                                           |
-| `Bussmann37702`         | Eaton Bussmann 37702 power relay module: 12 V relay, 70 A, a switched and a non-switched fused output, stud terminals                |
-| `Bussmann37703`         | Eaton Bussmann 37703 power relay module: as the 37702 with a 24 V relay, 25 A                                                        |
-| `Shunt`                 | Ammeter shunt, 50 mV at 100 A; for example, the Garmin G3X shunt for the GEA 24 shunt inputs                                         |
+| Device                  | Description                                                                                                                                                                   |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Battery`               | Battery, generic: positive and negative terminals                                                                                                                             |
+| `Alternator`            | Alternator, generic, externally regulated: B+ output stud, field terminal and case ground (hideable). From the former `BCAlternator`: pin `1` → `B+`, `2` → `FLD`, hide `GND` |
+| `VoltageRegulator`      | Voltage regulator, generic, for an externally regulated alternator: field supply in, field out, ground and a low-voltage lamp output                                          |
+| `OverVoltageProtection` | Over-voltage protection, generic crowbar module on the alternator field supply                                                                                                |
+| `BCRegulator`           | B&C LR3D-14 14 V external alternator voltage regulator                                                                                                                        |
+| `EarthX`                | EarthX battery                                                                                                                                                                |
+| `Contactor`             | 500 A 12 V SPST-NO sealed contactor, M8 studs, dual coil with suppression                                                                                                     |
+| `Bussmann37701`         | Eaton Bussmann 37701 power fuse module: two fused outputs, up to 60 A each, stud terminals                                                                                    |
+| `Bussmann37702`         | Eaton Bussmann 37702 power relay module: 12 V relay, 70 A, a switched and a non-switched fused output, stud terminals                                                         |
+| `Bussmann37703`         | Eaton Bussmann 37703 power relay module: as the 37702 with a 24 V relay, 25 A                                                                                                 |
+| `Shunt`                 | Ammeter shunt, 50 mV at 100 A; for example, the Garmin G3X shunt for the GEA 24 shunt inputs                                                                                  |
 
 ### Garmin
 
@@ -112,7 +111,7 @@ A placeholder stands in for a pin a template could not know, such as the bus tha
 
 ## Symbols
 
-Most devices name no symbol and are drawn with the editor's built-in generic device symbol: a box with its pins and connectors. These have their own drawing: the alternators, the generic battery (two cells), the over-voltage protection (a thyristor crowbar), the warning light (a lamp), the circuit breaker (an arc with a reset button), the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, the trim servo and flap actuator (a motor driving a position potentiometer), connectors, the Contura, Honeywell and generic switches, and the placeholders.
+Most devices name no symbol and are drawn with the editor's built-in generic device symbol: a box with its pins and connectors. These have their own drawing: the alternator, the generic battery (two cells), the over-voltage protection (a thyristor crowbar), the warning light (a lamp), the circuit breaker (an arc with a reset button), the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, the trim servo and flap actuator (a motor driving a position potentiometer), connectors, the Contura, Honeywell and generic switches, and the placeholders.
 
 Where a wire leaves a diagram, its end is drawn with a portal symbol: the editor's built-in default portal for a pin that names none, or the catalog's `Power`, `Ground`, `Stud`, `GroundStud` or `Backshell`, or a placeholder's own (`PowerFeed`, `GroundReturn`, `SignalEnd`).
 

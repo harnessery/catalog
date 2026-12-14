@@ -37,7 +37,7 @@
 {/snippet}
 
 <!-- The shunt renders as a body rectangle with the current-path studs mounted
-     on the left/right body edges (like Contactor / BCAlternator) and the sense
+     on the left/right body edges (like Contactor / Alternator) and the sense
      terminals as pin circles at the top boundary (like Contactor's X1/X2). No
      leads: a wire attaches directly at a stud or a sense pin circle. -->
 
