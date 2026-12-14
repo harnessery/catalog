@@ -1,0 +1,30 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Alternator, generic, externally regulated: B+ output stud, field terminal and case ground",
+  "pins": {
+    "B+": {
+      "signal": "B+",
+      "portal": "Stud",
+      "termination": "stud"
+    },
+    "FLD": {
+      "signal": "FLD",
+      "termination": "faston tab"
+    },
+    "GND": {
+      "signal": "GND",
+      "portal": "Ground",
+      "termination": "stud"
+    }
+  },
+  "transfers": [
+    {
+      "from": "GND",
+      "to": "B+",
+      "rule": {
+        "type": "power"
+      }
+    }
+  ],
+  "symbol": "Alternator"
+}

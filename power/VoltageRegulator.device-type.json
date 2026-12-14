@@ -1,0 +1,25 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Voltage regulator, generic, for an externally regulated alternator: field supply in, field out, ground, and a low-voltage warning lamp output",
+  "pins": {
+    "IN": {
+      "signal": "FLD SUPPLY",
+      "termination": "faston tab"
+    },
+    "FLD": {
+      "signal": "FLD",
+      "termination": "faston tab"
+    },
+    "GND": {
+      "signal": "GND",
+      "portal": "Ground",
+      "termination": "faston tab"
+    },
+    "LAMP": {
+      "signal": "LAMP",
+      "hideGroup": "lamp",
+      "termination": "faston tab"
+    }
+  },
+  "symbol": "VoltageRegulator"
+}
