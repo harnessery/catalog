@@ -64,8 +64,12 @@ function hasCenter(params: TemplateParameters): boolean {
 
 function positions(params: TemplateParameters): string {
   const on = params.momentary ? '(ON)' : 'ON';
-  if (params.throw === 'single') return `${on}-OFF`;
-  if (hasCenter(params)) return `${on}-OFF-${on}`;
+  if (params.throw === 'single') {
+    return `${on}-OFF`;
+  }
+  if (hasCenter(params)) {
+    return `${on}-OFF-${on}`;
+  }
   // Without a center position the lever rests on the top throw; only the bottom throw is momentary.
   return `ON-${on}`;
 }
