@@ -29,16 +29,18 @@
   class="area"
 />
 
+<!-- "VR" toward the side with no terminal labels: left of centre lying down,
+     and away from the two outputs when standing on end. -->
 <UprightText
   class="biglabel"
   x0={-8}
   y0={0}
-  x90={0}
-  y90={8}
+  x90={-10}
+  y90={0}
   x180={8}
   y180={0}
-  x270={0}
-  y270={-8}
+  x270={-10}
+  y270={0}
   text-anchor="middle"
   dominant-baseline="central"
 >
