@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { UprightText } from '@harnessery/sdk';
+  import { UprightText, textWidth } from '@harnessery/sdk';
 
   let { device }: { device: SymbolDevice } = $props();
 
@@ -46,6 +46,19 @@
     return placed.map((section) => ({ ...section, top: section.top - top / 2 }));
   });
   const length = $derived(sections.reduce((sum, section) => sum + section.length, 0));
+
+  // The label and part sit beside the ends, never beyond them on the bus's
+  // axis: a wire reaches a stud on that axis, or by a 45 degree diagonal of
+  // up to 14 units from either side and then straight on or square to the
+  // bus, and none of these touches the text. The label is at the upper left
+  // of the end that is on top as drawn (STUD1's end, or STUD2's when the bus
+  // is upside down), the part at the lower left of the other end: its near
+  // edge `textInset` left of the axis, its near side `textGap` past the
+  // stud's centre.
+  const textInset = 18;
+  const textGap = 16;
+  const labelWidth = $derived(device.label ? textWidth(device.label, 6) : 0);
+  const partWidth = $derived(device.part ? textWidth(device.part, 6) : 0);
 </script>
 
 {#snippet studTerminal({
@@ -202,28 +215,31 @@
   {/each}
 {/each}
 
-<!-- Label -->
+<!-- Label: upper left of the top end; upside down, the same place on the
+     screen (the 180 copy is start-anchored, so it starts its width further
+     left). Standing on end, it runs along the bus past the stud, off the
+     axis. -->
 {#if device.label}
   <UprightText
     class="label"
-    x0={0}
-    x180={0}
-    y0={-length / 2 - 10}
-    y180={length / 2 + 10}
-    text-anchor="middle"
-    dominant-baseline="text-bottom"
+    x0={-textInset}
+    y0={-length / 2 - textGap}
+    x180={textInset + labelWidth}
+    y180={length / 2 + textGap}
+    text-anchor="end"
   >
     {device.label}
   </UprightText>
 {/if}
+<!-- Part: lower left of the bottom end, likewise. -->
 {#if device.part}
   <UprightText
     class="part"
-    x0={0}
-    x180={0}
-    y0={length / 2 + 10}
-    y180={-length / 2 - 10}
-    text-anchor="middle"
+    x0={-textInset}
+    y0={length / 2 + textGap}
+    x180={textInset + partWidth}
+    y180={-length / 2 - textGap}
+    text-anchor="end"
     dominant-baseline="hanging"
   >
     {device.part}
