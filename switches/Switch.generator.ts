@@ -13,6 +13,8 @@ export type TemplateParameters = {
   poles: Poles;
   throw: Throw;
   momentary: boolean;
+  /** Double throw only: the lever rests in a center OFF position between the two throws. */
+  center?: boolean;
 };
 
 /**
@@ -44,19 +46,39 @@ export const templateParameterAttributes: AttributeDefinition[] = [
     key: 'momentary',
     type: 'boolean',
     label: 'Momentary',
-    description: 'If true, the ON position is momentary (spring-return to OFF).',
+    description:
+      'If true, the ON position is momentary (spring-return to OFF). With a center OFF position, both throws are momentary.',
+  },
+  {
+    key: 'center',
+    type: 'boolean',
+    label: 'Center OFF',
+    description:
+      'Double throw only: the lever rests in a center OFF position between the two throws (ON-OFF-ON, or (ON)-OFF-(ON) when momentary).',
   },
 ];
+
+function hasCenter(params: TemplateParameters): boolean {
+  return params.throw === 'double' && params.center === true;
+}
+
+function positions(params: TemplateParameters): string {
+  const on = params.momentary ? '(ON)' : 'ON';
+  if (params.throw === 'single') return `${on}-OFF`;
+  if (hasCenter(params)) return `${on}-OFF-${on}`;
+  // Without a center position the lever rests on the top throw; only the bottom throw is momentary.
+  return `ON-${on}`;
+}
 
 function switchDescription(params: TemplateParameters): string {
   const pole = params.poles === 1 ? 'Single Pole' : 'Double Pole';
   const thr = params.throw === 'single' ? 'Single Throw' : 'Double Throw';
-  const mom = params.momentary ? ' (ON)-OFF Momentary' : ' ON-OFF';
-  return `Switch ${pole} ${thr}${mom}`;
+  return `Switch ${pole} ${thr} ${positions(params)}`;
 }
 
 export function generateDeviceType(params: TemplateParameters): GenerateDeviceTypeResult {
   const { poles: poleCount, throw: throwType, momentary } = params;
+  const center = hasCenter(params);
 
   const transfers: DeviceType['transfers'] = [];
   const pinSet = new Set<string>();
@@ -120,6 +142,13 @@ export function generateDeviceType(params: TemplateParameters): GenerateDeviceTy
       label: 'Momentary',
       readOnly: true,
       default: momentary,
+    },
+    {
+      key: 'center',
+      type: 'boolean',
+      label: 'Center OFF',
+      readOnly: true,
+      default: center,
     },
   ];
 

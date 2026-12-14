@@ -9,6 +9,10 @@
   const throwType = $derived(String(device.attributes.throw ?? 'single'));
   const doubleThrow = $derived(throwType === 'double');
   const momentary = $derived(device.attributes.momentary === true);
+  // Center OFF (double throw only): the lever rests between the throws, and
+  // when momentary both throws spring back to it.
+  const center = $derived(doubleThrow && device.attributes.center === true);
+  const arrow = $derived<'up' | 'center'>(center ? 'center' : 'up');
 
   const stackHeight = $derived(dualPole ? 40 : 20);
   const y0 = $derived(dualPole ? 22.5 : 12.5);
@@ -96,27 +100,30 @@
 {#if dualPole}
   <g transform="translate(0, -10)">
     {@render switchPole({
-      arrow: 'up',
+      arrow,
       polePin: 2,
       topPin: doubleThrow ? 1 : undefined,
+      topMomentary: center && momentary,
       bottomPin: 3,
       bottomMomentary: momentary,
     })}
   </g>
   <g transform="translate(0, 10)">
     {@render switchPole({
-      arrow: 'up',
+      arrow,
       polePin: 5,
       topPin: doubleThrow ? 4 : undefined,
+      topMomentary: center && momentary,
       bottomPin: 6,
       bottomMomentary: momentary,
     })}
   </g>
 {:else}
   {@render switchPole({
-    arrow: 'up',
+    arrow,
     polePin: 2,
     topPin: doubleThrow ? 1 : undefined,
+    topMomentary: center && momentary,
     bottomPin: 3,
     bottomMomentary: momentary,
   })}
