@@ -1,0 +1,11 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Magneto, generic: the P-lead terminal; the magneto fires unless its P-lead is grounded, and its case grounds through the engine",
+  "pins": {
+    "P": {
+      "signal": "P-LEAD",
+      "termination": "P-lead terminal"
+    }
+  },
+  "symbol": "Magneto"
+}
