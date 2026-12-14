@@ -1,0 +1,26 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Battery, generic: positive and negative terminals",
+  "pins": {
+    "POS": {
+      "signal": "BAT+",
+      "portal": "Stud",
+      "termination": "terminal post"
+    },
+    "NEG": {
+      "signal": "GND",
+      "portal": "Ground",
+      "termination": "terminal post"
+    }
+  },
+  "transfers": [
+    {
+      "from": "NEG",
+      "to": "POS",
+      "rule": {
+        "type": "power"
+      }
+    }
+  ],
+  "symbol": "Battery"
+}
