@@ -1,0 +1,32 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Circuit breaker, generic, push-to-reset: a line and a load terminal; each device sets its rating",
+  "pins": {
+    "LINE": {
+      "signal": "LINE",
+      "termination": "screw terminal"
+    },
+    "LOAD": {
+      "signal": "LOAD",
+      "termination": "screw terminal"
+    }
+  },
+  "transfers": [
+    {
+      "from": "LINE",
+      "to": "LOAD",
+      "rule": {
+        "type": "fuse"
+      }
+    }
+  ],
+  "attributes": [
+    {
+      "key": "rating",
+      "type": "string",
+      "label": "Rating",
+      "description": "The trip rating, such as 5A, written beside the breaker."
+    }
+  ],
+  "symbol": "CircuitBreaker"
+}

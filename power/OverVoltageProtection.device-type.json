@@ -1,6 +1,6 @@
 {
   "$schema": "https://harnessery.com/schemas/device-type/v1",
-  "description": "Over-voltage protection, generic crowbar module: across the alternator field supply, it shorts the supply to ground above its trip voltage, which opens the field supply's fuse or breaker",
+  "description": "Over-voltage protection, generic crowbar module: across the alternator field supply, it shorts the supply to ground above its trip voltage, which trips the field supply's circuit breaker",
   "pins": {
     "IN": {
       "signal": "FLD SUPPLY",
