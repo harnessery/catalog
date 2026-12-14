@@ -1,0 +1,37 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "_meta": {
+    "source": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": "",
+      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+    },
+    "generatedFrom": "VoltageRegulator",
+    "sourceHash": "c6a43c13"
+  },
+  "connectors": {},
+  "description": "Voltage regulator, generic, for an externally regulated alternator: field supply in, field out, a low-voltage warning lamp output, and ground",
+  "pinOrderable": true,
+  "pins": {
+    "IN": {
+      "signal": "FLD SUPPLY",
+      "termination": "faston tab"
+    },
+    "FLD": {
+      "signal": "FLD",
+      "termination": "faston tab"
+    },
+    "GND": {
+      "signal": "GND",
+      "portal": "Ground",
+      "termination": "faston tab"
+    },
+    "LAMP": {
+      "signal": "LAMP",
+      "termination": "faston tab"
+    }
+  },
+  "pinsHideable": true,
+  "transfers": []
+}

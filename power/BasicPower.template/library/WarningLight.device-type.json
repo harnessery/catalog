@@ -1,0 +1,66 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "_meta": {
+    "source": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": "",
+      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+    },
+    "generatedFrom": "WarningLight",
+    "sourceHash": "87fcb4f7"
+  },
+  "attributes": [
+    {
+      "key": "color",
+      "type": "string",
+      "label": "Color",
+      "description": "The lens color, written beside the light.",
+      "default": "amber",
+      "options": [
+        {
+          "label": "Red",
+          "value": "red"
+        },
+        {
+          "label": "Amber",
+          "value": "amber"
+        },
+        {
+          "label": "Green",
+          "value": "green"
+        },
+        {
+          "label": "Blue",
+          "value": "blue"
+        },
+        {
+          "label": "White",
+          "value": "white"
+        }
+      ]
+    }
+  ],
+  "connectors": {},
+  "description": "Warning light, generic panel indicator: a power side and a ground side, the ground often switched by the unit it warns for",
+  "pins": {
+    "PWR": {
+      "signal": "POWER",
+      "termination": "wire"
+    },
+    "GND": {
+      "signal": "GND",
+      "termination": "wire"
+    }
+  },
+  "symbol": "WarningLight",
+  "transfers": [
+    {
+      "from": "PWR",
+      "to": "GND",
+      "rule": {
+        "type": "load"
+      }
+    }
+  ]
+}
