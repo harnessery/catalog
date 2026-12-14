@@ -17,9 +17,9 @@
     },
     "LAMP": {
       "signal": "LAMP",
-      "hideGroup": "lamp",
       "termination": "faston tab"
     }
   },
-  "symbol": "VoltageRegulator"
+  "pinsHideable": true,
+  "pinOrderable": true
 }

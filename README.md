@@ -112,7 +112,7 @@ A placeholder stands in for a pin a template could not know, such as the bus tha
 
 ## Symbols
 
-Most devices name no symbol and are drawn with the editor's built-in generic device symbol: a box with its pins and connectors. These have their own drawing: the alternators, the generic battery (two cells), the voltage regulator, the over-voltage protection (a thyristor crowbar), the warning light (a lamp), the circuit breaker (an arc with a reset button), the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, the trim servo and flap actuator (a motor driving a position potentiometer), connectors, the Contura, Honeywell and generic switches, and the placeholders.
+Most devices name no symbol and are drawn with the editor's built-in generic device symbol: a box with its pins and connectors. These have their own drawing: the alternators, the generic battery (two cells), the over-voltage protection (a thyristor crowbar), the warning light (a lamp), the circuit breaker (an arc with a reset button), the contactor, the EarthX battery, fuses and fuse blocks, the Bussmann fuse and relay modules, diodes, splices, grounds and the ground block, the KEY100 sensor, the fuel sender, the shunt, the trim servo and flap actuator (a motor driving a position potentiometer), connectors, the Contura, Honeywell and generic switches, and the placeholders.
 
 Where a wire leaves a diagram, its end is drawn with a portal symbol: the editor's built-in default portal for a pin that names none, or the catalog's `Power`, `Ground`, `Stud`, `GroundStud` or `Backshell`, or a placeholder's own (`PowerFeed`, `GroundReturn`, `SignalEnd`).
 
