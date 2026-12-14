@@ -1,0 +1,330 @@
+{
+  "$schema": "https://harnessery.com/schemas/schematic/v1",
+  "cables": {},
+  "connections": {
+    "walt0001": {
+      "from": {
+        "device": "altr0001",
+        "pin": "B+"
+      },
+      "to": {
+        "device": "shnt0001",
+        "pin": "STUD1"
+      },
+      "gauge": "6AWG"
+    },
+    "walt0002": {
+      "from": {
+        "device": "shnt0001",
+        "pin": "STUD2"
+      },
+      "to": {
+        "device": "afus0001",
+        "pin": "1"
+      },
+      "gauge": "6AWG",
+      "label": "ALT B+"
+    },
+    "walt0003": {
+      "from": {
+        "device": "afus0001",
+        "pin": "2"
+      },
+      "to": {
+        "device": "mbus0001",
+        "pin": "STUD2"
+      },
+      "gauge": "6AWG",
+      "label": "ALT B+"
+    },
+    "wbat0001": {
+      "from": {
+        "device": "batt0001",
+        "pin": "POS"
+      },
+      "to": {
+        "device": "cont0001",
+        "pin": "1"
+      },
+      "gauge": "4AWG",
+      "label": "BAT"
+    },
+    "wbat0002": {
+      "from": {
+        "device": "batt0001",
+        "pin": "NEG"
+      },
+      "to": {
+        "device": "gblk0001",
+        "pin": "7"
+      },
+      "gauge": "4AWG",
+      "label": "BAT GND"
+    },
+    "wbus0001": {
+      "from": {
+        "device": "cont0001",
+        "pin": "2"
+      },
+      "to": {
+        "device": "mbus0001",
+        "pin": "STUD1"
+      },
+      "gauge": "6AWG",
+      "label": "MAIN BUS FEED"
+    },
+    "wcoi0001": {
+      "from": {
+        "device": "cont0001",
+        "pin": "3"
+      },
+      "to": {
+        "device": "cont0001",
+        "pin": "1"
+      },
+      "gauge": "20AWG",
+      "label": "CONT COIL",
+      "notes": "Coil feed from the battery stud."
+    },
+    "wcoi0002": {
+      "from": {
+        "device": "cont0001",
+        "pin": "4"
+      },
+      "to": {
+        "device": "mast0001",
+        "pin": "3"
+      },
+      "gauge": "20AWG",
+      "label": "MASTER BAT"
+    },
+    "wfld0001": {
+      "from": {
+        "device": "mbus0001",
+        "pin": "STUD1"
+      },
+      "to": {
+        "device": "cbrk0001",
+        "pin": "LINE"
+      },
+      "gauge": "18AWG"
+    },
+    "wfld0002": {
+      "from": {
+        "device": "mast0001",
+        "pin": "5"
+      },
+      "to": {
+        "device": "ovpr0001",
+        "pin": "IN"
+      },
+      "gauge": "18AWG",
+      "label": "ALT FLD SW"
+    },
+    "wfld0003": {
+      "from": {
+        "device": "vreg0001",
+        "pin": "FLD"
+      },
+      "to": {
+        "device": "altr0001",
+        "pin": "FLD"
+      },
+      "gauge": "18AWG",
+      "label": "FIELD"
+    },
+    "wfld0004": {
+      "from": {
+        "device": "cbrk0001",
+        "pin": "LOAD"
+      },
+      "to": {
+        "device": "mast0001",
+        "pin": "6"
+      },
+      "gauge": "18AWG",
+      "label": "ALT FLD"
+    },
+    "wgnd0001": {
+      "from": {
+        "device": "mast0001",
+        "pin": "2"
+      },
+      "to": {
+        "device": "gblk0001",
+        "pin": "1"
+      },
+      "gauge": "20AWG",
+      "label": "MASTER BAT GND"
+    },
+    "wgnd0002": {
+      "from": {
+        "device": "ovpr0001",
+        "pin": "GND"
+      },
+      "to": {
+        "device": "gblk0001",
+        "pin": "2"
+      },
+      "gauge": "18AWG",
+      "label": "OV GND"
+    },
+    "wgnd0003": {
+      "from": {
+        "device": "vreg0001",
+        "pin": "GND"
+      },
+      "to": {
+        "device": "gblk0001",
+        "pin": "4"
+      },
+      "gauge": "18AWG",
+      "label": "VR GND"
+    },
+    "wgnd0004": {
+      "from": {
+        "device": "altr0001",
+        "pin": "GND"
+      },
+      "to": {
+        "device": "gblk0001",
+        "pin": "6"
+      },
+      "gauge": "10AWG",
+      "label": "ALT GND"
+    },
+    "wlmp0001": {
+      "from": {
+        "device": "lvwl0001",
+        "pin": "GND"
+      },
+      "to": {
+        "device": "vreg0001",
+        "pin": "LAMP"
+      },
+      "gauge": "22AWG",
+      "label": "LV LAMP"
+    },
+    "wlmp0002": {
+      "from": {
+        "device": "mbus0001",
+        "pin": "3"
+      },
+      "to": {
+        "device": "lvwl0001",
+        "pin": "PWR"
+      },
+      "gauge": "22AWG",
+      "label": "LV WARN"
+    },
+    "wovp0001": {
+      "from": {
+        "device": "ovpr0001",
+        "pin": "IN"
+      },
+      "to": {
+        "device": "vreg0001",
+        "pin": "IN"
+      },
+      "gauge": "18AWG",
+      "label": "ALT FLD SW"
+    }
+  },
+  "devices": {
+    "afus0001": {
+      "type": "Fuse",
+      "label": "ALT OUTPUT",
+      "notes": "Protects the alternator output wire, at its bus end; sized for the alternator (60 A here, an example)."
+    },
+    "altr0001": {
+      "type": "Alternator",
+      "label": "ALTERNATOR"
+    },
+    "batt0001": {
+      "type": "Battery",
+      "label": "BATTERY"
+    },
+    "cbrk0001": {
+      "type": "CircuitBreaker",
+      "label": "ALT FLD",
+      "rating": "5A",
+      "notes": "Protects the alternator field supply, fed from the bus stud. A crowbar trip opens it, and it can be reset."
+    },
+    "cont0001": {
+      "type": "Contactor",
+      "label": "BAT CONTACTOR",
+      "notes": "Closed by the BAT half of the master switch, which grounds its coil; the coil is fed from the battery stud."
+    },
+    "gblk0001": {
+      "type": "ForestGround",
+      "label": "GND BLOCK",
+      "columns": 6,
+      "rows": 1,
+      "stud": true,
+      "notes": "The airframe ground point: the battery negative on the stud, the returns on the tabs."
+    },
+    "lvwl0001": {
+      "type": "WarningLight",
+      "label": "LOW VOLTS",
+      "color": "amber",
+      "notes": "Lit by the regulator when the bus voltage is low, as when the alternator is not charging."
+    },
+    "mast0001": {
+      "type": "Switch",
+      "label": "MASTER",
+      "poles": 2,
+      "throw": "single",
+      "momentary": false,
+      "center": false,
+      "notes": "Split master: the BAT half (pins 2, 3) grounds the battery contactor coil, the ALT half (pins 5, 6) switches the alternator field supply. A split rocker lets ALT be off with BAT on, never ALT on with BAT off."
+    },
+    "mbus0001": {
+      "type": "FuseBlock",
+      "label": "MAIN BUS",
+      "positions": 6,
+      "dual": true,
+      "split": 0,
+      "pins": {
+        "1": {
+          "signal": "SPARE",
+          "rating": "5A"
+        },
+        "2": {
+          "signal": "SPARE",
+          "rating": "5A"
+        },
+        "3": {
+          "signal": "LV WARN",
+          "rating": "2A"
+        },
+        "4": {
+          "signal": "SPARE",
+          "rating": "5A"
+        },
+        "5": {
+          "signal": "SPARE",
+          "rating": "5A"
+        },
+        "6": {
+          "signal": "SPARE",
+          "rating": "5A"
+        }
+      },
+      "notes": "Fed by the battery through the contactor (top stud) and by the alternator (bottom stud); the top stud also feeds the ALT FLD breaker. The spare positions are for other circuits."
+    },
+    "ovpr0001": {
+      "type": "OverVoltageProtection",
+      "label": "OV PROT",
+      "notes": "Across the field supply: above its trip voltage it shorts the supply, which trips the ALT FLD breaker and takes the alternator off line."
+    },
+    "shnt0001": {
+      "type": "Shunt",
+      "label": "ALT SHUNT",
+      "notes": "Ammeter shunt in the alternator output; its sense terminals go to an ammeter or an engine monitor."
+    },
+    "vreg0001": {
+      "type": "VoltageRegulator",
+      "label": "VOLT REG"
+    }
+  }
+}

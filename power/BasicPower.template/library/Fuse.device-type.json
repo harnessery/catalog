@@ -1,0 +1,35 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "_meta": {
+    "source": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": "",
+      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+    },
+    "generatedFrom": "Fuse",
+    "sourceHash": "43072f54"
+  },
+  "connectors": {},
+  "description": "Inline fuse holder, generic",
+  "pins": {
+    "1": {
+      "signal": "1",
+      "termination": "wire"
+    },
+    "2": {
+      "signal": "2",
+      "termination": "wire"
+    }
+  },
+  "symbol": "Fuse",
+  "transfers": [
+    {
+      "from": "1",
+      "to": "2",
+      "rule": {
+        "type": "fuse"
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "_meta": {
+    "source": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": "",
+      "commit": "49767fb82994a2c3c6f418bdd4cb8139213d2154"
+    },
+    "generatedFrom": "FuseBlock",
+    "templateParameters": {
+      "positions": 6,
+      "dual": true,
+      "split": 0
+    },
+    "sourceHash": "067a2e8c"
+  },
+  "attributeGroups": {
+    "fuse": {
+      "title": "Fuse",
+      "attributes": [
+        {
+          "key": "rating",
+          "type": "string",
+          "label": "Rating"
+        },
+        {
+          "key": "label",
+          "type": "string",
+          "label": "Label"
+        }
+      ]
+    }
+  },
+  "attributes": [
+    {
+      "key": "positions",
+      "type": "number",
+      "label": "Positions",
+      "readOnly": true,
+      "default": 6
+    },
+    {
+      "key": "dual",
+      "type": "boolean",
+      "label": "Dual input",
+      "readOnly": true,
+      "default": true
+    },
+    {
+      "key": "split",
+      "type": "number",
+      "label": "Split",
+      "readOnly": true,
+      "default": 0
+    }
+  ],
+  "connectors": {},
+  "description": "Fuse block",
+  "pins": {
+    "1": {
+      "signal": "OUT 1",
+      "hideGroup": "fuses",
+      "portal": "Power",
+      "attrGroup": "fuse"
+    },
+    "2": {
+      "signal": "OUT 2",
+      "hideGroup": "fuses",
+      "portal": "Power",
+      "attrGroup": "fuse"
+    },
+    "3": {
+      "signal": "OUT 3",
+      "hideGroup": "fuses",
+      "portal": "Power",
+      "attrGroup": "fuse"
+    },
+    "4": {
+      "signal": "OUT 4",
+      "hideGroup": "fuses",
+      "portal": "Power",
+      "attrGroup": "fuse"
+    },
+    "5": {
+      "signal": "OUT 5",
+      "hideGroup": "fuses",
+      "portal": "Power",
+      "attrGroup": "fuse"
+    },
+    "6": {
+      "signal": "OUT 6",
+      "hideGroup": "fuses",
+      "portal": "Power",
+      "attrGroup": "fuse"
+    },
+    "STUD1": {
+      "signal": "INPUT 1",
+      "portal": "Stud"
+    },
+    "STUD2": {
+      "signal": "INPUT 2",
+      "portal": "Stud"
+    }
+  },
+  "symbol": "FuseBlock",
+  "transfers": [
+    {
+      "from": "STUD1",
+      "to": "1",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD1",
+      "to": "2",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD1",
+      "to": "3",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD1",
+      "to": "4",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD1",
+      "to": "5",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD1",
+      "to": "6",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD2",
+      "to": "1",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD2",
+      "to": "2",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD2",
+      "to": "3",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD2",
+      "to": "4",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD2",
+      "to": "5",
+      "rule": {
+        "type": "fuse"
+      }
+    },
+    {
+      "from": "STUD2",
+      "to": "6",
+      "rule": {
+        "type": "fuse"
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "_meta": {
+    "source": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": "",
+      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+    },
+    "generatedFrom": "Switch",
+    "templateParameters": {
+      "poles": 2,
+      "throw": "single",
+      "momentary": false,
+      "center": false
+    },
+    "sourceHash": "68026aa3"
+  },
+  "attributes": [
+    {
+      "key": "poles",
+      "type": "number",
+      "label": "Poles",
+      "readOnly": true,
+      "default": 2,
+      "options": [
+        {
+          "label": "1",
+          "value": 1
+        },
+        {
+          "label": "2",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "key": "throw",
+      "type": "string",
+      "label": "Throw",
+      "readOnly": true,
+      "default": "single",
+      "options": [
+        {
+          "label": "Single",
+          "value": "single"
+        },
+        {
+          "label": "Double",
+          "value": "double"
+        }
+      ]
+    },
+    {
+      "key": "momentary",
+      "type": "boolean",
+      "label": "Momentary",
+      "readOnly": true,
+      "default": false
+    },
+    {
+      "key": "center",
+      "type": "boolean",
+      "label": "Center OFF",
+      "readOnly": true,
+      "default": false
+    }
+  ],
+  "connectors": {},
+  "description": "Switch Double Pole Single Throw ON-OFF",
+  "pins": {
+    "2": {},
+    "3": {},
+    "5": {},
+    "6": {}
+  },
+  "symbol": "Switch",
+  "transfers": [
+    {
+      "from": "2",
+      "to": "3",
+      "rule": {
+        "type": "switched"
+      }
+    },
+    {
+      "from": "5",
+      "to": "6",
+      "rule": {
+        "type": "switched"
+      }
+    }
+  ]
+}

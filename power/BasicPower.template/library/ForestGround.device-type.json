@@ -1,0 +1,94 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "_meta": {
+    "source": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": "",
+      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+    },
+    "generatedFrom": "ForestGround",
+    "templateParameters": {
+      "columns": 6,
+      "rows": 1,
+      "stud": true
+    },
+    "sourceHash": "25e48afe"
+  },
+  "attributeGroups": {
+    "tabs": {
+      "title": "Tabs",
+      "attributes": [
+        {
+          "key": "signal",
+          "type": "string",
+          "label": "Signal"
+        }
+      ]
+    }
+  },
+  "attributes": [
+    {
+      "key": "columns",
+      "type": "number",
+      "label": "Columns",
+      "readOnly": true,
+      "default": 6
+    },
+    {
+      "key": "rows",
+      "type": "number",
+      "label": "Rows",
+      "readOnly": true,
+      "default": 1
+    },
+    {
+      "key": "stud",
+      "type": "boolean",
+      "label": "Stud",
+      "readOnly": true,
+      "default": true
+    }
+  ],
+  "connectors": {},
+  "description": "Forest of tabs ground block, 6×1",
+  "pins": {
+    "1": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "2": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "3": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "4": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "5": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "6": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "7": {
+      "signal": "GND STUD",
+      "portal": "GroundStud",
+      "termination": "M6 stud"
+    }
+  },
+  "symbol": "ForestGround",
+  "transfers": []
+}
