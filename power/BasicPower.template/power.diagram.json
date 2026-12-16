@@ -45,8 +45,8 @@
     {
       "type": "device",
       "device": "gblk0001",
-      "x": 295,
-      "y": 440,
+      "x": 325,
+      "y": 520,
       "rotation": 0,
       "scale": 1,
       "showLabel": false
@@ -98,7 +98,12 @@
       "y": 360,
       "rotation": 0,
       "scale": 1,
-      "pinOrder": ["IN", "LAMP", "FLD", "GND"]
+      "pinOrder": [
+        "IN",
+        "LAMP",
+        "FLD",
+        "GND"
+      ]
     }
   ],
   "name": "Basic power",
@@ -134,7 +139,7 @@
       "waypoints": [
         {
           "x": 60,
-          "y": 440
+          "y": 520
         }
       ]
     },
@@ -221,11 +226,11 @@
         },
         {
           "x": 110,
-          "y": 420
+          "y": 500
         },
         {
-          "x": 220,
-          "y": 420
+          "x": 250,
+          "y": 500
         }
       ]
     },
@@ -234,11 +239,11 @@
       "waypoints": [
         {
           "x": 130,
-          "y": 400
+          "y": 480
         },
         {
-          "x": 230,
-          "y": 400
+          "x": 260,
+          "y": 480
         }
       ]
     },
@@ -246,31 +251,14 @@
       "connection": "wgnd0003",
       "waypoints": [
         {
-          "x": 260,
+          "x": 270,
           "y": 375
-        },
-        {
-          "x": 260,
-          "y": 410
-        },
-        {
-          "x": 240,
-          "y": 410
         }
       ]
     },
     {
       "connection": "wgnd0004",
-      "waypoints": [
-        {
-          "x": 400,
-          "y": 420
-        },
-        {
-          "x": 250,
-          "y": 420
-        }
-      ]
+      "waypoints": []
     },
     {
       "connection": "wlmp0001",
