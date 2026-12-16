@@ -1,0 +1,149 @@
+{
+  "$schema": "https://harnessery.com/schemas/schematic/v1",
+  "cables": {},
+  "connections": {
+    "wmgd0001": {
+      "from": {
+        "device": "ksw00001",
+        "pin": "GND"
+      },
+      "to": {
+        "device": "gmag0001",
+        "pin": "1"
+      },
+      "gauge": "20AWG",
+      "label": "MAG GND"
+    },
+    "wplf0001": {
+      "from": {
+        "device": "ksw00001",
+        "pin": "L"
+      },
+      "to": {
+        "device": "magl0001",
+        "pin": "P"
+      },
+      "gauge": "20AWG",
+      "label": "L P-LEAD",
+      "notes": "Shielded, the shield grounded at one end."
+    },
+    "wprt0001": {
+      "from": {
+        "device": "ksw00001",
+        "pin": "R"
+      },
+      "to": {
+        "device": "magr0001",
+        "pin": "P"
+      },
+      "gauge": "20AWG",
+      "label": "R P-LEAD",
+      "notes": "Shielded, the shield grounded at one end."
+    },
+    "wsbt0001": {
+      "from": {
+        "device": "pbat0001",
+        "pin": "1"
+      },
+      "to": {
+        "device": "stcn0001",
+        "pin": "1"
+      },
+      "gauge": "4AWG",
+      "label": "START BAT"
+    },
+    "wscg0001": {
+      "from": {
+        "device": "stcn0001",
+        "pin": "4"
+      },
+      "to": {
+        "device": "gcon0001",
+        "pin": "1"
+      },
+      "gauge": "20AWG",
+      "label": "START CONT GND"
+    },
+    "wsmt0001": {
+      "from": {
+        "device": "stcn0001",
+        "pin": "2"
+      },
+      "to": {
+        "device": "strt0001",
+        "pin": "STUD"
+      },
+      "gauge": "4AWG",
+      "label": "STARTER"
+    },
+    "wspw0001": {
+      "from": {
+        "device": "pstr0001",
+        "pin": "1"
+      },
+      "to": {
+        "device": "ksw00001",
+        "pin": "BAT"
+      },
+      "gauge": "20AWG",
+      "label": "START PWR"
+    },
+    "wssw0001": {
+      "from": {
+        "device": "ksw00001",
+        "pin": "START"
+      },
+      "to": {
+        "device": "stcn0001",
+        "pin": "3"
+      },
+      "gauge": "20AWG",
+      "label": "START SW"
+    }
+  },
+  "devices": {
+    "gcon0001": {
+      "type": "GroundReturn",
+      "label": "START CONT GND",
+      "notes": "Airframe ground, a tab of Basic power's ground block, 20 AWG: the starter contactor coil."
+    },
+    "gmag0001": {
+      "type": "GroundReturn",
+      "label": "MAG GND",
+      "notes": "Airframe ground, a tab of Basic power's ground block, 20 AWG: grounds the magneto P-leads through the key switch."
+    },
+    "ksw00001": {
+      "type": "KeySwitch",
+      "label": "IGNITION"
+    },
+    "magl0001": {
+      "type": "Magneto",
+      "label": "LEFT MAG",
+      "notes": "The magneto with the impulse coupling."
+    },
+    "magr0001": {
+      "type": "Magneto",
+      "label": "RIGHT MAG"
+    },
+    "pbat0001": {
+      "type": "PowerFeed",
+      "label": "BAT FEED",
+      "notes": "Battery contactor's bus-side stud (A2 of Basic power's battery contactor), so the starter turns only with the master on. 4 AWG, unfused."
+    },
+    "pstr0001": {
+      "type": "PowerFeed",
+      "label": "START PWR",
+      "notes": "A main bus position, 5 A: the supply the key switch sends to the starter contactor in START."
+    },
+    "stcn0001": {
+      "type": "Contactor",
+      "label": "STARTER CONT",
+      "notes": "Starter contactor: closes while the key is held in START. Its coil returns to airframe ground."
+    },
+    "strt0001": {
+      "type": "Starter",
+      "label": "STARTER",
+      "notes": "Returns through its case and the engine, which is grounded to the airframe by its own strap."
+    }
+  }
+}

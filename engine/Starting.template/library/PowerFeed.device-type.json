@@ -1,0 +1,24 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "_meta": {
+    "source": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": "",
+      "commit": "fdb2ced267920d658abb2bbe0cd19332278f40f2"
+    },
+    "generatedFrom": "PowerFeed",
+    "sourceHash": "71d8e0cb"
+  },
+  "connectors": {},
+  "description": "Placeholder for a protected feed from a bus, not chosen yet; its notes say the current to protect for. Replace it with a real pin: Connect to…",
+  "pins": {
+    "1": {
+      "signal": "POWER",
+      "portal": "PowerFeed"
+    }
+  },
+  "placeholder": true,
+  "symbol": "PowerFeed",
+  "transfers": []
+}

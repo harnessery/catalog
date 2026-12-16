@@ -1,0 +1,61 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "_meta": {
+    "source": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": "",
+      "commit": "0b10d49fc5311e95b3e1c62a49b3d40cf40e3ff8"
+    },
+    "generatedFrom": "KeySwitch",
+    "sourceHash": "72bfa4cf"
+  },
+  "connectors": {},
+  "description": "Magneto and start key switch, generic, five positions OFF, R, L, BOTH, START. A magneto fires unless its P-lead is grounded: OFF grounds both P-leads (L and R to GND); R runs the right magneto, grounding the left (L to GND); L runs the left, grounding the right (R to GND); BOTH grounds neither; START, spring-loaded back to BOTH, grounds the right P-lead (R to GND) so only the left magneto fires, as on engines whose left magneto carries the impulse coupling, and closes BAT to START",
+  "pins": {
+    "BAT": {
+      "signal": "POWER",
+      "termination": "screw terminal"
+    },
+    "GND": {
+      "signal": "GND",
+      "termination": "screw terminal"
+    },
+    "START": {
+      "signal": "START",
+      "termination": "screw terminal"
+    },
+    "L": {
+      "signal": "P-LEAD L",
+      "termination": "screw terminal"
+    },
+    "R": {
+      "signal": "P-LEAD R",
+      "termination": "screw terminal"
+    }
+  },
+  "symbol": "KeySwitch",
+  "transfers": [
+    {
+      "from": "BAT",
+      "to": "START",
+      "rule": {
+        "type": "switched"
+      }
+    },
+    {
+      "from": "L",
+      "to": "GND",
+      "rule": {
+        "type": "switched"
+      }
+    },
+    {
+      "from": "R",
+      "to": "GND",
+      "rule": {
+        "type": "switched"
+      }
+    }
+  ]
+}

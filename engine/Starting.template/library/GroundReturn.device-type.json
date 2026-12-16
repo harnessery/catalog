@@ -1,0 +1,24 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "_meta": {
+    "source": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": "",
+      "commit": "fdb2ced267920d658abb2bbe0cd19332278f40f2"
+    },
+    "generatedFrom": "GroundReturn",
+    "sourceHash": "20b8ddbd"
+  },
+  "connectors": {},
+  "description": "Placeholder for a ground point not chosen yet; its notes say airframe or avionics ground. Replace it with a real pin: Connect to…",
+  "pins": {
+    "1": {
+      "signal": "GND",
+      "portal": "GroundReturn"
+    }
+  },
+  "placeholder": true,
+  "symbol": "GroundReturn",
+  "transfers": []
+}

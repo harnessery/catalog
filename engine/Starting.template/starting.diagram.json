@@ -1,0 +1,142 @@
+{
+  "$schema": "https://harnessery.com/schemas/diagram/v1",
+  "description": "Starter, key switch and magnetos",
+  "elements": [
+    {
+      "type": "device",
+      "device": "gcon0001",
+      "x": 370,
+      "y": 356,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "gmag0001",
+      "x": 96,
+      "y": 356,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "ksw00001",
+      "x": 160,
+      "y": 200,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "magl0001",
+      "x": 320,
+      "y": 210,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "magr0001",
+      "x": 320,
+      "y": 290,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "pbat0001",
+      "x": 100,
+      "y": 92,
+      "rotation": 90,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "pstr0001",
+      "x": 40,
+      "y": 200,
+      "rotation": 90,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "stcn0001",
+      "x": 260,
+      "y": 100,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "strt0001",
+      "x": 420,
+      "y": 92,
+      "rotation": 0,
+      "scale": 1,
+      "hiddenPins": ["GND"]
+    }
+  ],
+  "name": "Starting",
+  "paths": [
+    {
+      "connection": "wmgd0001",
+      "waypoints": [
+        {
+          "x": 96,
+          "y": 210
+        }
+      ]
+    },
+    {
+      "connection": "wplf0001",
+      "waypoints": []
+    },
+    {
+      "connection": "wprt0001",
+      "waypoints": [
+        {
+          "x": 260,
+          "y": 220
+        },
+        {
+          "x": 260,
+          "y": 290
+        }
+      ]
+    },
+    {
+      "connection": "wsbt0001",
+      "waypoints": []
+    },
+    {
+      "connection": "wscg0001",
+      "waypoints": [
+        {
+          "x": 370,
+          "y": 106
+        }
+      ]
+    },
+    {
+      "connection": "wsmt0001",
+      "waypoints": []
+    },
+    {
+      "connection": "wspw0001",
+      "waypoints": []
+    },
+    {
+      "connection": "wssw0001",
+      "waypoints": [
+        {
+          "x": 224,
+          "y": 200
+        },
+        {
+          "x": 224,
+          "y": 106
+        }
+      ]
+    }
+  ]
+}
