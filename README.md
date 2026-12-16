@@ -1,18 +1,23 @@
 # Harnessery catalog
 
-The default device catalog for [Harnessery](https://github.com/harnessery), a wiring editor for experimental aircraft. It is the list of devices you can add to a project from the catalog: each one comes with its pins, signals and the symbol that draws it on a diagram.
+The default device catalog for [Harnessery](https://github.com/harnessery), a wiring editor for experimental aircraft and vehicles. It is the list of devices you can add to a project from the catalog: each one comes with its pins, signals and the symbol that draws it on a diagram.
 
 A device you add is copied into your project. Your project changes only when you update a device from the catalog yourself.
 
 ## Folders
 
-The catalog is a tree of folders, shown in the editor's catalog dialogs. A folder is only for browsing: a device is named without it.
+The catalog is a tree of folders, shown in the editor's catalog dialogs. A folder is only for browsing: a device is named without it, and moving one between folders changes nothing in a project that uses it.
 
-- **The top level is what a part does**: `avionics`, `bus`, `common`, `engine`, `lighting`, `placeholders`, `power`, `switches`.
-- **A manufacturer gets its own folder only for a family of parts**, such as `avionics/garmin` or `lighting/flyleds`. Any other manufacturer's part goes in the folder for what it does, with the manufacturer in its name and description, so a search finds it.
-- **`common` holds parts that are not any one manufacturer's**: fuses, diodes, splices, connectors, relays, and a generic two-wire load.
-- **`placeholders`** holds the stand-ins a template uses for a pin it cannot know, each to be replaced with a real pin.
-- **`unsupported`** holds rare or one-off parts, kept but not maintained like the rest.
+The top level is the area a part belongs to. A project can use the whole catalog or only some of these folders:
+
+- **`aviation`**: parts and templates only an aircraft uses: avionics, magnetos and the key switch, aircraft lighting, aircraft power templates.
+- **`automotive`**: parts and templates only a vehicle uses. Empty for now: today's vehicle parts are all in `common`.
+- **`common`**: parts any area uses: fuses, diodes, splices, connectors, relays, a generic load, and the `bus`, `engine`, `power` and `switches` parts that are not one area's, with the `placeholders` and `portals` every template draws with.
+- **`unsupported`**: rare or one-off parts, kept but not maintained like the rest.
+
+Inside an area, a folder is what a part does (`power`, `engine`, `lighting`). A manufacturer gets its own folder only for a family of parts, such as `aviation/avionics/garmin` or `aviation/lighting/flyleds`; any other manufacturer's part goes in the folder for what it does, with the manufacturer in its name and description, so a search finds it. A part that belongs to more than one area goes in `common`.
+
+`common/placeholders` holds the stand-ins a template uses for a pin it cannot know, each to be replaced with a real pin.
 
 ## Templates
 
@@ -32,11 +37,11 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 A project template is a piece of a wiring project, its devices, wires and diagrams, that you add to your project in one step from the editor's Templates section. Each is a `<name>.template/` directory: an ordinary project plus a `template.json` with its title and a short description (a sentence or two, shown where templates are listed), and a `README.md` with the details: what it contains, what it assumes and what to connect. The editor shows the README as plain text, a paragraph per blank line, so it uses no Markdown formatting. It is shown under the description, so it continues from it and does not repeat it.
 
-| Template                | Folder             | What it adds                                                                                                                                                                                                           |
-| ----------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BasicPower`            | `power`            | Basic power: battery and contactor, split master switch, externally regulated alternator with its regulator, over-voltage protection and field breaker, alternator shunt, low-voltage light, main bus and ground block |
-| `Starting`              | `engine`           | Starting: starter contactor and starter, magneto and start key switch, two magnetos; four open ends (battery feed, start supply, two grounds) to connect                                                               |
-| `FlyLedsExteriorLights` | `lighting/flyleds` | FlyLEDs exterior lights: Essentials wingtip position and strobe lights, tail light and controller, landing and taxi lights, four panel switches; seven open ends (four feeds, three grounds) to connect                |
+| Template                | Folder                      | What it adds                                                                                                                                                                                                           |
+| ----------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BasicPower`            | `aviation/power`            | Basic power: battery and contactor, split master switch, externally regulated alternator with its regulator, over-voltage protection and field breaker, alternator shunt, low-voltage light, main bus and ground block |
+| `Starting`              | `aviation/engine`           | Starting: starter contactor and starter, magneto and start key switch, two magnetos; four open ends (battery feed, start supply, two grounds) to connect                                                               |
+| `FlyLedsExteriorLights` | `aviation/lighting/flyleds` | FlyLEDs exterior lights: Essentials wingtip position and strobe lights, tail light and controller, landing and taxi lights, four panel switches; seven open ends (four feeds, three grounds) to connect                |
 
 A template is our own drawing of a conventional arrangement. Its wire gauges and fuse ratings are examples to size for your aircraft.
 
