@@ -281,7 +281,7 @@
     "mbus0001": {
       "type": "FuseBlock",
       "label": "MAIN BUS",
-      "positions": 6,
+      "positions": 16,
       "dual": true,
       "split": 0,
       "pins": {
@@ -299,7 +299,7 @@
         },
         "4": {
           "signal": "SPARE",
-          "rating": "5A"
+          "rating": "7.5A"
         },
         "5": {
           "signal": "SPARE",
@@ -307,10 +307,50 @@
         },
         "6": {
           "signal": "SPARE",
+          "rating": "10A"
+        },
+        "7": {
+          "signal": "SPARE",
           "rating": "5A"
+        },
+        "8": {
+          "signal": "SPARE",
+          "rating": "7.5A"
+        },
+        "9": {
+          "signal": "SPARE",
+          "rating": "5A"
+        },
+        "10": {
+          "signal": "SPARE",
+          "rating": "10A"
+        },
+        "11": {
+          "signal": "SPARE",
+          "rating": "5A"
+        },
+        "12": {
+          "signal": "SPARE",
+          "rating": "7.5A"
+        },
+        "13": {
+          "signal": "SPARE",
+          "rating": "5A"
+        },
+        "14": {
+          "signal": "SPARE",
+          "rating": "10A"
+        },
+        "15": {
+          "signal": "SPARE",
+          "rating": "5A"
+        },
+        "16": {
+          "signal": "SPARE",
+          "rating": "7.5A"
         }
       },
-      "notes": "Fed by the battery through the contactor (top stud) and by the alternator (bottom stud); the top stud also feeds the ALT FLD breaker. The spare positions are for other circuits."
+      "notes": "Fed by the battery through the contactor (top stud) and by the alternator (bottom stud); the top stud also feeds the ALT FLD breaker. The spare positions are for other circuits; their ratings are examples, to be set for the circuit each one feeds."
     },
     "ovpr0001": {
       "type": "OverVoltageProtection",
