@@ -10,7 +10,7 @@ The catalog is a tree of folders, shown in the editor's catalog dialogs. A folde
 
 - **The top level is what a part does**: `avionics`, `bus`, `common`, `engine`, `lighting`, `placeholders`, `power`, `switches`.
 - **A manufacturer gets its own folder only for a family of parts**, such as `avionics/garmin` or `lighting/flyleds`. Any other manufacturer's part goes in the folder for what it does, with the manufacturer in its name and description, so a search finds it.
-- **`common` holds parts that are not any one manufacturer's**: fuses, diodes, splices, connectors.
+- **`common` holds parts that are not any one manufacturer's**: fuses, diodes, splices, connectors, relays, and a generic two-wire load.
 - **`placeholders`** holds the stand-ins a template uses for a pin it cannot know, each to be replaced with a real pin.
 - **`unsupported`** holds rare or one-off parts, kept but not maintained like the rest.
 
@@ -25,6 +25,7 @@ A template makes a device type from a few values you enter, such as a part numbe
 | `ForestGround` | A forest-of-tabs ground block                                                     | columns, rows, optional stud        |
 | `FuseBlock`    | A fuse block with one or two input studs, as a common or split bus                | positions, dual input, split        |
 | `Honeywell`    | A Honeywell TL toggle switch (SPST, SPDT, DPST or DPDT, 15 A)                     | part number                         |
+| `Relay`        | A relay with its terminals numbered as on the part (30, 85, 86, 87, 87a or 87b)   | contacts, coil suppression, rating  |
 | `Switch`       | A generic switch                                                                  | poles, throw, momentary, center OFF |
 
 ## Project templates
