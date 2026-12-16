@@ -1,0 +1,23 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Load, generic two-wire consumer such as a light, a pump or a fridge: a power side and a ground side",
+  "pins": {
+    "PWR": {
+      "signal": "POWER",
+      "termination": "wire"
+    },
+    "GND": {
+      "signal": "GND",
+      "termination": "wire"
+    }
+  },
+  "transfers": [
+    {
+      "from": "PWR",
+      "to": "GND",
+      "rule": {
+        "type": "load"
+      }
+    }
+  ]
+}
