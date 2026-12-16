@@ -1,6 +1,6 @@
 {
   "$schema": "https://harnessery.com/schemas/device-type/v1",
-  "description": "FlyLed Tail/Belly beacon: 2-pin device (BEACON+, BEACON-)",
+  "description": "FlyLed Tail/Belly beacon: 4-wire device (BLACK ground, RED +12V, YELLOW sync, BLUE alternate)",
   "datasheets": ["https://flyleds.com/info/"],
   "pins": {
     "BLACK": {
@@ -16,7 +16,7 @@
       "termination": "wire"
     },
     "BLUE": {
-      "signal": "ALTERATE",
+      "signal": "ALTERNATE",
       "termination": "wire"
     }
   },
