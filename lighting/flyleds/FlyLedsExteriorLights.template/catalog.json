@@ -1,0 +1,10 @@
+{
+  "$schema": "https://harnessery.com/schemas/catalog/v1",
+  "catalogs": {
+    "harnessery": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": ""
+    }
+  }
+}

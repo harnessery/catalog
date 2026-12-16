@@ -1,0 +1,618 @@
+{
+  "$schema": "https://harnessery.com/schemas/schematic/v1",
+  "cables": {
+    "lwcb0001": {
+      "part": "3-conductor shielded, 22 AWG",
+      "label": "LEFT WINGTIP",
+      "runs": {
+        "main": {}
+      },
+      "wires": {
+        "white/blue": {
+          "signal": "POSN+",
+          "gauge": "22AWG"
+        },
+        "white/orange": {
+          "signal": "STROBE+",
+          "gauge": "22AWG"
+        },
+        "white": {
+          "signal": "STROBE-",
+          "gauge": "22AWG"
+        },
+        "shield": {
+          "signal": "POSN-",
+          "gauge": "22AWG"
+        }
+      },
+      "notes": "Controller to the left wingtip. The shield carries the position lights' return to the controller, as the manufacturer allows."
+    },
+    "rwcb0001": {
+      "part": "3-conductor shielded, 22 AWG",
+      "label": "RIGHT WINGTIP",
+      "runs": {
+        "main": {}
+      },
+      "wires": {
+        "white/blue": {
+          "signal": "POSN+",
+          "gauge": "22AWG"
+        },
+        "white/orange": {
+          "signal": "STROBE+",
+          "gauge": "22AWG"
+        },
+        "white": {
+          "signal": "STROBE-",
+          "gauge": "22AWG"
+        },
+        "shield": {
+          "signal": "POSN-",
+          "gauge": "22AWG"
+        }
+      },
+      "notes": "Controller to the right wingtip. The shield carries the position lights' return to the controller, as the manufacturer allows."
+    },
+    "tlcb0001": {
+      "part": "2-conductor shielded, 22 AWG",
+      "label": "TAIL LIGHT",
+      "runs": {
+        "main": {}
+      },
+      "wires": {
+        "white/blue": {
+          "signal": "TAIL+",
+          "gauge": "22AWG"
+        },
+        "white": {
+          "signal": "TAIL-",
+          "gauge": "22AWG"
+        },
+        "shield": {
+          "signal": "SHIELD",
+          "gauge": "22AWG"
+        }
+      },
+      "notes": "Controller to the tail light. The shield is grounded at the controller only: insulate it at the tail and connect it to nothing."
+    }
+  },
+  "connections": {
+    "clw00001": {
+      "from": {
+        "cable": "lwcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "white/blue"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "4"
+      }
+    },
+    "clw00002": {
+      "from": {
+        "cable": "lwcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "white/orange"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "11"
+      }
+    },
+    "clw00003": {
+      "from": {
+        "cable": "lwcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "white"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "3"
+      }
+    },
+    "clw00004": {
+      "from": {
+        "cable": "lwcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "shield"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "2"
+      }
+    },
+    "clw00005": {
+      "from": {
+        "cable": "lwcb0001",
+        "run": "main",
+        "side": "start",
+        "wire": "white/blue"
+      },
+      "to": {
+        "device": "lwng0001",
+        "pin": "2"
+      }
+    },
+    "clw00006": {
+      "from": {
+        "cable": "lwcb0001",
+        "run": "main",
+        "side": "start",
+        "wire": "white/orange"
+      },
+      "to": {
+        "device": "lwng0001",
+        "pin": "4"
+      }
+    },
+    "clw00007": {
+      "from": {
+        "cable": "lwcb0001",
+        "run": "main",
+        "side": "start",
+        "wire": "white"
+      },
+      "to": {
+        "device": "lwng0001",
+        "pin": "3"
+      }
+    },
+    "clw00008": {
+      "from": {
+        "cable": "lwcb0001",
+        "run": "main",
+        "side": "start",
+        "wire": "shield"
+      },
+      "to": {
+        "device": "lwng0001",
+        "pin": "1"
+      }
+    },
+    "crw00001": {
+      "from": {
+        "cable": "rwcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "white/blue"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "13"
+      }
+    },
+    "crw00002": {
+      "from": {
+        "cable": "rwcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "white/orange"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "12"
+      }
+    },
+    "crw00003": {
+      "from": {
+        "cable": "rwcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "white"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "6"
+      }
+    },
+    "crw00004": {
+      "from": {
+        "cable": "rwcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "shield"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "14"
+      }
+    },
+    "crw00005": {
+      "from": {
+        "cable": "rwcb0001",
+        "run": "main",
+        "side": "start",
+        "wire": "white/blue"
+      },
+      "to": {
+        "device": "rwng0001",
+        "pin": "2"
+      }
+    },
+    "crw00006": {
+      "from": {
+        "cable": "rwcb0001",
+        "run": "main",
+        "side": "start",
+        "wire": "white/orange"
+      },
+      "to": {
+        "device": "rwng0001",
+        "pin": "4"
+      }
+    },
+    "crw00007": {
+      "from": {
+        "cable": "rwcb0001",
+        "run": "main",
+        "side": "start",
+        "wire": "white"
+      },
+      "to": {
+        "device": "rwng0001",
+        "pin": "3"
+      }
+    },
+    "crw00008": {
+      "from": {
+        "cable": "rwcb0001",
+        "run": "main",
+        "side": "start",
+        "wire": "shield"
+      },
+      "to": {
+        "device": "rwng0001",
+        "pin": "1"
+      }
+    },
+    "ctl00001": {
+      "from": {
+        "cable": "tlcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "white/blue"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "15"
+      }
+    },
+    "ctl00002": {
+      "from": {
+        "cable": "tlcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "white"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "8"
+      }
+    },
+    "ctl00003": {
+      "from": {
+        "cable": "tlcb0001",
+        "run": "main",
+        "side": "end",
+        "wire": "shield"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "7"
+      }
+    },
+    "ctl00004": {
+      "from": {
+        "cable": "tlcb0001",
+        "run": "main",
+        "side": "start",
+        "wire": "white/blue"
+      },
+      "to": {
+        "device": "tail0001",
+        "pin": "1"
+      }
+    },
+    "ctl00005": {
+      "from": {
+        "cable": "tlcb0001",
+        "run": "main",
+        "side": "start",
+        "wire": "white"
+      },
+      "to": {
+        "device": "tail0001",
+        "pin": "2"
+      }
+    },
+    "wctg0001": {
+      "from": {
+        "device": "ctrl0001",
+        "pin": "1"
+      },
+      "to": {
+        "device": "gctl0001",
+        "pin": "1"
+      },
+      "gauge": "18AWG",
+      "label": "LIGHTS CTRL GND"
+    },
+    "wfld0001": {
+      "from": {
+        "device": "sptx0001",
+        "pin": "2"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "9"
+      },
+      "gauge": "20AWG",
+      "label": "FLOOD"
+    },
+    "wldf0001": {
+      "from": {
+        "device": "fldg0001",
+        "pin": "1"
+      },
+      "to": {
+        "device": "swld0001",
+        "pin": "2"
+      },
+      "gauge": "18AWG",
+      "label": "LANDING PWR"
+    },
+    "wlds0001": {
+      "from": {
+        "device": "swld0001",
+        "pin": "3"
+      },
+      "to": {
+        "device": "lldg0001",
+        "pin": "1"
+      },
+      "gauge": "18AWG",
+      "label": "L LANDING"
+    },
+    "wlds0002": {
+      "from": {
+        "device": "swld0001",
+        "pin": "3"
+      },
+      "to": {
+        "device": "rldg0001",
+        "pin": "1"
+      },
+      "gauge": "18AWG",
+      "label": "R LANDING"
+    },
+    "wlgd0001": {
+      "from": {
+        "device": "lldg0001",
+        "pin": "3"
+      },
+      "to": {
+        "device": "glld0001",
+        "pin": "1"
+      },
+      "gauge": "18AWG",
+      "label": "L LANDING GND"
+    },
+    "wpsf0001": {
+      "from": {
+        "device": "fpos0001",
+        "pin": "1"
+      },
+      "to": {
+        "device": "swps0001",
+        "pin": "2"
+      },
+      "gauge": "18AWG",
+      "label": "POSITION PWR"
+    },
+    "wpss0001": {
+      "from": {
+        "device": "swps0001",
+        "pin": "3"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "5"
+      },
+      "gauge": "18AWG",
+      "label": "POSITION"
+    },
+    "wrgd0001": {
+      "from": {
+        "device": "rldg0001",
+        "pin": "3"
+      },
+      "to": {
+        "device": "grld0001",
+        "pin": "1"
+      },
+      "gauge": "18AWG",
+      "label": "R LANDING GND"
+    },
+    "wstf0001": {
+      "from": {
+        "device": "fstr0001",
+        "pin": "1"
+      },
+      "to": {
+        "device": "swst0001",
+        "pin": "2"
+      },
+      "gauge": "18AWG",
+      "label": "STROBE PWR"
+    },
+    "wsts0001": {
+      "from": {
+        "device": "swst0001",
+        "pin": "3"
+      },
+      "to": {
+        "device": "ctrl0001",
+        "pin": "10"
+      },
+      "gauge": "18AWG",
+      "label": "STROBE"
+    },
+    "wtxf0001": {
+      "from": {
+        "device": "ftxi0001",
+        "pin": "1"
+      },
+      "to": {
+        "device": "swtx0001",
+        "pin": "2"
+      },
+      "gauge": "18AWG",
+      "label": "TAXI PWR"
+    },
+    "wtxj0001": {
+      "from": {
+        "device": "swtx0001",
+        "pin": "3"
+      },
+      "to": {
+        "device": "sptx0001",
+        "pin": "1"
+      },
+      "gauge": "18AWG",
+      "label": "TAXI"
+    },
+    "wtxs0001": {
+      "from": {
+        "device": "sptx0001",
+        "pin": "2"
+      },
+      "to": {
+        "device": "lldg0001",
+        "pin": "2"
+      },
+      "gauge": "18AWG",
+      "label": "L TAXI"
+    },
+    "wtxs0002": {
+      "from": {
+        "device": "sptx0001",
+        "pin": "2"
+      },
+      "to": {
+        "device": "rldg0001",
+        "pin": "2"
+      },
+      "gauge": "18AWG",
+      "label": "R TAXI"
+    }
+  },
+  "devices": {
+    "ctrl0001": {
+      "type": "FlyLedsEssentialsController",
+      "label": "FLYLEDS CTRL",
+      "notes": "Behind the panel or the rear bulkhead. Sends the position supply out to the wingtips and the tail, and flashes the strobes by switching their STROBE- returns to ground; runs the tail light at low power for position. FLOOD+ lights the strobe LEDs steadily at reduced power for taxiing; the strobes take priority when both are on."
+    },
+    "fldg0001": {
+      "type": "PowerFeed",
+      "label": "LANDING PWR",
+      "notes": "A main bus position, 5 A, an example: size it for the landing lights fitted."
+    },
+    "fpos0001": {
+      "type": "PowerFeed",
+      "label": "POSITION PWR",
+      "notes": "A main bus position, 5 A (FlyLEDs Essentials kit Part 3, System Installation (June 2024): about 2.5 A for the position lights with the tail light)."
+    },
+    "fstr0001": {
+      "type": "PowerFeed",
+      "label": "STROBE PWR",
+      "notes": "A main bus position, 7.5 A (FlyLEDs Essentials kit Part 3, System Installation (June 2024) gives 7.5 or 10 A: about 6 A peak, 3 A average for the strobes)."
+    },
+    "ftxi0001": {
+      "type": "PowerFeed",
+      "label": "TAXI PWR",
+      "notes": "A main bus position, 7.5 A, an example: size it for the taxi lights fitted, plus about 2 A for flood mode (FlyLEDs Essentials kit Part 3, System Installation (June 2024))."
+    },
+    "gctl0001": {
+      "type": "GroundReturn",
+      "label": "LIGHTS CTRL GND",
+      "notes": "Airframe ground, a tab of the ground block: the controller ground, which also returns the position lights through the cable shields."
+    },
+    "glld0001": {
+      "type": "GroundReturn",
+      "label": "LEFT LANDING GND",
+      "notes": "Airframe ground, a tab of the ground block: the left landing light."
+    },
+    "grld0001": {
+      "type": "GroundReturn",
+      "label": "RIGHT LANDING GND",
+      "notes": "Airframe ground, a tab of the ground block: the right landing light."
+    },
+    "lldg0001": {
+      "type": "FlyLedsLanding",
+      "label": "LEFT LANDING",
+      "notes": "Left landing and taxi light."
+    },
+    "lwng0001": {
+      "type": "FlyLedsEssentials",
+      "label": "LEFT WINGTIP",
+      "notes": "Left wingtip position and strobe lights."
+    },
+    "rldg0001": {
+      "type": "FlyLedsLanding",
+      "label": "RIGHT LANDING",
+      "notes": "Right landing and taxi light."
+    },
+    "rwng0001": {
+      "type": "FlyLedsEssentials",
+      "label": "RIGHT WINGTIP",
+      "notes": "Right wingtip position and strobe lights."
+    },
+    "sptx0001": {
+      "type": "Splice",
+      "label": "TAXI SPLICE",
+      "notes": "Joins the taxi switch output to both taxi lights and the controller FLOOD+ input."
+    },
+    "swld0001": {
+      "type": "SwitchSPST",
+      "label": "LANDING",
+      "poles": 1,
+      "throw": "single",
+      "momentary": false,
+      "center": false
+    },
+    "swps0001": {
+      "type": "SwitchSPST",
+      "label": "POSITION",
+      "poles": 1,
+      "throw": "single",
+      "momentary": false,
+      "center": false
+    },
+    "swst0001": {
+      "type": "SwitchSPST",
+      "label": "STROBE",
+      "poles": 1,
+      "throw": "single",
+      "momentary": false,
+      "center": false
+    },
+    "swtx0001": {
+      "type": "SwitchSPST",
+      "label": "TAXI",
+      "poles": 1,
+      "throw": "single",
+      "momentary": false,
+      "center": false,
+      "notes": "Also turns on the strobe LEDs in flood mode through the controller FLOOD+ input."
+    },
+    "tail0001": {
+      "type": "FlyLedsTail",
+      "label": "TAIL LIGHT",
+      "notes": "The kit tail position/strobe light: both wires back to the controller only, never to a local ground."
+    }
+  }
+}

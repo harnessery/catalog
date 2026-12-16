@@ -1,0 +1,180 @@
+{
+  "$schema": "https://harnessery.com/schemas/diagram/v1",
+  "description": "The landing and taxi lights and their switches",
+  "elements": [
+    {
+      "type": "device",
+      "device": "fldg0001",
+      "x": 200,
+      "y": 100,
+      "rotation": 90,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "ftxi0001",
+      "x": 200,
+      "y": 180,
+      "rotation": 90,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "glld0001",
+      "x": 515,
+      "y": 86,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "grld0001",
+      "x": 515,
+      "y": 316,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "lldg0001",
+      "x": 560,
+      "y": 40,
+      "rotation": 0,
+      "scale": 1,
+      "mirror": true,
+      "pinOrder": ["1", "2", "3"]
+    },
+    {
+      "type": "device",
+      "device": "rldg0001",
+      "x": 560,
+      "y": 260,
+      "rotation": 0,
+      "scale": 1,
+      "mirror": true,
+      "pinOrder": ["1", "2", "3"]
+    },
+    {
+      "type": "device",
+      "device": "sptx0001",
+      "x": 350,
+      "y": 185,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "swld0001",
+      "x": 300,
+      "y": 100,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "swtx0001",
+      "x": 300,
+      "y": 180,
+      "rotation": 0,
+      "scale": 1
+    }
+  ],
+  "name": "Landing and taxi lights",
+  "paths": [
+    {
+      "connection": "wfld0001",
+      "waypoints": [
+        {
+          "x": 420,
+          "y": 185
+        }
+      ]
+    },
+    {
+      "connection": "wldf0001",
+      "waypoints": []
+    },
+    {
+      "connection": "wlds0001",
+      "waypoints": [
+        {
+          "x": 328,
+          "y": 105
+        },
+        {
+          "x": 328,
+          "y": 30
+        }
+      ]
+    },
+    {
+      "connection": "wlds0002",
+      "waypoints": [
+        {
+          "x": 328,
+          "y": 117
+        },
+        {
+          "x": 520,
+          "y": 117
+        },
+        {
+          "x": 520,
+          "y": 250
+        }
+      ]
+    },
+    {
+      "connection": "wlgd0001",
+      "waypoints": [
+        {
+          "x": 515,
+          "y": 50
+        }
+      ]
+    },
+    {
+      "connection": "wrgd0001",
+      "waypoints": [
+        {
+          "x": 515,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "connection": "wtxf0001",
+      "waypoints": []
+    },
+    {
+      "connection": "wtxj0001",
+      "waypoints": []
+    },
+    {
+      "connection": "wtxs0001",
+      "waypoints": [
+        {
+          "x": 372,
+          "y": 173
+        },
+        {
+          "x": 372,
+          "y": 40
+        }
+      ]
+    },
+    {
+      "connection": "wtxs0002",
+      "waypoints": [
+        {
+          "x": 372,
+          "y": 197
+        },
+        {
+          "x": 372,
+          "y": 260
+        }
+      ]
+    }
+  ]
+}
