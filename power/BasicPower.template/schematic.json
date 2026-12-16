@@ -56,7 +56,7 @@
       },
       "to": {
         "device": "gblk0001",
-        "pin": "7"
+        "pin": "17"
       },
       "gauge": "4AWG",
       "label": "BAT GND"
@@ -176,7 +176,7 @@
       },
       "to": {
         "device": "gblk0001",
-        "pin": "4"
+        "pin": "3"
       },
       "gauge": "18AWG",
       "label": "VR GND"
@@ -188,7 +188,7 @@
       },
       "to": {
         "device": "gblk0001",
-        "pin": "6"
+        "pin": "4"
       },
       "gauge": "10AWG",
       "label": "ALT GND"
@@ -258,7 +258,7 @@
     "gblk0001": {
       "type": "ForestGround",
       "label": "GND BLOCK",
-      "columns": 6,
+      "columns": 16,
       "rows": 1,
       "stud": true,
       "notes": "The airframe ground point: the battery negative on the stud, the returns on the tabs."

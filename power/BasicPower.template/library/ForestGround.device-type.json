@@ -5,11 +5,11 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+      "commit": "1be6365a545f8cc7fe97e41b7f180b023f345e2e"
     },
     "generatedFrom": "ForestGround",
     "templateParameters": {
-      "columns": 6,
+      "columns": 16,
       "rows": 1,
       "stud": true
     },
@@ -33,7 +33,7 @@
       "type": "number",
       "label": "Columns",
       "readOnly": true,
-      "default": 6
+      "default": 16
     },
     {
       "key": "rows",
@@ -51,7 +51,7 @@
     }
   ],
   "connectors": {},
-  "description": "Forest of tabs ground block, 6×1",
+  "description": "Forest of tabs ground block, 16×1",
   "pins": {
     "1": {
       "portal": "Ground",
@@ -84,6 +84,56 @@
       "attrGroup": "tabs"
     },
     "7": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "8": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "9": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "10": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "11": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "12": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "13": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "14": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "15": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "16": {
+      "portal": "Ground",
+      "termination": "0.250\" faston tab",
+      "attrGroup": "tabs"
+    },
+    "17": {
       "signal": "GND STUD",
       "portal": "GroundStud",
       "termination": "M6 stud"
