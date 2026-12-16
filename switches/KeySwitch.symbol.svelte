@@ -4,108 +4,126 @@
 
   let { device }: { device: SymbolDevice } = $props();
 
-  // A five-position magneto and start key switch drawn as its contact table:
-  // a column per position, a row per contact, a dot where the contact is
-  // closed. Power comes in on the left (BAT, and GND for the P-leads); the
-  // outputs leave on the right (START, and the L and R P-leads).
-  const halfWidth = 50;
-  const top = -32;
-  const bottom = 38;
-  const inner = 34;
+  // A magneto and start key switch as its face: a round bezel with a keyhole,
+  // a tick and a name for each position over the top in turning order
+  // (clockwise: OFF, R, L, BOTH, START), START marked as the spring-return
+  // position. The terminals stand out on either side: BAT and GND (in) on the
+  // left, START and the L and R P-leads (out) on the right. Which contacts
+  // close in each position is in the type's description. The face turns with
+  // the element; every text stays level.
+  const bezel = 22;
+  const pinX = 50;
   const positions = [
-    { name: 'OFF', x: -28 },
-    { name: 'R', x: -14 },
-    { name: 'L', x: 0 },
-    { name: 'BOTH', x: 14 },
-    { name: 'START', x: 28 },
+    { name: 'OFF', angle: -60 },
+    { name: 'R', angle: -30 },
+    { name: 'L', angle: 0 },
+    { name: 'BOTH', angle: 30 },
+    { name: 'START', angle: 60 },
   ];
-  // Each row: its y, its left and right pins, and the positions it is closed in.
-  const rows = [
-    { y: -10, closed: ['START'] },
-    { y: 10, closed: ['OFF', 'R'] },
-    { y: 30, closed: ['OFF', 'L', 'START'] },
+  const nameRadius = 32;
+  const tickInner = bezel;
+  const tickOuter = bezel + 4;
+  const point = (angle: number, radius: number) => {
+    const radians = (angle * Math.PI) / 180;
+    return { x: Math.sin(radians) * radius, y: -Math.cos(radians) * radius };
+  };
+  const arc = (from: number, to: number, radius: number) => {
+    const start = point(from, radius);
+    const end = point(to, radius);
+    const sweep = to > from ? 1 : 0;
+    return `M${start.x},${start.y} A${radius},${radius} 0 0,${sweep} ${end.x},${end.y}`;
+  };
+  // The terminals: name, side, y. Each lead runs level from the bezel's edge.
+  const terminals = [
+    { pin: 'BAT', side: -1, y: 0 },
+    { pin: 'GND', side: -1, y: 10 },
+    { pin: 'START', side: 1, y: 0 },
+    { pin: 'L', side: 1, y: 10 },
+    { pin: 'R', side: 1, y: 20 },
   ];
-  const headerY = -22;
+  const edgeX = (y: number) => Math.sqrt(Math.max(0, bezel * bezel - y * y));
+  // START springs back toward BOTH: a short arrowed arc inside the bezel.
+  const springRadius = 15;
+  const springEnd = point(38, springRadius);
+  const top = -nameRadius - 4;
 </script>
 
-<rect x={-halfWidth} y={top} width={2 * halfWidth} height={bottom - top} class="opaque selection" />
-<!-- Footprint (hit target + geometry box): the box, a unit past the pins on
-     its edges. -->
-<rect
-  x={-halfWidth - 1}
-  y={top - 1}
-  width={2 * halfWidth + 2}
-  height={bottom - top + 2}
-  class="area"
-/>
+<circle cx="0" cy="0" r={bezel} class="opaque selection" />
+<!-- Footprint (hit target + geometry box): the bezel, the position names over
+     it and the terminals on either side. -->
+<rect x={-pinX - 1} y={top - 1} width={2 * pinX + 2} height={bezel - top + 2} class="area" />
 
-<!-- The positions, as column heads. -->
+<!-- The keyhole: a round hole with its slot. -->
+<circle cx="0" cy="0" r="3" />
+<path d="M-1,1 V7 H1 V1" class="solid" />
+
+<!-- The positions: a tick and a level name each. -->
 {#each positions as position (position.name)}
+  {@const inner = point(position.angle, tickInner)}
+  {@const outer = point(position.angle, tickOuter)}
+  {@const label = point(position.angle, nameRadius)}
+  <path d="M{inner.x},{inner.y} L{outer.x},{outer.y}" />
   <UprightText
     class="pin small"
-    x0={position.x}
-    y0={headerY}
-    x180={position.x}
-    y180={headerY}
+    x0={label.x}
+    y0={label.y}
+    x90={label.x}
+    y90={label.y}
+    x180={label.x}
+    y180={label.y}
+    x270={label.x}
+    y270={label.y}
     text-anchor="middle"
     dominant-baseline="central"
   >
     {position.name}
   </UprightText>
 {/each}
+<path d={arc(56, 38, springRadius)} class="thin" />
+<path
+  d="M{springEnd.x},{springEnd.y} l1.6,-1.4 M{springEnd.x},{springEnd.y} l2.1,1.0"
+  class="thin"
+/>
 
-<!-- The contacts: a dotted row each, a dot where it is closed. -->
-{#each rows as row (row.y)}
-  <path d="M{-inner},{row.y} H{inner}" class="thin" stroke-dasharray="1 2" />
-  {#each positions as position (position.name)}
-    {#if row.closed.includes(position.name)}
-      <circle cx={position.x} cy={row.y} r="1.8" class="solid" />
-    {/if}
-  {/each}
+<!-- The terminals: a lead from the bezel to each pin, its name above it. -->
+{#each terminals as terminal (terminal.pin)}
+  {@const x = terminal.side * pinX}
+  <path d="M{terminal.side * edgeX(terminal.y)},{terminal.y} H{x}" />
+  <circle
+    cx={x}
+    cy={terminal.y}
+    r="1"
+    class="opaque"
+    data-pin-id={terminal.pin}
+    data-pin-dir={terminal.side < 0 ? 'left' : 'right'}
+  />
+  <UprightText
+    class="pin"
+    x0={x - terminal.side * 2}
+    y0={terminal.y - 3}
+    x180={x - terminal.side * 2}
+    y180={terminal.y + 3}
+    text-anchor={terminal.side < 0 ? 'start' : 'end'}
+  >
+    {terminal.pin}
+  </UprightText>
 {/each}
 
-<!-- Pin names sit just above their leads, on the screen, at every rotation:
-     upside down, the copy is placed below the lead as drawn. -->
-
-<!-- BAT to the START row (left), START out (right). -->
-<path d="M{-halfWidth},-10 H{-inner}" />
-<circle cx={-halfWidth} cy="-10" r="1" class="opaque" data-pin-id="BAT" data-pin-dir="left" />
-<UprightText class="pin" x0={-47} x180={-47} y0={-13} y180={-7} text-anchor="start">
-  BAT
-</UprightText>
-<path d="M{inner},-10 H{halfWidth}" />
-<circle cx={halfWidth} cy="-10" r="1" class="opaque" data-pin-id="START" data-pin-dir="right" />
-<UprightText class="pin" x0={47} x180={47} y0={-13} y180={-7} text-anchor="end">START</UprightText>
-
-<!-- GND (left) to both P-lead rows. -->
-<path d="M{-halfWidth},20 H{-inner} M{-inner},10 V30" />
-<circle cx={-halfWidth} cy="20" r="1" class="opaque" data-pin-id="GND" data-pin-dir="left" />
-<UprightText class="pin" x0={-47} x180={-47} y0={17} y180={23} text-anchor="start">GND</UprightText>
-
-<!-- The P-leads out (right). -->
-<path d="M{inner},10 H{halfWidth} M{inner},30 H{halfWidth}" />
-<circle cx={halfWidth} cy="10" r="1" class="opaque" data-pin-id="L" data-pin-dir="right" />
-<UprightText class="pin" x0={47} x180={47} y0={7} y180={13} text-anchor="end">L</UprightText>
-<circle cx={halfWidth} cy="30" r="1" class="opaque" data-pin-id="R" data-pin-dir="right" />
-<UprightText class="pin" x0={47} x180={47} y0={27} y180={33} text-anchor="end">R</UprightText>
-
-<!-- The label above the box (below it, as drawn, when upside down, which is
-     above on the screen); the part below. -->
+<!-- The label off the upper left of the face, clear of the position names
+     and the leads, level at every rotation. -->
 {#if device.label}
-  <UprightText class="label" x0={0} y0={top - 3} x180={0} y180={bottom + 4} text-anchor="middle">
-    {device.label}
-  </UprightText>
-{/if}
-{#if device.part}
   <UprightText
-    class="part"
-    x0={0}
-    y0={bottom + 3}
-    x180={0}
-    y180={top - 3}
-    text-anchor="middle"
-    dominant-baseline="hanging"
+    class="label"
+    x0={-bezel - 2}
+    y0={top - 2}
+    x90={4}
+    y90={bezel + 6}
+    x180={bezel + 2}
+    y180={-top + 2 - 6}
+    x270={-4}
+    y270={-bezel - 6}
+    text-anchor="end"
   >
-    {device.part}
+    {device.label}
   </UprightText>
 {/if}
