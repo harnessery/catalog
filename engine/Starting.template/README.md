@@ -1,0 +1,7 @@
+The starting and ignition circuit of a light single: a starter contactor and the starter motor, a five-position key switch (OFF, R, L, BOTH, START) and two magnetos.
+
+It is our own drawing of the conventional arrangement found in most light singles, following common practice. The key switch grounds a magneto's P-lead to stop it: OFF grounds both, R and L ground the other one, BOTH grounds neither, and START grounds the right one, so only the left magneto (the one assumed to carry the impulse coupling) fires while cranking, and closes the starter contactor's coil supply. The starter returns through its case and the engine, which is assumed grounded to the airframe by its own strap; the magnetos ground through their cases.
+
+It is a partial template, with four open ends to connect after applying it: BAT FEED (the starter contactor's battery feed, from the battery contactor's bus-side stud, so the starter turns only with the master on), START PWR (a protected main bus supply for the key switch's START contact), START CONT GND (the starter contactor coil's return) and MAG GND (the key switch's P-lead ground), each to airframe ground. Each one's notes say where it goes; the "Basic power" template offers all four.
+
+Wire gauges and the fuse rating are examples only: size them for your aircraft and its starter. The installation data for your aircraft, engine and parts, not this template, is the authority.

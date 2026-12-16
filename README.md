@@ -29,7 +29,7 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 ## Project templates
 
-A project template is a piece of a wiring project, its devices, wires and diagrams, that you add to your project in one step from the editor's Templates section. Each is a `<name>.template/` directory: an ordinary project plus a `template.json` with its title and description.
+A project template is a piece of a wiring project, its devices, wires and diagrams, that you add to your project in one step from the editor's Templates section. Each is a `<name>.template/` directory: an ordinary project plus a `template.json` with its title and a short description (a sentence or two, shown where templates are listed), and a `README.md` with the details: what it contains, what it assumes and what to connect. The editor shows the README as plain text, a paragraph per blank line, so it uses no Markdown formatting.
 
 | Template                | Folder             | What it adds                                                                                                                                                                                                           |
 | ----------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
