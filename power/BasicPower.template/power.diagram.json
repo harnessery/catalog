@@ -98,12 +98,7 @@
       "y": 360,
       "rotation": 0,
       "scale": 1,
-      "pinOrder": [
-        "IN",
-        "LAMP",
-        "FLD",
-        "GND"
-      ]
+      "pinOrder": ["IN", "LAMP", "FLD", "GND"]
     }
   ],
   "name": "Basic power",
