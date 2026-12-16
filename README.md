@@ -31,10 +31,11 @@ A template makes a device type from a few values you enter, such as a part numbe
 
 A project template is a piece of a wiring project, its devices, wires and diagrams, that you add to your project in one step from the editor's Templates section. Each is a `<name>.template/` directory: an ordinary project plus a `template.json` with its title and description.
 
-| Template     | Folder   | What it adds                                                                                                                                                                                                           |
-| ------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BasicPower` | `power`  | Basic power: battery and contactor, split master switch, externally regulated alternator with its regulator, over-voltage protection and field breaker, alternator shunt, low-voltage light, main bus and ground block |
-| `Starting`   | `engine` | Starting: starter contactor and starter, magneto and start key switch, two magnetos; four open ends (battery feed, start supply, two grounds) to connect                                                               |
+| Template                | Folder             | What it adds                                                                                                                                                                                                           |
+| ----------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BasicPower`            | `power`            | Basic power: battery and contactor, split master switch, externally regulated alternator with its regulator, over-voltage protection and field breaker, alternator shunt, low-voltage light, main bus and ground block |
+| `Starting`              | `engine`           | Starting: starter contactor and starter, magneto and start key switch, two magnetos; four open ends (battery feed, start supply, two grounds) to connect                                                               |
+| `FlyLedsExteriorLights` | `lighting/flyleds` | FlyLEDs exterior lights: Essentials wingtip position and strobe lights, tail light and controller, landing and taxi lights, four panel switches; seven open ends (four feeds, three grounds) to connect                |
 
 A template is our own drawing of a conventional arrangement. Its wire gauges and fuse ratings are examples to size for your aircraft.
 

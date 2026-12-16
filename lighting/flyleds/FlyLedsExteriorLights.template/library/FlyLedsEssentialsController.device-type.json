@@ -1,0 +1,99 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "_meta": {
+    "source": {
+      "type": "github",
+      "repository": "harnessery/catalog",
+      "directory": "",
+      "commit": "09c72f2e01794454f7c6e4d2e949164e2301dca9"
+    },
+    "generatedFrom": "FlyLedsEssentialsController",
+    "sourceHash": "35ebbc86"
+  },
+  "connectors": {},
+  "datasheets": [
+    "https://flyleds.com/wp-content/uploads/2024/10/Essentials-2-Controller-PCB-v4.5-June24.pdf",
+    "https://flyleds.com/wp-content/uploads/2024/10/Essentials-3-System-Installation-June24.pdf"
+  ],
+  "description": "FlyLed Essentials Controller: 15-pin wiring hub",
+  "pinOrderable": true,
+  "pins": {
+    "1": {
+      "signal": "GROUND",
+      "groups": ["power"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "2": {
+      "signal": "LEFT SHIELD",
+      "groups": ["left"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "3": {
+      "signal": "LEFT STROBE-",
+      "groups": ["left"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "4": {
+      "signal": "LEFT POSN+",
+      "groups": ["left"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "5": {
+      "signal": "POSN +12V",
+      "groups": ["power"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "6": {
+      "signal": "RIGHT STROBE-",
+      "groups": ["right"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "7": {
+      "signal": "TAIL SHIELD",
+      "groups": ["tail"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "8": {
+      "signal": "TAIL-",
+      "groups": ["tail"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "9": {
+      "signal": "FLOOD+",
+      "groups": ["power"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "10": {
+      "signal": "STROBE +12V",
+      "groups": ["power"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "11": {
+      "signal": "LEFT STROBE+",
+      "groups": ["left"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "12": {
+      "signal": "RIGHT STROBE+",
+      "groups": ["right"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "13": {
+      "signal": "RIGHT POSN+",
+      "groups": ["right"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "14": {
+      "signal": "RIGHT SHIELD",
+      "groups": ["right"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    },
+    "15": {
+      "signal": "TAIL+",
+      "groups": ["tail"],
+      "termination": "crimp contact (D-sub 15-pin)"
+    }
+  },
+  "pinsHideable": true,
+  "transfers": []
+}

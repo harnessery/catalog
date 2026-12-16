@@ -1,0 +1,332 @@
+{
+  "$schema": "https://harnessery.com/schemas/diagram/v1",
+  "description": "The FlyLEDs Essentials controller, its switches and the cables to the wingtips and the tail",
+  "elements": [
+    {
+      "type": "device",
+      "device": "ctrl0001",
+      "x": 520,
+      "y": 200,
+      "rotation": 0,
+      "scale": 1,
+      "mirror": true,
+      "pinOrder": ["9", "5", "10", "4", "11", "3", "2", "13", "12", "6", "14", "15", "8", "7", "1"]
+    },
+    {
+      "type": "device",
+      "device": "fpos0001",
+      "x": 200,
+      "y": 55,
+      "rotation": 90,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "fstr0001",
+      "x": 200,
+      "y": 95,
+      "rotation": 90,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "gctl0001",
+      "x": 460,
+      "y": 316,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "lwng0001",
+      "x": 300,
+      "y": 175,
+      "rotation": 0,
+      "scale": 1,
+      "pinOrder": ["2", "4", "3", "1"]
+    },
+    {
+      "type": "device",
+      "device": "rwng0001",
+      "x": 200,
+      "y": 215,
+      "rotation": 0,
+      "scale": 1,
+      "pinOrder": ["2", "4", "3", "1"]
+    },
+    {
+      "type": "device",
+      "device": "swps0001",
+      "x": 300,
+      "y": 55,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "swst0001",
+      "x": 300,
+      "y": 95,
+      "rotation": 0,
+      "scale": 1
+    },
+    {
+      "type": "device",
+      "device": "tail0001",
+      "x": 100,
+      "y": 245,
+      "rotation": 0,
+      "scale": 1,
+      "pinOrder": ["1", "2"]
+    },
+    {
+      "type": "manifold",
+      "cable": "lwcb0001",
+      "run": "main",
+      "side": "start",
+      "x": 360,
+      "y": 170,
+      "scale": 1,
+      "shieldSide": "down",
+      "wireOrder": ["white/blue", "white/orange", "white"]
+    },
+    {
+      "type": "manifold",
+      "cable": "lwcb0001",
+      "run": "main",
+      "side": "end",
+      "x": 420,
+      "y": 170,
+      "scale": 1,
+      "shieldSide": "down",
+      "wireOrder": ["white/blue", "white/orange", "white"]
+    },
+    {
+      "type": "manifold",
+      "cable": "rwcb0001",
+      "run": "main",
+      "side": "start",
+      "x": 260,
+      "y": 210,
+      "scale": 1,
+      "shieldSide": "down",
+      "wireOrder": ["white/blue", "white/orange", "white"]
+    },
+    {
+      "type": "manifold",
+      "cable": "rwcb0001",
+      "run": "main",
+      "side": "end",
+      "x": 420,
+      "y": 210,
+      "scale": 1,
+      "shieldSide": "down",
+      "wireOrder": ["white/blue", "white/orange", "white"]
+    },
+    {
+      "type": "manifold",
+      "cable": "tlcb0001",
+      "run": "main",
+      "side": "start",
+      "x": 160,
+      "y": 245,
+      "scale": 1,
+      "shieldSide": "down",
+      "wireOrder": ["white/blue", "white"]
+    },
+    {
+      "type": "manifold",
+      "cable": "tlcb0001",
+      "run": "main",
+      "side": "end",
+      "x": 420,
+      "y": 245,
+      "scale": 1,
+      "shieldSide": "down",
+      "wireOrder": ["white/blue", "white"]
+    }
+  ],
+  "name": "Position and strobe lights",
+  "paths": [
+    {
+      "connection": "clw00001",
+      "waypoints": []
+    },
+    {
+      "connection": "clw00002",
+      "waypoints": []
+    },
+    {
+      "connection": "clw00003",
+      "waypoints": []
+    },
+    {
+      "connection": "clw00004",
+      "waypoints": [
+        {
+          "x": 420,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "connection": "clw00005",
+      "waypoints": []
+    },
+    {
+      "connection": "clw00006",
+      "waypoints": []
+    },
+    {
+      "connection": "clw00007",
+      "waypoints": []
+    },
+    {
+      "connection": "clw00008",
+      "waypoints": [
+        {
+          "x": 360,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "connection": "crw00001",
+      "waypoints": []
+    },
+    {
+      "connection": "crw00002",
+      "waypoints": []
+    },
+    {
+      "connection": "crw00003",
+      "waypoints": []
+    },
+    {
+      "connection": "crw00004",
+      "waypoints": [
+        {
+          "x": 420,
+          "y": 230
+        }
+      ]
+    },
+    {
+      "connection": "crw00005",
+      "waypoints": []
+    },
+    {
+      "connection": "crw00006",
+      "waypoints": []
+    },
+    {
+      "connection": "crw00007",
+      "waypoints": []
+    },
+    {
+      "connection": "crw00008",
+      "waypoints": [
+        {
+          "x": 260,
+          "y": 230
+        }
+      ]
+    },
+    {
+      "connection": "ctl00001",
+      "waypoints": []
+    },
+    {
+      "connection": "ctl00002",
+      "waypoints": []
+    },
+    {
+      "connection": "ctl00003",
+      "waypoints": [
+        {
+          "x": 420,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "connection": "ctl00004",
+      "waypoints": []
+    },
+    {
+      "connection": "ctl00005",
+      "waypoints": []
+    },
+    {
+      "cable": "lwcb0001",
+      "run": "main",
+      "waypoints": []
+    },
+    {
+      "cable": "rwcb0001",
+      "run": "main",
+      "waypoints": []
+    },
+    {
+      "cable": "tlcb0001",
+      "run": "main",
+      "waypoints": []
+    },
+    {
+      "connection": "wctg0001",
+      "waypoints": [
+        {
+          "x": 460,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "connection": "wfld0001",
+      "waypoints": [
+        {
+          "x": 470,
+          "y": 30
+        },
+        {
+          "x": 470,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "connection": "wpsf0001",
+      "waypoints": []
+    },
+    {
+      "connection": "wpss0001",
+      "waypoints": [
+        {
+          "x": 460,
+          "y": 60
+        },
+        {
+          "x": 460,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "connection": "wstf0001",
+      "waypoints": []
+    },
+    {
+      "connection": "wsts0001",
+      "waypoints": [
+        {
+          "x": 450,
+          "y": 100
+        },
+        {
+          "x": 450,
+          "y": 150
+        }
+      ]
+    }
+  ]
+}
