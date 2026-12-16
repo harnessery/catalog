@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { UprightText } from '@harnessery/sdk';
+  import { UprightText, textWidth } from '@harnessery/sdk';
 
   let { device }: { device: SymbolDevice } = $props();
 
@@ -46,6 +46,9 @@
   const springRadius = 15;
   const springEnd = point(38, springRadius);
   const top = -nameRadius - 4;
+  // At 270 the position names face the world left, so the label goes right of
+  // the face, its end a label width out.
+  const labelWidth = $derived(device.label ? textWidth(device.label, 6) : 0);
 </script>
 
 <circle cx="0" cy="0" r={bezel} class="opaque selection" />
@@ -109,8 +112,8 @@
   </UprightText>
 {/each}
 
-<!-- The label off the upper left of the face, clear of the position names
-     and the leads, level at every rotation. -->
+<!-- The label off the face, clear of the position names and the leads,
+     level at every rotation. -->
 {#if device.label}
   <UprightText
     class="label"
@@ -121,7 +124,7 @@
     x180={bezel + 2}
     y180={-top + 2 - 6}
     x270={-4}
-    y270={-bezel - 6}
+    y270={bezel + 4 + labelWidth}
     text-anchor="end"
   >
     {device.label}
