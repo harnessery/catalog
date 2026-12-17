@@ -22,5 +22,6 @@
       "description": "SiriusXM antenna TNC female connector (yellow band)"
     }
   },
-  "pinsHideable": true
+  "pinsHideable": true,
+  "symbol": "Antenna"
 }
