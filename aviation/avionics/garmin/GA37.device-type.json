@@ -1,0 +1,26 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GA 37 GPS/WAAS and SiriusXM antenna (TSO-C144, ARINC 743 footprint): two female TNC connectors, GPS (blue band) and XM (yellow band). Both active elements are powered through their coax by the receiver.",
+  "datasheets": [
+    "https://static.garmin.com/pumac/GA35GPS_WAAS-antenna_AntennaInstallationInstructions.pdf"
+  ],
+  "pins": {
+    "GPS.ANT": {
+      "signal": "GPS ANTENNA",
+      "termination": "TNC coax connector"
+    },
+    "XM.ANT": {
+      "signal": "XM ANTENNA",
+      "termination": "TNC coax connector"
+    }
+  },
+  "connectors": {
+    "GPS": {
+      "description": "GPS/WAAS antenna TNC female connector (blue band)"
+    },
+    "XM": {
+      "description": "SiriusXM antenna TNC female connector (yellow band)"
+    }
+  },
+  "pinsHideable": true
+}
