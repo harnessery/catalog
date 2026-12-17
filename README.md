@@ -68,6 +68,7 @@ A template is our own drawing of a conventional arrangement. Its wire gauges and
 | Device   | Description                                                              |
 | -------- | ------------------------------------------------------------------------ |
 | `G5`     | G5 electronic flight instrument                                          |
+| `GA37`   | GA 37 GPS/WAAS and SiriusXM antenna                                      |
 | `GAD27`  | GAD 27 flaps, lights and trim controller                                 |
 | `GAP26`  | GAP 26 heated and regulated pitot/AOA probe, with its heater control box |
 | `GDU116` | GDU 116 flight display (116B, 116C and 116NC)                            |
