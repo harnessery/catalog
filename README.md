@@ -23,15 +23,16 @@ Inside an area, a folder is what a part does (`power`, `engine`, `lighting`). A 
 
 A template makes a device type from a few values you enter, such as a part number or a pin count.
 
-| Template       | What it makes                                                                     | You enter                           |
-| -------------- | --------------------------------------------------------------------------------- | ----------------------------------- |
-| `Connector`    | A Deutsch connector with male and female sides                                    | number of pins, description         |
-| `Contura`      | A Carling Contura V-series rocker switch, drawn from its circuit and illumination | part number                         |
-| `ForestGround` | A forest-of-tabs ground block                                                     | columns, rows, optional stud        |
-| `FuseBlock`    | A fuse block with one or two input studs, as a common or split bus                | positions, dual input, split        |
-| `Honeywell`    | A Honeywell TL toggle switch (SPST, SPDT, DPST or DPDT, 15 A)                     | part number                         |
-| `Relay`        | A relay with its terminals numbered as on the part (30, 85, 86, 87, 87a or 87b)   | contacts, coil suppression, rating  |
-| `Switch`       | A generic switch                                                                  | poles, throw, momentary, center OFF |
+| Template           | What it makes                                                                                         | You enter                           |
+| ------------------ | ----------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `Connector`        | A generic connector pair: pins (male contacts) and sockets (female contacts)                          | number of pins, description         |
+| `DeutschConnector` | A Deutsch DT, DTM or DTP connector pair, its sides named for the receptacle (pins) and plug (sockets) | series, number of pins              |
+| `Contura`          | A Carling Contura V-series rocker switch, drawn from its circuit and illumination                     | part number                         |
+| `ForestGround`     | A forest-of-tabs ground block                                                                         | columns, rows, optional stud        |
+| `FuseBlock`        | A fuse block with one or two input studs, as a common or split bus                                    | positions, dual input, split        |
+| `Honeywell`        | A Honeywell TL toggle switch (SPST, SPDT, DPST or DPDT, 15 A)                                         | part number                         |
+| `Relay`            | A relay with its terminals numbered as on the part (30, 85, 86, 87, 87a or 87b)                       | contacts, coil suppression, rating  |
+| `Switch`           | A generic switch                                                                                      | poles, throw, momentary, center OFF |
 
 ## Project templates
 
