@@ -12,5 +12,5 @@
       "termination": "crimp contact (Weatherpack)"
     }
   },
-  "pinOrderable": true
+  "symbol": "TempSensor"
 }

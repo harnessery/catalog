@@ -1,0 +1,76 @@
+<script lang="ts">
+  import type { SymbolDevice } from '@harnessery/sdk';
+  import { UprightText } from '@harnessery/sdk';
+
+  let { device }: { device: SymbolDevice } = $props();
+
+  const PIN = 16;
+  const LEAD = 8;
+  const SPREAD = 4;
+  const JUNCTION = 6;
+</script>
+
+<!-- Two dissimilar conductors meeting at the measuring junction: the + leg thin,
+     the - leg heavy. -->
+<path
+  d="M{-PIN},{-SPREAD} H{-LEAD}"
+  class="selection wire-thickness tag-color"
+  data-connected-pin-id="HI"
+/>
+<path
+  d="M{-PIN},{SPREAD} H{-LEAD}"
+  class="selection wire-thickness tag-color"
+  data-connected-pin-id="LO"
+/>
+<path d="M{-LEAD},{-SPREAD} L{JUNCTION},0" class="selection" />
+<path d="M{-LEAD},{SPREAD} L{JUNCTION},0" class="selection thick" />
+<circle cx={JUNCTION} cy="0" r="1.5" class="solid selection" />
+
+<circle cx={-PIN} cy={-SPREAD} r="1" class="transparent" data-pin-id="HI" data-pin-dir="left" />
+<circle cx={-PIN} cy={SPREAD} r="1" class="transparent" data-pin-id="LO" data-pin-dir="left" />
+
+<UprightText
+  class="pin"
+  x0={-LEAD - 2}
+  x180={-LEAD - 2}
+  y0={-SPREAD - 1.5}
+  y180={SPREAD + 1.5}
+  text-anchor="middle"
+>
+  +
+</UprightText>
+
+<!-- Footprint: leads from the pins to the junction dot. -->
+<rect
+  x={-PIN - 1}
+  y={-SPREAD - 2}
+  width={PIN + JUNCTION + 3}
+  height={2 * SPREAD + 4}
+  class="area"
+/>
+
+{#if device.label}
+  <UprightText
+    class="label"
+    x0={-PIN / 2}
+    x180={-PIN / 2}
+    y0={-SPREAD - 4}
+    y180={SPREAD + 4}
+    text-anchor="middle"
+  >
+    {device.label}
+  </UprightText>
+{/if}
+{#if device.part}
+  <UprightText
+    class="part"
+    x0={-PIN / 2}
+    x180={-PIN / 2}
+    y0={SPREAD + 4}
+    y180={-SPREAD - 4}
+    text-anchor="middle"
+    dominant-baseline="hanging"
+  >
+    {device.part}
+  </UprightText>
+{/if}
