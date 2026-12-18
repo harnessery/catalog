@@ -3,16 +3,16 @@
   "description": "Garmin GPT pressure transducer, 5 V supply, voltage output: GPT 30A manifold (011-05783-00), GPT 15G or 75G fuel (-10, -20), GPT 150G oil (-30); each device sets its part number. Packard Metri-Pack 150 connector; mount on the firewall or engine mount, never on the engine. Same wiring as the Kavlico P4055 (AXIS install manual 190-03123-20 Rev. 5, sec. 4.4.22.2.1, Fig. B-9.2)",
   "datasheets": ["https://static.garmin.com/pumac/190-03123-20_05.pdf"],
   "pins": {
+    "A": {
+      "signal": "GROUND (BLACK)",
+      "termination": "crimp contact (Metri-Pack 150)"
+    },
     "B": {
       "signal": "+5V (RED)",
       "termination": "crimp contact (Metri-Pack 150)"
     },
     "C": {
       "signal": "OUTPUT (WHITE OR GREEN)",
-      "termination": "crimp contact (Metri-Pack 150)"
-    },
-    "A": {
-      "signal": "GROUND (BLACK)",
       "termination": "crimp contact (Metri-Pack 150)"
     }
   },
