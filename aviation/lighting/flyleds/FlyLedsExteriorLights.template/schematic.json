@@ -5,7 +5,7 @@
       "part": "3-conductor shielded, 22 AWG",
       "label": "LEFT WINGTIP",
       "runs": {
-        "main": {}
+        "main": { "label": "LEFT WINGTIP" }
       },
       "wires": {
         "white/blue": {
@@ -31,7 +31,7 @@
       "part": "3-conductor shielded, 22 AWG",
       "label": "RIGHT WINGTIP",
       "runs": {
-        "main": {}
+        "main": { "label": "RIGHT WINGTIP" }
       },
       "wires": {
         "white/blue": {
@@ -57,7 +57,7 @@
       "part": "2-conductor shielded, 22 AWG",
       "label": "TAIL LIGHT",
       "runs": {
-        "main": {}
+        "main": { "label": "TAIL LIGHT" }
       },
       "wires": {
         "white/blue": {
