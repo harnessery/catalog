@@ -37,14 +37,16 @@
   class="area"
 />
 
+<!-- Name (and part) right of the body, so sensors stack in a column. -->
 {#if device.label}
   <UprightText
     class="label"
-    x0={-PIN / 4}
-    x180={-PIN / 4}
-    y0={-HEIGHT - 5}
-    y180={HEIGHT + 5}
-    text-anchor="middle"
+    x0={BODY + 6}
+    x180={BODY + 6}
+    y0={device.part ? -1 : 0}
+    y180={device.part ? 1 : 0}
+    text-anchor="start"
+    dominant-baseline={device.part ? undefined : 'central'}
   >
     {device.label}
   </UprightText>
@@ -52,11 +54,11 @@
 {#if device.part}
   <UprightText
     class="part"
-    x0={-PIN / 4}
-    x180={-PIN / 4}
-    y0={HEIGHT + 5}
-    y180={-HEIGHT - 5}
-    text-anchor="middle"
+    x0={BODY + 6}
+    x180={BODY + 6}
+    y0={1}
+    y180={-1}
+    text-anchor="start"
     dominant-baseline="hanging"
   >
     {device.part}
