@@ -49,14 +49,16 @@
   class="area"
 />
 
+<!-- Name (and part) right of the junction, so probes stack 20 apart in a column. -->
 {#if device.label}
   <UprightText
     class="label"
-    x0={-PIN / 2}
-    x180={-PIN / 2}
-    y0={-SPREAD - 7}
-    y180={SPREAD + 7}
-    text-anchor="middle"
+    x0={JUNCTION + 4}
+    x180={JUNCTION + 4}
+    y0={device.part ? -1 : 0}
+    y180={device.part ? 1 : 0}
+    text-anchor="start"
+    dominant-baseline={device.part ? undefined : 'central'}
   >
     {device.label}
   </UprightText>
@@ -64,11 +66,11 @@
 {#if device.part}
   <UprightText
     class="part"
-    x0={-PIN / 2}
-    x180={-PIN / 2}
-    y0={SPREAD + 4}
-    y180={-SPREAD - 4}
-    text-anchor="middle"
+    x0={JUNCTION + 4}
+    x180={JUNCTION + 4}
+    y0={1}
+    y180={-1}
+    text-anchor="start"
     dominant-baseline="hanging"
   >
     {device.part}
