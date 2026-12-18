@@ -4,12 +4,11 @@
 
   let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
 
-  // Mirrored, the drawing flips left to right: the wires leave on the left, in
-  // the same order top to bottom. Text is placed at the flipped x, not flipped.
+  // Mirrored, the wires leave on the left; text is placed, not flipped.
   const side = $derived(mirror ? -1 : 1);
 
-  // The position potentiometer's pins are found by signal: POS_HI and POS_LO
-  // are the track ends, POS the wiper. The first two other pins are the motor.
+  // The pot's pins by signal (track ends POS_HI / POS_LO, wiper POS); the first
+  // two other pins are the motor.
   const POT_SIGNALS = ['POS_HI', 'POS', 'POS_LO'];
 
   const pinBySignal = (signal: string): string | undefined =>
@@ -30,8 +29,7 @@
   const POT_TOP = 3;
   const WIPER_Y = 10;
 
-  // Leads run out to a pin column far enough out for the longest wire name
-  // written over them, on a 5-unit grid.
+  // The pin column clears the longest pin name over the leads, on a 5-unit grid.
   const pinX = $derived(
     Math.max(
       20,
@@ -61,21 +59,16 @@
   );
 </script>
 
-<!-- Motor with a position potentiometer: an actuator (trim servo, flap motor)
-     whose motor drives the pot's wiper (the dashed link). Every wire leaves on
-     the right (the left, mirrored), named with its pin (usually the wire
-     color). -->
+<!-- An actuator (trim servo, flap motor) whose motor drives the pot's wiper. -->
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
   <!-- Potentiometer track, ends bent toward the pin column -->
   <path d="M0,0 V{POT_TOP} l3,1 l-6,2 l6,2 l-6,2 l6,2 l-6,2 l6,2 l-3,1 V20" class="selection" />
 
-  <!-- Wiper arrow -->
   <path d="M6,{WIPER_Y - 1.5} l-2.5,1.5 l2.5,1.5" class="selection" />
 
-  <!-- Motor -->
   <circle cx={MOTOR_X} cy={MOTOR_Y} r={MOTOR_RADIUS} class="opaque selection" />
 
-  <!-- Mechanical link: the motor moves the wiper -->
+  <!-- The mechanical link to the wiper -->
   <path
     d="M{MOTOR_X},{MOTOR_Y + MOTOR_RADIUS} V{WIPER_Y} H-3.5"
     stroke-dasharray="1.5 1"
@@ -98,8 +91,7 @@
     />
   {/each}
 
-  <!-- Footprint (hit target + geometry box): the motor, the pot and the leads,
-     padded past the pin column. -->
+  <!-- Footprint: padded past the pin column. -->
   <rect
     x={MOTOR_X - MOTOR_RADIUS - 1}
     y={MOTOR_Y - MOTOR_RADIUS - 1}

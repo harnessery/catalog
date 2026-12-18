@@ -46,8 +46,7 @@
 {/snippet}
 
 <rect x="-22" y="-20" width="44" height="40" class="opaque selection" />
-<!-- Footprint (hit target + geometry box): the body rect extended past the
-     stud terminals (r=4 at x=±22). -->
+<!-- Footprint: the body, extended past the studs (r=4 at x=±22). -->
 <rect x={-26} y={-20} width={52} height={40} class="area" />
 {@render relayGroup()}
 
@@ -65,7 +64,6 @@
 <circle cx="22" cy="6" r="1" class="opaque" data-pin-id="4" data-pin-dir="right" />
 <UprightText x0={24} x180={24} y0={4} y180={10} text-anchor="start" class="pin">X2</UprightText>
 
-<!-- Label -->
 {#if device.label}
   <UprightText class="label" x0={0} x180={0} y0={-22.5} y180={22.5} text-anchor="middle">
     {device.label}

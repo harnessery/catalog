@@ -5,10 +5,8 @@
   let { device }: { device: SymbolDevice } = $props();
 
   const positions = $derived(Number(device.attributes.positions ?? 0));
-  // Dual input: a second input stud (STUD2).
   const hasStud2 = $derived(device.attributes.dual === true);
-  // A split bus draws two bars; single input and common bus draw one.
-  // Dual input only: 0 = common bus, N > 0 = split after position N.
+  // Dual input only: 0 = common bus, N > 0 = two bars, split after position N.
   const split = $derived(hasStud2 ? Number(device.attributes.split ?? 0) : 0);
 
   type Section = {
@@ -20,12 +18,8 @@
     rows: number;
   };
 
-  /**
-   * Stacked fuse sections, top to bottom. A split bus has one per side, each
-   * collapsing on its own; otherwise a single section. A section is collapsed
-   * when its fuse pins are not given (hide groups `fuses1` / `fuses2` /
-   * `fuses`), and then draws skeleton rows.
-   */
+  // Fuse sections top to bottom, one per side of a split. A section whose fuse
+  // pins are not given (hide groups `fuses1` / `fuses2` / `fuses`) draws skeleton rows.
   const sections = $derived.by(() => {
     const groups =
       split > 0
@@ -47,14 +41,10 @@
   });
   const length = $derived(sections.reduce((sum, section) => sum + section.length, 0));
 
-  // The label and part sit beside the ends, never beyond them on the bus's
-  // axis: a wire reaches a stud on that axis, or by a 45 degree diagonal of
-  // up to 14 units from either side and then straight on or square to the
-  // bus, and none of these touches the text. The label is at the upper left
-  // of the end that is on top as drawn (STUD1's end, or STUD2's when the bus
-  // is upside down), the part at the lower left of the other end: its near
-  // edge `textInset` left of the axis, its near side `textGap` past the
-  // stud's center.
+  // Label and part sit beside the ends, never on the bus's axis, so no wire
+  // reaching a stud (on the axis, or by a 45 degree diagonal of up to 14 units)
+  // touches them: label upper left of the top end, part lower left of the other,
+  // near edge `textInset` off the axis, `textGap` past the stud's center.
   const textInset = 18;
   const textGap = 16;
   const labelWidth = $derived(device.label ? textWidth(device.label, 6) : 0);
@@ -164,10 +154,8 @@
   </g>
 {/snippet}
 
-<!-- Footprint for selections -->
 <rect x={-25} y={-length / 2 - 10} width={50} height={length + 20} class="area" />
 
-<!-- Bus bars -->
 {#if split > 0}
   {@const upper = sections[0]}
   {@const lower = sections[1]}
@@ -199,7 +187,7 @@
   {@render studTerminal({ x: 0, y: length / 2, size: 6, pinId: 'STUD2', dir: 'down' })}
 {/if}
 
-<!-- Fuses, two per row; each section starts a new row -->
+<!-- Two fuses per row; each section starts a new row. -->
 {#each sections as section (section.first)}
   {#each { length: section.rows }, row (row)}
     {@const y = section.top + 10 + row * 20}
@@ -215,10 +203,7 @@
   {/each}
 {/each}
 
-<!-- Label: upper left of the top end; upside down, the same place on the
-     screen (the 180 copy is start-anchored, so it starts its width further
-     left). Standing on end, it runs along the bus past the stud, off the
-     axis. -->
+<!-- Upside down, the same place on screen: the 180 copy starts its width further left. -->
 {#if device.label}
   <UprightText
     class="label"
@@ -231,7 +216,6 @@
     {device.label}
   </UprightText>
 {/if}
-<!-- Part: lower left of the bottom end, likewise. -->
 {#if device.part}
   <UprightText
     class="part"

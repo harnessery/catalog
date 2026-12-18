@@ -4,16 +4,15 @@
 
   let { device }: { device: SymbolDevice } = $props();
 
-  /** Per-pin fuse values (the `fuse` attrGroup on the OUTPUT stud pins). */
+  // The `fuse` attrGroup on the output stud pins.
   interface FusePinAttributes {
     rating?: string;
     label?: string;
     short?: string;
   }
-  // Each half is drawn when its output stud is given (the `switched` /
-  // `unswitched` hide groups leave them out). The second output goes through
-  // the relay when the relay's signal pins are given: a Power Fuse Module
-  // (37701) has none, and its second output is a plain fused one.
+  // Each half is drawn when its output stud is given (hide groups `switched` /
+  // `unswitched`). The switched output goes through the relay when its signal
+  // pins are given; a Power Fuse Module (37701) has none.
   const switched = $derived(Object.hasOwn(device.pins, '3'));
   const relay = $derived(Object.hasOwn(device.pins, 'J1.1') || Object.hasOwn(device.pins, 'J1.2'));
   const unswitched = $derived(Object.hasOwn(device.pins, '2'));
@@ -62,11 +61,9 @@
   <path d="M-22,6 h14 M22,6 h-14" class="opaque" />
 {/snippet}
 
-<!-- Body -->
 {#if unswitched && switched}
   <rect x="-40" y="-17.5" width="80" height="50" class="opaque selection" />
-  <!-- Footprint (hit target + geometry box): the body rect extended past the
-       stud terminals (r=4 at x=±40) and the label-side bottom. -->
+  <!-- Footprint: the body extended past the stud terminals (r=4 at x=±40). -->
   <rect x="-44" y="-17.5" width="88" height="50" class="area" />
 {:else if unswitched}
   <rect x="-25" y="-10" width="50" height="20" class="opaque selection" />
@@ -76,7 +73,21 @@
   <rect x="-44" y="-10" width="88" height="35" class="area" />
 {/if}
 
-<!-- SW group -->
+<!-- A fuse's short name by its stud at shortX, its rating over the fuse. -->
+{#snippet captions(fuse: FusePinAttributes, shortX: number)}
+  {#if fuse.short}
+    <UprightText class="caption" x0={shortX} x180={shortX} y0={-5} y180={5} text-anchor="start">
+      {fuse.short}
+    </UprightText>
+  {/if}
+  {#if fuse.rating}
+    <UprightText class="caption" x0={-5} x180={-5} y0={-3} y180={3} text-anchor="middle">
+      {fuse.rating}
+    </UprightText>
+  {/if}
+{/snippet}
+
+<!-- Switched -->
 {#if switched}
   {@const y = unswitched ? 7.5 : 0}
   <g transform="translate(-15,{y})">
@@ -99,20 +110,11 @@
 
     {@render studTerminal({ x: 55, y: 0, size: 4, pinId: '3', dir: 'right' })}
 
-    {#if fuseSwitched.short}
-      <UprightText class="caption" x0={57} x180={57} y0={-5} y180={5} text-anchor="start">
-        {fuseSwitched.short}
-      </UprightText>
-    {/if}
-    {#if fuseSwitched.rating}
-      <UprightText class="caption" x0={-5} x180={-5} y0={-3} y180={3} text-anchor="middle">
-        {fuseSwitched.rating}
-      </UprightText>
-    {/if}
+    {@render captions(fuseSwitched, 57)}
   </g>
 {/if}
 
-<!-- NS group -->
+<!-- Unswitched -->
 {#if unswitched}
   {@const y = switched ? -7.5 : 0}
   <g transform="translate({switched ? -15 : 0}, {y})">
@@ -124,39 +126,24 @@
     <circle cx="10" cy="0" r="1" class="opaque" />
     {@render studTerminal({ x: switched ? 55 : 25, y: 0, size: 4, pinId: '2', dir: 'right' })}
 
-    {#if fuseUnswitched.short}
-      <UprightText
-        class="caption"
-        x0={switched ? 57 : 27}
-        x180={switched ? 57 : 27}
-        y0={-5}
-        y180={5}
-        text-anchor="start"
-      >
-        {fuseUnswitched.short}
-      </UprightText>
-    {/if}
-    {#if fuseUnswitched.rating}
-      <UprightText class="caption" x0={-5} x180={-5} y0={-3} y180={3} text-anchor="middle">
-        {fuseUnswitched.rating}
-      </UprightText>
-    {/if}
+    {@render captions(fuseUnswitched, switched ? 57 : 27)}
   </g>
 {/if}
 
 {@render studTerminal({ x: switched ? -40 : -25, y: 0, size: 4, pinId: '1', dir: 'left' })}
 
-<!-- Label -->
 {#if device.label}
-  {#if unswitched && switched}
-    <UprightText class="label" x0={0} x180={0} y0={-20.5} y180={20.5} text-anchor="middle">
-      {device.label}
-    </UprightText>
-  {:else}
-    <UprightText class="label" x0={0} x180={0} y0={-13} y180={23} text-anchor="middle">
-      {device.label}
-    </UprightText>
-  {/if}
+  {@const both = unswitched && switched}
+  <UprightText
+    class="label"
+    x0={0}
+    x180={0}
+    y0={both ? -20.5 : -13}
+    y180={both ? 20.5 : 23}
+    text-anchor="middle"
+  >
+    {device.label}
+  </UprightText>
 {/if}
 {#if part}
   {@const vy = unswitched && switched ? 35.5 : unswitched ? 13 : 28}

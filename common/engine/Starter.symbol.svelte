@@ -4,8 +4,8 @@
 
   let { device }: { device: SymbolDevice } = $props();
 
-  // The motor: a circle with "M". Its stud is on the left edge, toward the
-  // starter contactor; the case ground, a hide group, is at the bottom.
+  // Stud on the left, toward the starter contactor; the case ground (a hide
+  // group) at the bottom.
   const radius = 20;
   const hasGround = $derived(Object.hasOwn(device.pins, 'GND'));
 </script>
@@ -41,8 +41,7 @@
   <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
 {/snippet}
 
-<!-- Footprint (hit target + geometry box): the circle, padded past the stud
-     (r=4 at x=-20). -->
+<!-- Footprint: the circle, padded past the stud (r=4 at x=-20). -->
 <rect x={-radius - 5} y={-radius - 1} width={2 * radius + 6} height={2 * radius + 2} class="area" />
 
 <circle cx="0" cy="0" r={radius} class="opaque selection" />
@@ -79,8 +78,7 @@
   </UprightText>
 {/if}
 
-<!-- The label on the side with no terminal: above the circle, below it when
-     upside down; beside it, along the circle, when it lies. -->
+<!-- Label on the side with no terminal. -->
 {#if device.label}
   <UprightText
     class="label"
