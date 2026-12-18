@@ -53,8 +53,8 @@
     class="part"
     x0={0}
     x180={0}
-    y0={HEIGHT + 5}
-    y180={-HEIGHT - 5}
+    y0={HEIGHT + 6.5}
+    y180={-HEIGHT - 6.5}
     text-anchor="middle"
     dominant-baseline="hanging"
   >

@@ -54,8 +54,8 @@
     class="label"
     x0={-PIN / 2}
     x180={-PIN / 2}
-    y0={-SPREAD - 4}
-    y180={SPREAD + 4}
+    y0={-SPREAD - 7}
+    y180={SPREAD + 7}
     text-anchor="middle"
   >
     {device.label}
