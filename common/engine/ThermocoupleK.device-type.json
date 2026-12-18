@@ -1,0 +1,16 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Type K thermocouple probe, generic; each device sets its part number, for example Alcor 86253 for a CHT probe (3/8-24 bayonet, Garmin 494-70000-00) or Alcor 86255 for an EGT probe (exhaust clamp, Garmin 494-70001-00). Run Type K extension wire to the instrument, both leads the same length (AXIS install manual 190-03123-20 Rev. 5, sec. 4.4.22.1, Fig. B-9.1)",
+  "datasheets": ["https://static.garmin.com/pumac/190-03123-20_05.pdf"],
+  "pins": {
+    "HI": {
+      "signal": "+ (YELLOW)",
+      "termination": "wire"
+    },
+    "LO": {
+      "signal": "- (RED)",
+      "termination": "wire"
+    }
+  },
+  "symbol": "Thermocouple"
+}

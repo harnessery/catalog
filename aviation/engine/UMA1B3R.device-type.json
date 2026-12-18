@@ -12,5 +12,5 @@
       "termination": "wire"
     }
   },
-  "pinOrderable": true
+  "symbol": "TempSensor"
 }
