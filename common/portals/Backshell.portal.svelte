@@ -38,7 +38,7 @@
 <!-- Backshell flare (wire stem + downward-pointing triangle with "S") in its
      canonical down pose; a glued cap rotates it so the flare points along the
      peer pin's intrinsic direction, away from the wire. The pin stays at the
-     origin. The "S" is counter-rotated about the flare centre so it reads
+     origin. The "S" is counter-rotated about the flare center so it reads
      upright in every pose. -->
 <g transform="rotate({angle})">
   <!-- Footprint for selections -->

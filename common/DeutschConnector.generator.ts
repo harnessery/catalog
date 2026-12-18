@@ -4,7 +4,7 @@ import { connectorPins, pinCountAttribute } from './connectorPins.ts';
 
 export type Series = 'DT' | 'DTM' | 'DTP';
 
-/** The key of an 8- or 12-pin housing (A, B, C or D), so neighbouring connectors cannot be swapped. */
+/** The key of an 8- or 12-pin housing (A, B, C or D), so neighboring connectors cannot be swapped. */
 export type Key = 'A' | 'B' | 'C' | 'D';
 
 export type TemplateParameters = {

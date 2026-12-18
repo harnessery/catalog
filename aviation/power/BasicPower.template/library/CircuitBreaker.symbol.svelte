@@ -12,7 +12,7 @@
   const contactX = 8;
   const label = $derived(device.label ?? '');
   const rating = $derived(String(device.attributes.rating ?? ''));
-  // Standing on end, the text sits left of the wire, centred on its width.
+  // Standing on end, the text sits left of the wire, centered on its width.
   const gap = 6;
   const labelHalf = $derived(textWidth(label, 6) / 2);
   const ratingHalf = $derived(textWidth(rating, 6) / 2);

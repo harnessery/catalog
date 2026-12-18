@@ -55,7 +55,7 @@
   // of the end that is on top as drawn (STUD1's end, or STUD2's when the bus
   // is upside down), the part at the lower left of the other end: its near
   // edge `textInset` left of the axis, its near side `textGap` past the
-  // stud's centre.
+  // stud's center.
   const textInset = 18;
   const textGap = 16;
   const labelWidth = $derived(device.label ? textWidth(device.label, 6) : 0);

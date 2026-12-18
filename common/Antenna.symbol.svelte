@@ -27,7 +27,7 @@
   const pinIds = $derived(Object.keys(device.pins));
   const names = $derived(pinIds.map(nameOf));
   const widestName = $derived(Math.max(0, ...names.map((name) => textWidth(name, 5))));
-  // Neighbouring antennas sit far enough apart for their names, on a 10-unit grid.
+  // Neighboring antennas sit far enough apart for their names, on a 10-unit grid.
   const pitch = $derived(Math.max(20, Math.ceil((widestName + 4) / 10) * 10));
   const halfWidth = $derived(Math.max(PRONG_HALF, widestName / 2) + 1);
   const lastX = $derived(Math.max(0, pinIds.length - 1) * pitch);
