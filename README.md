@@ -15,7 +15,7 @@ The top level is the area a part belongs to. A project can use the whole catalog
 - **`common`**: parts any area uses: fuses, diodes, splices, connectors, relays, a generic load, and the `bus`, `engine`, `power` and `switches` parts that are not one area's, with the `placeholders` and `portals` every template draws with.
 - **`unsupported`**: rare or one-off parts, kept but not maintained like the rest.
 
-Inside an area, a folder is what a part does (`power`, `engine`, `lighting`). A manufacturer gets its own folder only for a family of parts, such as `aviation/avionics/garmin` or `aviation/lighting/flyleds`; any other manufacturer's part goes in the folder for what it does, with the manufacturer in its name and description, so a search finds it. A part that belongs to more than one area goes in `common`.
+Inside an area, a folder is what a part does (`power`, `engine`, `lighting`). A manufacturer gets its own folder only for a family of parts, such as `aviation/avionics/garmin`, `aviation/engine/sds` or `aviation/lighting/flyleds`; any other manufacturer's part goes in the folder for what it does, with the manufacturer in its name and description, so a search finds it. A part that belongs to more than one area goes in `common`.
 
 `common/placeholders` holds the stand-ins a template uses for a pin it cannot know, each to be replaced with a real pin.
 
@@ -66,21 +66,22 @@ A template is our own drawing of a conventional arrangement. Its wire gauges and
 
 ### Garmin
 
-| Device   | Description                                                              |
-| -------- | ------------------------------------------------------------------------ |
-| `G5`     | G5 electronic flight instrument                                          |
-| `GA37`   | GA 37 GPS/WAAS and SiriusXM antenna                                      |
-| `GAD27`  | GAD 27 flaps, lights and trim controller                                 |
-| `GAP26`  | GAP 26 heated and regulated pitot/AOA probe, with its heater control box |
-| `GDU116` | GDU 116 flight display (116B, 116C and 116NC)                            |
-| `GEA24`  | GEA 24 engine and airframe unit                                          |
-| `GI275`  | GI 275 electronic flight instrument (ADI, HSI, MFD)                      |
-| `GMC507` | GMC 507 autopilot mode controller                                        |
-| `GMU11`  | GMU 11 remote magnetometer                                               |
-| `GSA28`  | GSA 28 autopilot servo                                                   |
-| `GSU25`  | GSU 25 air data, attitude and heading reference system (ADAHRS)          |
-| `GTP59`  | GTP 59 outside air temperature probe                                     |
-| `GTX345` | GTX 345 Mode S ES transponder with ADS-B In and Out                      |
+| Device   | Description                                                                       |
+| -------- | --------------------------------------------------------------------------------- |
+| `G5`     | G5 electronic flight instrument                                                   |
+| `GA37`   | GA 37 GPS/WAAS and SiriusXM antenna                                               |
+| `GAD27`  | GAD 27 flaps, lights and trim controller                                          |
+| `GAP26`  | GAP 26 heated and regulated pitot/AOA probe, with its heater control box          |
+| `GDU116` | GDU 116 flight display (116B, 116C and 116NC)                                     |
+| `GEA24`  | GEA 24 engine and airframe unit                                                   |
+| `GI275`  | GI 275 electronic flight instrument (ADI, HSI, MFD)                               |
+| `GMC507` | GMC 507 autopilot mode controller                                                 |
+| `GMU11`  | GMU 11 remote magnetometer                                                        |
+| `GSA28`  | GSA 28 autopilot servo                                                            |
+| `GSU25`  | GSU 25 air data, attitude and heading reference system (ADAHRS)                   |
+| `GTP59`  | GTP 59 outside air temperature probe                                              |
+| `GTX345` | GTX 345 Mode S ES transponder with ADS-B In and Out                               |
+| `GPT`    | GPT pressure transducer (manifold, fuel or oil); each device sets its part number |
 
 ### FlyLEDs
 
@@ -94,12 +95,27 @@ A template is our own drawing of a conventional arrangement. Its wire gauges and
 
 ### Engine
 
-| Device      | Description                                                                            |
-| ----------- | -------------------------------------------------------------------------------------- |
-| `FuelPump`  | Electric fuel pump, generic: +12 V and ground                                          |
-| `Starter`   | Starter motor, generic: a stud from the starter contactor and a case ground (hideable) |
-| `Magneto`   | Magneto, generic: the P-lead terminal; it fires unless its P-lead is grounded          |
-| `KeySwitch` | Magneto and start key switch, generic: OFF, R, L, BOTH, START, drawn as its face       |
+| Device      | Description                                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| `FuelPump`  | Electric fuel pump, generic: +12 V and ground                                                                      |
+| `Starter`   | Starter motor, generic: a stud from the starter contactor and a case ground (hideable)                             |
+| `Magneto`   | Magneto, generic: the P-lead terminal; it fires unless its P-lead is grounded                                      |
+| `KeySwitch` | Magneto and start key switch, generic: OFF, R, L, BOTH, START, drawn as its face                                   |
+| `AlcorCHT`  | Alcor 86253 Type K thermocouple CHT probe                                                                          |
+| `AlcorEGT`  | Alcor 86255 Type K thermocouple EGT probe                                                                          |
+| `UMA1B3R`   | UMA 1B3-series RTD temperature probe, such as the 1B3-2.5R oil temperature probe; each device sets its part number |
+
+### SDS EFI
+
+| Device                | Description                                                             |
+| --------------------- | ----------------------------------------------------------------------- |
+| `SDSInjector`         | Port fuel injector: drive from the ECU, +12 V through its own breaker   |
+| `SDSCoilPack`         | 4-cylinder ignition coil pack, wasted spark, two triggers               |
+| `SDSHallSensor`       | Crankshaft Hall sensor, trigger and sync, with its DB9 cable to the ECU |
+| `SDSMapSensor`        | Manifold absolute pressure (MAP) sensor                                 |
+| `SDSThrottlePosition` | Throttle position sensor on the SDS throttle body                       |
+| `SDSTempSensor`       | Air or engine (CHT) temperature thermistor for the ECU                  |
+| `SDSMixtureKnob`      | Panel mixture knob potentiometer                                        |
 
 ### Sensors and actuators
 

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "SDS crankshaft Hall sensor, twin element (trigger and sync), on the SDS flywheel mount; its 4-conductor cable ends in the DB9 that plugs into the ECU's Hall port. A dual ECU has one per ECU: green-coded cable to the primary, red to the backup (EM-6 manual pp. 11, 37)",
+  "datasheets": ["http://www.sdsefi.com/em6acman14.9.pdf"],
+  "pins": {
+    "DB9.5": {
+      "signal": "+5V (ORANGE STRIPE)",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB9.4": {
+      "signal": "TRIGGER (WHITE)",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB9.8": {
+      "signal": "SYNC (GREEN STRIPE)",
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "DB9.3": {
+      "signal": "GROUND (BLUE STRIPE)",
+      "termination": "crimp contact (D-sub #20)"
+    }
+  },
+  "connectors": {
+    "DB9": {
+      "description": "9-pin D-Sub at the end of the sensor cable, to the ECU's middle (Hall) DB9 port"
+    }
+  },
+  "pinOrderable": true
+}

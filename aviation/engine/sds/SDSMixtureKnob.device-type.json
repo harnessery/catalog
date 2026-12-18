@@ -1,0 +1,20 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "SDS mixture knob, panel-mounted potentiometer (±50 % fuel), 3-position Mate-N-Lok plug for its ECU's knob cable. On a 4-cylinder dual ECU only the primary ECU reads it (EM-6 manual pp. 24, 39)",
+  "datasheets": ["http://www.sdsefi.com/em6acman14.9.pdf"],
+  "pins": {
+    "1": {
+      "signal": "+5V (ORANGE STRIPE)",
+      "termination": "crimp contact (Mate-N-Lok)"
+    },
+    "2": {
+      "signal": "SIGNAL (WHITE)",
+      "termination": "crimp contact (Mate-N-Lok)"
+    },
+    "3": {
+      "signal": "GROUND (BLUE STRIPE)",
+      "termination": "crimp contact (Mate-N-Lok)"
+    }
+  },
+  "pinOrderable": true
+}

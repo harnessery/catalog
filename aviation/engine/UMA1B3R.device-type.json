@@ -1,0 +1,16 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "UMA 1B3-series RTD temperature probe, for example the 1B3-2.5R oil temperature probe for a 5/8-18 well (Garmin 494-70004-00); each device sets its part number. Two leads, OUT HI and OUT LO (AXIS install manual 190-03123-20 Rev. 5, secs. 4.4.22.1.4 and 4.4.22.2, Fig. B-9.1)",
+  "datasheets": ["https://static.garmin.com/pumac/190-03123-20_05.pdf"],
+  "pins": {
+    "HI": {
+      "signal": "OUT HI",
+      "termination": "wire"
+    },
+    "LO": {
+      "signal": "OUT LO",
+      "termination": "wire"
+    }
+  },
+  "pinOrderable": true
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "SDS 4-cylinder ignition coil pack (wasted spark, integral drive transistors): two trigger inputs from its ECU's DB25 coil cable, +12 V from its panel coil switch and ground. Each trigger fires one coil with two towers; one pack fires one plug in every cylinder. Engine or firewall mounted; ground it in the cabin, never on the engine (EM-6 manual pp. 13, 27)",
+  "datasheets": ["http://www.sdsefi.com/em6acman14.9.pdf"],
+  "pins": {
+    "PWR": {
+      "signal": "+12V (RED)",
+      "hideGroup": "power",
+      "termination": "wire"
+    },
+    "T1": {
+      "signal": "TRIG A (WHITE)",
+      "hideGroup": "triggers",
+      "termination": "crimp contact"
+    },
+    "T2": {
+      "signal": "TRIG B (BLUE STRIPE)",
+      "hideGroup": "triggers",
+      "termination": "crimp contact"
+    },
+    "GND": {
+      "signal": "GND (BLACK)",
+      "hideGroup": "power",
+      "portal": "Ground",
+      "termination": "wire"
+    }
+  },
+  "pinOrderable": true
+}
