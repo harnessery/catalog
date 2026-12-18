@@ -42,11 +42,11 @@
   const length = $derived(sections.reduce((sum, section) => sum + section.length, 0));
 
   // Label and part sit beside the ends, never on the bus's axis, so no wire
-  // reaching a stud (on the axis, or by a 45 degree diagonal of up to 14 units)
+  // reaching a stud (on the axis, or by a 45 degree diagonal of up to 10 units)
   // touches them: label upper left of the top end, part lower left of the other,
   // near edge `textInset` off the axis, `textGap` past the stud's center.
   const textInset = 18;
-  const textGap = 16;
+  const textGap = 12;
   const labelWidth = $derived(device.label ? textWidth(device.label, 6) : 0);
   const partWidth = $derived(device.part ? textWidth(device.part, 6) : 0);
 </script>
