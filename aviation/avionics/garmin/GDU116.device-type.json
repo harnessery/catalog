@@ -766,13 +766,13 @@
       "termination": "crimp contact (D-sub #20)"
     },
     "J1015.32": {
-      "signal": "DISCRETE IN 5 LO",
-      "groups": ["discrete in 5"],
+      "signal": "COM DISCRETE IN 5 LO",
+      "groups": ["com discrete in 5"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J1015.33": {
-      "signal": "DISCRETE IN 6 LO",
-      "groups": ["discrete in 6"],
+      "signal": "COM DISCRETE IN 6 LO",
+      "groups": ["com discrete in 6"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J1015.34": {
@@ -841,23 +841,23 @@
       "termination": "crimp contact (D-sub #20)"
     },
     "J1015.47": {
-      "signal": "DISCRETE IN 1 LO",
-      "groups": ["discrete in 1"],
+      "signal": "COM DISCRETE IN 1 LO",
+      "groups": ["com discrete in 1"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J1015.48": {
-      "signal": "DISCRETE IN 2 LO",
-      "groups": ["discrete in 2"],
+      "signal": "COM DISCRETE IN 2 LO",
+      "groups": ["com discrete in 2"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J1015.49": {
-      "signal": "DISCRETE IN 3 LO",
-      "groups": ["discrete in 3"],
+      "signal": "COM DISCRETE IN 3 LO",
+      "groups": ["com discrete in 3"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J1015.50": {
-      "signal": "DISCRETE IN 4 LO",
-      "groups": ["discrete in 4"],
+      "signal": "COM DISCRETE IN 4 LO",
+      "groups": ["com discrete in 4"],
       "termination": "crimp contact (D-sub #20)"
     },
     "J1015.SHELL": {
@@ -889,7 +889,7 @@
       "description": "62-pin female high-density D-Sub connector"
     },
     "J1015": {
-      "description": "50-pin female D-Sub connector (optional 4-place audio panel)",
+      "description": "50-pin female D-Sub connector for COM, NAV and audio panel functions (116C/116NC only)",
       "removable": true
     },
     "GPS": {
