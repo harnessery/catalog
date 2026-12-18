@@ -6,7 +6,7 @@
 
   const PIN = 16;
   const LEAD = 8;
-  const SPREAD = 4;
+  const SPREAD = 5;
   const JUNCTION = 6;
 </script>
 
