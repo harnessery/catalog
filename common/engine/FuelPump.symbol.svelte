@@ -8,9 +8,8 @@
   const PIN = 20;
 </script>
 
-<!-- Electric fuel pump: the pump symbol (a circle with a solid triangle at its
-     outlet, pointing the way the fuel flows) and an "M" for its motor. Power
-     enters on the left, ground leaves on the right. -->
+<!-- Pump circle, its outlet triangle pointing the way fuel flows, and "M" for
+     the motor. -->
 <path
   d="M{-PIN},0 H{-RADIUS}"
   class="selection wire-thickness tag-color"
@@ -29,8 +28,7 @@
 <circle cx={-PIN} cy="0" r="1" class="transparent" data-pin-id="PWR" data-pin-dir="left" />
 <circle cx={PIN} cy="0" r="1" class="transparent" data-pin-id="GND" data-pin-dir="right" />
 
-<!-- Footprint (hit target + geometry box): the body and both leads, padded
-     past the pin row. -->
+<!-- Footprint: body and leads, padded past the pins. -->
 <rect x={-PIN - 1} y={-RADIUS - 1} width={2 * PIN + 2} height={2 * RADIUS + 2} class="area" />
 
 {#if device.label}

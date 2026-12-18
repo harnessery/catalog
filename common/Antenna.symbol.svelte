@@ -4,11 +4,9 @@
 
   let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
 
-  // One antenna per pin, side by side: a mast whose feed is the pin at its
-  // foot (the wire leaves downward) and three prongs fanning out at the top.
-  // The first pin is at the origin and the rest follow to the right (to the
-  // left, mirrored). Each antenna is named by its connector ("GPS" for
-  // "GPS.ANT"), or by its pin when the pin has no connector prefix.
+  // One antenna per pin, fed at its foot, from the origin rightward (leftward
+  // mirrored). Each is named by its connector ("GPS" for "GPS.ANT"), else by
+  // its pin.
   const side = $derived(mirror ? -1 : 1);
 
   const FEED_TOP = -4;
@@ -48,7 +46,7 @@
   <circle cx={x} cy="0" r="1" class="transparent" data-pin-id={pinId} data-pin-dir="down" />
 {/snippet}
 
-<!-- Footprint (hit target + geometry box): every antenna and its name. -->
+<!-- Footprint: every antenna and its name. -->
 <rect
   x={Math.min(0, side * lastX) - halfWidth}
   y={NAME_Y - 3.5}

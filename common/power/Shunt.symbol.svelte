@@ -36,24 +36,16 @@
   <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
 {/snippet}
 
-<!-- The shunt renders as a body rectangle with the current-path studs mounted
-     on the left/right body edges (like Contactor / Alternator) and the sense
-     terminals as pin circles at the top boundary (like Contactor's X1/X2). No
-     leads: a wire attaches directly at a stud or a sense pin circle. -->
+<!-- Current studs on the body's sides, sense pins on its top edge; no leads. -->
 
-<!-- Footprint for selections: covers the whole symbol (body, studs, sense pins,
-     label, part) with a margin so clicks land on the device even on the thin
-     pin strokes. -->
+<!-- Footprint: the whole symbol and its labels, with a margin. -->
 <rect x="-18" y="-15" width="36" height="31" class="area" />
 
-<!-- Body: the shunt bar -->
 <rect x="-12" y="-5" width="24" height="10" class="opaque selection" />
 
-<!-- Studs: current path in/out, mounted on the left/right body edges -->
 {@render studTerminal({ x: -12, y: 0, size: 4, pinId: 'STUD1', dir: 'left' })}
 {@render studTerminal({ x: 12, y: 0, size: 4, pinId: 'STUD2', dir: 'right' })}
 
-<!-- Sense terminals: pin circles at the top boundary -->
 <circle cx={-6} cy={-5} r="1" class="opaque" data-pin-id="SHUNT1" data-pin-dir="up" />
 <circle cx={6} cy={-5} r="1" class="opaque" data-pin-id="SHUNT2" data-pin-dir="up" />
 

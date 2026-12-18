@@ -4,14 +4,13 @@
 
   let { device }: { device: SymbolDevice } = $props();
 
-  // A push-to-reset breaker: two contacts bridged by an arc with the reset
-  // button on top. The arc keeps to the top of the drawing, or to its right
-  // when the breaker stands on end.
+  // Push-to-reset: an arc with the reset button bridges the contacts. The arc
+  // keeps to the top, or to the right when the breaker stands on end.
   const pinX = 20;
   const contactX = 8;
   const label = $derived(device.label ?? '');
   const rating = $derived(String(device.attributes.rating ?? ''));
-  // Standing on end, the text sits left of the wire, centered on its width.
+  // Standing on end, label and rating sit left of the wire, centered on it.
   const gap = 6;
   const labelHalf = $derived(textWidth(label, 6) / 2);
   const ratingHalf = $derived(textWidth(rating, 6) / 2);
@@ -27,12 +26,10 @@
   </g>
 {/snippet}
 
-<!-- Footprint (hit target + geometry box): both leads, the contacts and the
-     arc on either side. -->
+<!-- Footprint: leads, contacts and the arc on either side. -->
 <rect x={-pinX - 1} y={-11} width={2 * pinX + 2} height={22} class="area" />
 
-<!-- Each lead is a short black lead at the wire's gauge; the pin is at its
-     end, where the wire's own color starts. -->
+<!-- Black leads at the wire's gauge; the wire's own color starts at the pin. -->
 <path d="M{-pinX},0 H{-contactX}" class="wire-thickness" data-connected-pin-id="LINE" />
 <path d="M{contactX},0 H{pinX}" class="wire-thickness" data-connected-pin-id="LOAD" />
 <circle cx={-contactX} cy="0" r="1.5" class="opaque" />
@@ -40,13 +37,9 @@
 <circle cx={-pinX} cy="0" r="1" class="transparent" data-pin-id="LINE" data-pin-dir="left" />
 <circle cx={pinX} cy="0" r="1" class="transparent" data-pin-id="LOAD" data-pin-dir="right" />
 
-<!-- The arc above the contacts, upright or upside down, and to the right
-     when the breaker stands on end. -->
 {@render arc(-1, 'rot0 rot90')}
 {@render arc(1, 'rot180 rot270')}
 
-<!-- The label above and the rating below; standing on end, both left of the
-     wire. -->
 {#if label}
   <UprightText
     class="label"

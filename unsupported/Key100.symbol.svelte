@@ -11,10 +11,9 @@
 <!-- Wire pass-through aperture (0.82" keyhole window) -->
 <circle cx="-6" cy="0" r="6" class="opaque" />
 
-<!-- Selection area -->
+<!-- Footprint -->
 <rect x="-20" y="-18" width="36" height="36" class="area" />
 
-<!-- Connector pins: 1 = +5V supply, 2 = GND, 3 = current output -->
 <circle cx="16" cy="-10" r="1" class="opaque" data-pin-id="1" data-pin-dir="right" />
 <UprightText x0={18} x180={18} y0={-12} y180={-8} text-anchor="start" class="pin">+5V</UprightText>
 

@@ -1,13 +1,11 @@
 <script lang="ts">
-  // Note: some important confusion. "up" in Contura sense is "down" in our switch pole sense.
-  // Off on the symbol is typically with arrow pointing "up". But the real switch is "down".
+  // Contura's "up" is our switch pole's "down": off is drawn with the arrow up,
+  // but the real switch is down.
 
   import type { SymbolDevice } from '@harnessery/sdk';
   import { UprightText } from '@harnessery/sdk';
 
-  // Contura part-number letters, kept in step with the generator's tables
-  // (ConturaInternal.ts): the symbol must be self-contained to run as a
-  // project symbol.
+  // Part-number letters, kept in step with the generator's tables (ConturaInternal.ts).
   const SINGLE_POLE = '12345678';
   // The first pole's center position is tied with 3, the second pole's with 4.
   const POLE_TIED = 'HGSMRE';
@@ -38,9 +36,7 @@
 
   let { device }: { device: SymbolDevice } = $props();
 
-  // The part number determines the pins, transfers and geometry below. A
-  // definition's part wins over the instance's in the symbol input, so this is
-  // the generated variant.
+  // The definition's part (it wins over the instance's): the generated variant.
   const part = $derived(device.part ?? '');
 
   interface Visuals {
@@ -58,8 +54,7 @@
   const visuals = $derived.by(() => {
     const dualPole = !SINGLE_POLE.includes(circuit);
     const illumination = ILLUMINATION[part[4]];
-    // Every lamp variant has cathode pin 7 in the `illumination` hide group, so
-    // its absence means the lamps are hidden.
+    // Every lamp variant has cathode 7 in the `illumination` hide group.
     const lampHidden = !Object.hasOwn(device.pins, '7');
     const topLamp = illumination?.top ? !lampHidden : false;
     const bottomLamp = illumination?.bottom ? !lampHidden : false;
@@ -85,6 +80,37 @@
     } satisfies Visuals;
   });
 </script>
+
+<!-- A throw's contact at y, with its pin when given. -->
+{#snippet contact(pin: number | undefined, y: number, momentary: boolean | undefined)}
+  {#if pin}
+    <path d="M8,{y} h8" />
+    <circle cx="16" cy={y} r="1" class="opaque" data-pin-id={pin} data-pin-dir="right" />
+    <UprightText class="pin" x0={18} x180={18} y0={y - 1} y180={y + 1} text-anchor="start">
+      {pin}
+    </UprightText>
+  {/if}
+  <circle cx="8" cy={y} r="1" class="opaque" />
+  {#if momentary}
+    <path d="M8,{y - 1} l-0.87,1.5 h1.74 Z" class="solid thin" />
+  {/if}
+{/snippet}
+
+{#snippet lampAnode(pin: string)}
+  <path d="M-16,0 h14.5" class="thin" />
+  <circle class="opaque" cx="-16" cy="0" r="1" data-pin-id={pin} data-pin-dir="left" />
+  <UprightText class="pin" x0={-18} x180={-18} y0={-1} y180={1} text-anchor="end">
+    {pin}
+  </UprightText>
+{/snippet}
+
+{#snippet lampCathode(pin: string)}
+  <path d="M2,0 h14" class="thin" />
+  <circle class="opaque" cx="16" cy="0" r="1" data-pin-id={pin} data-pin-dir="right" />
+  <UprightText class="pin" x0={18} x180={18} y0={-1} y180={1} text-anchor="start">
+    {pin}
+  </UprightText>
+{/snippet}
 
 {#snippet switchPole({
   polePin,
@@ -113,29 +139,8 @@
     <circle cx="8.8" cy="0" r="1" class="opaque" />
   {/if}
 
-  {#if topPin}
-    <path d="M8,-5 h8" />
-    <circle cx="16" cy="-5" r="1" class="opaque" data-pin-id={topPin} data-pin-dir="right" />
-    <UprightText class="pin" x0={18} x180={18} y0={-6} y180={-4} text-anchor="start">
-      {topPin}
-    </UprightText>
-  {/if}
-  <circle cx="8" cy="-5" r="1" class="opaque" />
-  {#if topMomentary}
-    <path d="M8,-6 l-0.87,1.5 h1.74 Z" class="solid thin" />
-  {/if}
-
-  {#if bottomPin}
-    <path d="M8,5 h8" />
-    <circle cx="16" cy="5" r="1" class="opaque" data-pin-id={bottomPin} data-pin-dir="right" />
-    <UprightText class="pin" x0={18} x180={18} y0={4} y180={6} text-anchor="start">
-      {bottomPin}
-    </UprightText>
-  {/if}
-  <circle cx="8" cy="5" r="1" class="opaque" />
-  {#if bottomMomentary}
-    <path d="M8,4 l-0.87,1.5 h1.74 Z" class="solid thin" />
-  {/if}
+  {@render contact(topPin, -5, topMomentary)}
+  {@render contact(bottomPin, 5, bottomMomentary)}
 
   <path d="M-16,0 h8" />
   <circle cx="-8" cy="0" r="0.5" class="solid" />
@@ -167,8 +172,7 @@
   class="opaque selection"
 />
 
-<!-- Footprint (hit target + geometry box): the body rect padded a unit past
-     the pin row, so a wire clearing the footprint is clear of the pins too. -->
+<!-- Footprint: the body padded a unit past the pins, so a wire clearing it clears them. -->
 <rect
   x={-17}
   y={-visuals.stackHeight / 2 - 1}
@@ -177,7 +181,7 @@
   class="area"
 />
 
-<!-- top led -->
+<!-- Lamps: anode left, cathode right; one shared with a contact or the other lamp jumpers to it. -->
 {#if visuals.topLamp}
   {@const anode = visuals.illumination?.top?.[0]}
   {@const cathode = visuals.illumination?.top?.[1]}
@@ -185,13 +189,8 @@
     <circle cx="0" cy="0" r="4" />
     <path d="M2,0 v2v-4v2 l-3.5,-2 v4 Z" />
 
-    <!-- Lamp anode/cathode connections -->
     {#if anode === '8'}
-      <path d="M-16,0 h14.5" class="thin" />
-      <circle class="opaque" cx="-16" cy="0" r="1" data-pin-id="8" data-pin-dir="left" />
-      <UprightText class="pin" x0={-18} x180={-18} y0={-1} y180={1} text-anchor="end">
-        8
-      </UprightText>
+      {@render lampAnode('8')}
     {:else if anode === '1'}
       <path d="M-1.5,0 h-10 v7.5 h19.5 v2.5" class="thin" />
     {:else if anode === '3'}
@@ -201,39 +200,25 @@
     {/if}
 
     {#if cathode === '7'}
-      <path d="M2,0 h14" class="thin" />
-      <circle class="opaque" cx="16" cy="0" r="1" data-pin-id="7" data-pin-dir="right" />
-      <UprightText class="pin" x0={18} x180={18} y0={-1} y180={1} text-anchor="start">
-        7
-      </UprightText>
+      {@render lampCathode('7')}
     {:else}
       <circle x="5" y="0" r="5" class="solid" />
     {/if}
   </g>
 {/if}
 
-<!-- bottom led -->
 {#if visuals.bottomLamp}
   {@const anode = visuals.illumination?.bottom?.[0]}
   {@const cathode = visuals.illumination?.bottom?.[1]}
   <g transform="translate(0, {visuals.bottomLampY})">
     <circle cx="0" cy="0" r="4" />
-    <path d="M2,{0} v2v-4v2 l-3.5,-2 v4 Z" />
+    <path d="M2,0 v2v-4v2 l-3.5,-2 v4 Z" />
 
-    <!-- Lamp anode/cathode connections -->
     {#if anode === '10'}
-      <path d="M-16,0 h14.5" class="thin" />
-      <circle class="opaque" cx="-16" cy="0" r="1" data-pin-id="10" data-pin-dir="left" />
-      <UprightText class="pin" x0={-18} x180={-18} y0={-1} y180={1} text-anchor="end">
-        10
-      </UprightText>
+      {@render lampAnode('10')}
     {:else if anode === '8' && visuals.illumination?.top?.[0] !== '8'}
-      <!-- top led doesn't have 8 pin, now we own it -->
-      <path d="M-16,0 h14.5" class="thin" />
-      <circle class="opaque" cx="-16" cy="0" r="1" data-pin-id="8" data-pin-dir="left" />
-      <UprightText class="pin" x0={-18} x180={-18} y0={-1} y180={1} text-anchor="end">
-        8
-      </UprightText>
+      <!-- The top lamp has no 8: this one owns it. -->
+      {@render lampAnode('8')}
     {:else if anode === '1'}
       <path d="M-1.5,0 h-12 v{visuals.dualPole ? -42.5 : -22.5} h21.5 v2.5" class="thin" />
     {:else if anode === '3'}
@@ -243,18 +228,10 @@
     {/if}
 
     {#if cathode === '9'}
-      <path d="M2,0 h14" class="thin" />
-      <circle class="opaque" cx="16" cy="0" r="1" data-pin-id="9" data-pin-dir="right" />
-      <UprightText class="pin" x0={18} x180={18} y0={-1} y180={1} text-anchor="start">
-        9
-      </UprightText>
+      {@render lampCathode('9')}
     {:else if cathode === '7' && visuals.illumination?.top?.[1] !== '7'}
-      <!-- top led doesn't have 7 pin, now we own it -->
-      <path d="M2,0 h14" class="thin" />
-      <circle class="opaque" cx="16" cy="0" r="1" data-pin-id="7" data-pin-dir="right" />
-      <UprightText class="pin" x0={18} x180={18} y0={-1} y180={1} text-anchor="start">
-        7
-      </UprightText>
+      <!-- The top lamp has no 7: this one owns it. -->
+      {@render lampCathode('7')}
     {:else if cathode === '7'}
       <path d="M2,0 h10 v{visuals.dualPole ? -50 : -30}" class="thin" />
       <circle cx="12" cy={visuals.dualPole ? -50 : -30} r="0.5" class="solid" />
@@ -266,8 +243,7 @@
   </g>
 {/if}
 
-<!-- Double pole vs single pole -->
-<!-- FIXME: probably, want flexibility around where middle points connects to -->
+<!-- FIXME: probably want flexibility in where the center points connect. -->
 <g transform="translate(0, {visuals.dualPole ? visuals.offset - 10 : visuals.offset})">
   {@render switchPole({
     polePin: 2,

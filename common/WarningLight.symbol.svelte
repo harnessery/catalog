@@ -4,22 +4,20 @@
 
   let { device }: { device: SymbolDevice } = $props();
 
-  // An indicator lamp: a circle with a cross, power in at the top, the
-  // ground side at the bottom. The lens color is written beside it.
+  // An indicator lamp; its lens color is written beside it.
   const radius = 8;
   const pinY = 20;
   const cross = radius * Math.SQRT1_2;
   const color = $derived(String(device.attributes.color ?? '').toUpperCase());
 </script>
 
-<!-- Footprint (hit target + geometry box): the lamp and both leads. -->
+<!-- Footprint: the lamp and both leads. -->
 <rect x={-radius - 1} y={-pinY - 1} width={2 * radius + 2} height={2 * pinY + 2} class="area" />
 
 <circle cx="0" cy="0" r={radius} class="opaque selection" />
 <path d="M{-cross},{-cross} L{cross},{cross} M{cross},{-cross} L{-cross},{cross}" />
 
-<!-- Each lead is a short black lead at the wire's gauge; the pin is at its
-     end, where the wire's own color starts. -->
+<!-- Black leads at the wire's gauge; the wire's own color starts at the pin. -->
 <line
   x1="0"
   y1={-pinY}
@@ -39,9 +37,7 @@
 />
 <circle cx="0" cy={pinY} r="1" class="transparent" data-pin-id="GND" data-pin-dir="down" />
 
-<!-- The label on one side, the color on the other, both level at every
-     rotation: they swap sides upside down, and sit above and below the lamp
-     when it lies. -->
+<!-- Label and color on opposite sides; above and below the lamp when it lies. -->
 {#if device.label}
   <UprightText
     class="label"

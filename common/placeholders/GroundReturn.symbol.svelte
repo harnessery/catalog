@@ -15,17 +15,16 @@
   const pinId = $derived(portalPin ?? '1');
   const label = $derived(device.label ?? '?');
 
-  // The box, below the pin: the glyph on the pin's line, the "?" beside it.
+  // The glyph on the pin's line, the "?" beside it.
   const box = { x: -6, y: -3, width: 20, height: 12 };
   const pinY = -6;
   const questionX = 8;
   const middleY = box.y + box.height / 2;
-  // The label: right of the box, or below it (rotated 90) or above it
-  // (rotated 270), starting at the box's left edge.
+  // The label right of the box; below it at rotation 90, above it at 270.
   const labelGap = 2;
 </script>
 
-<!-- Footprint for selections: the box and the pin above it -->
+<!-- Footprint: the box and the pin above it. -->
 <rect
   x={box.x - 1}
   y={pinY - 1}
@@ -34,13 +33,11 @@
   class="area"
 />
 
-<!-- The lead from the pin to the box, where the wire's own color starts. -->
 <path
   d="M0,{pinY} V{box.y}"
   class="selection wire-thickness tag-color"
   data-connected-pin-id={pinId}
 />
-<!-- The dashed box: unfinished, to be replaced with a real pin. -->
 <rect
   x={box.x}
   y={box.y}
@@ -50,7 +47,6 @@
   class="opaque selection"
   stroke-dasharray="2 1"
 />
-<!-- The ground symbol: a stem from the box edge down to three bars. -->
 <path d="M0,-3 V2 M-3,2 H3 M-2,3.5 H2 M-1,5 H1" class="selection" />
 <UprightText
   class="biglabel"

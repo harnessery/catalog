@@ -4,13 +4,9 @@
 
   let { device }: { device: SymbolDevice } = $props();
 
-  // A magneto and start key switch as its face: a round bezel with a keyhole,
-  // a tick and a name for each position over the top in turning order
-  // (clockwise: OFF, R, L, BOTH, START), START marked as the spring-return
-  // position. The terminals stand out on either side: BAT and GND (in) on the
-  // left, START and the L and R P-leads (out) on the right. Which contacts
-  // close in each position is in the type's description. The face turns with
-  // the element; every text stays level.
+  // A magneto and start key switch's face: positions clockwise, START springs
+  // back; inputs left, outputs (START, L and R P-leads) right. Which contacts
+  // close in each position is in the type's description.
   const bezel = 22;
   const pinX = 50;
   const positions = [
@@ -33,7 +29,7 @@
     const sweep = to > from ? 1 : 0;
     return `M${start.x},${start.y} A${radius},${radius} 0 0,${sweep} ${end.x},${end.y}`;
   };
-  // The terminals: name, side, y. Each lead runs level from the bezel's edge.
+  // Each lead runs level from the bezel's edge.
   const terminals = [
     { pin: 'BAT', side: -1, y: 0 },
     { pin: 'GND', side: -1, y: 10 },
@@ -42,7 +38,7 @@
     { pin: 'R', side: 1, y: 20 },
   ];
   const edgeX = (y: number) => Math.sqrt(Math.max(0, bezel * bezel - y * y));
-  // START springs back toward BOTH: a short arrowed arc inside the bezel.
+  // START springs back toward BOTH: an arrowed arc inside the bezel.
   const springRadius = 15;
   const springEnd = point(38, springRadius);
   const top = -nameRadius - 4;
@@ -52,15 +48,13 @@
 </script>
 
 <circle cx="0" cy="0" r={bezel} class="opaque selection" />
-<!-- Footprint (hit target + geometry box): the bezel, the position names over
-     it and the terminals on either side. -->
+<!-- Footprint: the bezel, the position names and the terminals. -->
 <rect x={-pinX - 1} y={top - 1} width={2 * pinX + 2} height={bezel - top + 2} class="area" />
 
-<!-- The keyhole: a round hole with its slot. -->
+<!-- The keyhole -->
 <circle cx="0" cy="0" r="3" />
 <path d="M-1,1 V7 H1 V1" class="solid" />
 
-<!-- The positions: a tick and a level name each. -->
 {#each positions as position (position.name)}
   {@const inner = point(position.angle, tickInner)}
   {@const outer = point(position.angle, tickOuter)}
@@ -88,7 +82,6 @@
   class="thin"
 />
 
-<!-- The terminals: a lead from the bezel to each pin, its name above it. -->
 {#each terminals as terminal (terminal.pin)}
   {@const x = terminal.side * pinX}
   <path d="M{terminal.side * edgeX(terminal.y)},{terminal.y} H{x}" />
@@ -112,8 +105,7 @@
   </UprightText>
 {/each}
 
-<!-- The label off the face, clear of the position names and the leads,
-     level at every rotation. -->
+<!-- The label clear of the position names and the leads at every rotation. -->
 {#if device.label}
   <UprightText
     class="label"

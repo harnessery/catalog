@@ -4,9 +4,7 @@
 
   let { device }: { device: SymbolDevice } = $props();
 
-  // An automotive relay with its terminals numbered as on the part: the
-  // contacts above (30 on the left; 87, and 87a or 87b, on the right), the
-  // coil below (86 left, 85 right).
+  // Terminals numbered as on the part: contacts above, coil below.
   const form = $derived(String(device.attributes.form ?? 'make'));
   const suppression = $derived(String(device.attributes.suppression ?? 'none'));
   const rating = $derived(String(device.attributes.rating ?? '').trim());
@@ -46,7 +44,7 @@
 {/snippet}
 
 <rect x={-half} y={top} width={2 * half} height={bottom - top} class="opaque selection" />
-<!-- Footprint (hit target + geometry box): the body rect extended past the pins. -->
+<!-- Footprint: the body extended past the pins. -->
 <rect x={-half - 2} y={top} width={2 * half + 4} height={bottom - top} class="area" />
 
 <!-- Contacts, drawn at rest (coil not energized). -->

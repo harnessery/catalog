@@ -4,9 +4,8 @@
 
   let { device }: { device: SymbolDevice } = $props();
 
-  // The variant's pins arrive in `device.pins`; the part number (the
-  // definition's, which wins over the instance's) says whether the poles have
-  // a center position or are tied. Kept in step with the generator's table.
+  // Whether the poles have a center position or are tied, by the definition's
+  // part (it wins over the instance's). Kept in step with the generator's table.
   const CENTER_PARTS = ['2TL1-1'];
   const TIED_PARTS = ['2TL1-10'];
 
@@ -22,6 +21,21 @@
   const tied = $derived(TIED_PARTS.includes(part));
   const y0 = $derived(dualPole ? 22.5 : 12.5);
 </script>
+
+<!-- A throw's contact at y, with its pin when given. -->
+{#snippet contact(pin: number | undefined, y: number, momentary: boolean | undefined)}
+  {#if pin}
+    <path d="M8,{y} h8" />
+    <circle cx="16" cy={y} r="1" class="opaque" data-pin-id={pin} data-pin-dir="right" />
+    <UprightText class="pin" x0={18} x180={18} y0={y - 1} y180={y + 1} text-anchor="start">
+      {pin}
+    </UprightText>
+  {/if}
+  <circle cx="8" cy={y} r="1" class="opaque" />
+  {#if momentary}
+    <path d="M8,{y - 1} l-0.87,1.5 h1.74 Z" class="solid thin" />
+  {/if}
+{/snippet}
 
 {#snippet switchPole({
   polePin,
@@ -50,29 +64,8 @@
     <circle cx="8.8" cy="0" r="1" class="opaque" />
   {/if}
 
-  {#if topPin}
-    <path d="M8,-5 h8" />
-    <circle cx="16" cy="-5" r="1" class="opaque" data-pin-id={topPin} data-pin-dir="right" />
-    <UprightText class="pin" x0={18} x180={18} y0={-6} y180={-4} text-anchor="start">
-      {topPin}
-    </UprightText>
-  {/if}
-  <circle cx="8" cy="-5" r="1" class="opaque" />
-  {#if topMomentary}
-    <path d="M8,-6 l-0.87,1.5 h1.74 Z" class="solid thin" />
-  {/if}
-
-  {#if bottomPin}
-    <path d="M8,5 h8" />
-    <circle cx="16" cy="5" r="1" class="opaque" data-pin-id={bottomPin} data-pin-dir="right" />
-    <UprightText class="pin" x0={18} x180={18} y0={4} y180={6} text-anchor="start">
-      {bottomPin}
-    </UprightText>
-  {/if}
-  <circle cx="8" cy="5" r="1" class="opaque" />
-  {#if bottomMomentary}
-    <path d="M8,4 l-0.87,1.5 h1.74 Z" class="solid thin" />
-  {/if}
+  {@render contact(topPin, -5, topMomentary)}
+  {@render contact(bottomPin, 5, bottomMomentary)}
 
   <path d="M-16,0 h8" />
   <circle cx="-8" cy="0" r="0.5" class="solid" />
@@ -104,8 +97,7 @@
   class="opaque selection"
 />
 
-<!-- Footprint (hit target + geometry box): the body rect padded a unit past
-     the pin row, so a wire clearing the footprint is clear of the pins too. -->
+<!-- Footprint: the body padded a unit past the pins, so a wire clearing it clears them. -->
 <rect x={-17} y={dualPole ? -21 : -11} width={34} height={dualPole ? 42 : 22} class="area" />
 
 {#if dualPole}

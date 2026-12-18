@@ -6,11 +6,9 @@
 </script>
 
 <rect x="-6" y="-3" width="12" height="6" class="opaque selection" />
-<!-- Footprint (hit target + geometry box): the body rect extended past the
-     pin row (pins at ±13). -->
+<!-- Footprint: the body, extended past the pins (±13). -->
 <rect x={-14} y={-3} width={28} height={6} class="area" />
-<!-- Each lead is a short black lead at the wire's gauge; the pin is at its
-     end, where the wire's own color starts. -->
+<!-- Black leads at the wire's gauge; the wire's own color starts at the pin. -->
 <path d="M-13,0 h7" class="wire-thickness" data-connected-pin-id="1" />
 <path d="M-6,0 c6,-4.8 6,4.8 12,0" />
 <path d="M6,0 h7" class="wire-thickness" data-connected-pin-id="2" />

@@ -8,13 +8,8 @@
     mirror = false,
   }: {
     device: SymbolDevice;
-    // Effective display order of the device element's pins (undefined → the
-    // natural 1..N sequence). The pin side is the connector's canonical
-    // pinout; the socket side mirrors it (pin.N pairs with socket.N).
     pinOrder?: string[];
-    // Mirrored, the drawing flips left to right: the pin side on the right,
-    // the socket side on the left, the rows in the same order top to bottom. Text is
-    // placed at the flipped x, not flipped.
+    // Flips left to right (pins right, sockets left); text is placed, not flipped.
     mirror?: boolean;
   } = $props();
 
@@ -26,13 +21,8 @@
 
   const pinCount = $derived(Number(device.attributes.pinCount ?? 0));
 
-  /**
-   * Position order as pin suffixes. The pin side is the connector's canonical
-   * pinout; the socket side mirrors it (pin.N pairs with socket.N), so the
-   * positions follow the pins' place in the effective order, then any
-   * socket whose pin the order lacks (a removed pin side). Without
-   * an explicit `pinOrder` the natural 1..N sequence is used.
-   */
+  // Row order as suffixes: socket.N pairs with pin.N, so the pins' order, then
+  // any socket whose pin it lacks (a removed pin side); 1..N without `pinOrder`.
   const positionOrder = $derived.by(() => {
     if (!pinOrder) {
       return Array.from({ length: pinCount }, (_, idx) => idx + 1);
@@ -49,11 +39,7 @@
     return suffixes;
   });
 
-  /**
-   * The rows drawn: one per position with a pin given (hidden and removed pins
-   * are not), the rows closing up over the positions left out. Each row draws
-   * the half of each side whose pin is given.
-   */
+  // One row per position with a pin given, closing up over the rest.
   const rows = $derived(
     positionOrder
       .map((suffix) => ({
@@ -73,26 +59,35 @@
   const socketDrawn = $derived(rows.some((row) => row.socket));
   const pinArea = $derived(pinDrawn || !socketDrawn);
   const socketArea = $derived(socketDrawn || !pinDrawn);
-  // The pin is at x=-7, the socket at x=5 (see the lines below), the
-  // other way round when mirrored.
+  // The pin is at x=-7, the socket at x=5, mirrored the other way round.
   const areaWidth = $derived((pinArea ? 9 : 0) + (socketArea ? 7 : 0));
   const areaLeft = $derived(pinArea ? -9 : 0);
   const areaX = $derived(mirror ? -(areaLeft + areaWidth) : areaLeft);
 </script>
 
-<!-- Footprint for selections -->
+{#snippet number(x: number, y: number, anchor: 'start' | 'end', suffix: number)}
+  <UprightText
+    class="pin"
+    x0={x}
+    x180={x}
+    y0={y - 3}
+    y180={y + 3}
+    text-anchor={anchor}
+    dominant-baseline="central"
+  >
+    {suffix}
+  </UprightText>
+{/snippet}
+
 <rect x={areaX} y={-halfHeight - 10} width={areaWidth} height={totalHeight + 20} class="area" />
 
-<!-- Pins and connections -->
 {#each rows as { suffix, pin, socket }, idx (suffix)}
   {@const y = (2 * idx - rows.length + 1) * 5}
-  <!-- The signal name; a pin without one carries its number (the generator's
-       default), which the pin numbers already show. -->
+  <!-- A pin without a signal name carries its number (the generator's default). -->
   {@const signal = device.pins[`pin.${suffix}`]?.signal ?? device.pins[`socket.${suffix}`]?.signal}
   {@const named = signal !== undefined && signal !== '' && signal !== String(suffix)}
 
   {#if pin}
-    <!-- Pin dot -->
     <circle
       cx={-7 * side}
       cy={y}
@@ -101,35 +96,21 @@
       data-pin-id={`pin.${suffix}`}
       data-pin-dir={pinDirection}
     />
-    <!-- Pin line with an arrowhead pointing to the socket side; the pin is at
-         the line's end, where the wire's own color starts. -->
+    <!-- An arrowhead toward the socket side; the pin at the line's end. -->
     <path
       d="M{-7 * side},{y} H{-1 * side} M{-4 * side},{y - 2} l{3 * side},2 l{-3 * side},2"
       class="selection"
     />
-    <!-- Pin number -->
-    <UprightText
-      class="pin"
-      x0={-9 * side}
-      x180={-9 * side}
-      y0={y - 3}
-      y180={y + 3}
-      text-anchor={pinAnchor}
-      dominant-baseline="central"
-    >
-      {suffix}
-    </UprightText>
+    {@render number(-9 * side, y, pinAnchor, suffix)}
   {/if}
 
   {#if socket}
-    <!-- Socket line with arrow opening (>--), the socket at the line's end. It is
-         shorter than the pin's: the opening's outward fins make a line look
-         longer (Müller-Lyer), the arrowhead's inward fins shorter. -->
+    <!-- An opening (>--), shorter than the pin's line: outward fins make a line
+         look longer (Müller-Lyer). -->
     <path
       d="M{side},{y} H{5 * side} M{-2 * side},{y - 2} l{3 * side},2 l{-3 * side},2"
       class="selection"
     />
-    <!-- Socket dot -->
     <circle
       cx={5 * side}
       cy={y}
@@ -138,29 +119,16 @@
       data-pin-id={`socket.${suffix}`}
       data-pin-dir={socketDirection}
     />
-    <!-- Pin number -->
-    <UprightText
-      class="pin"
-      x0={7 * side}
-      x180={7 * side}
-      y0={y - 3}
-      y180={y + 3}
-      text-anchor={socketAnchor}
-      dominant-baseline="central"
-    >
-      {suffix}
-    </UprightText>
+    {@render number(7 * side, y, socketAnchor, suffix)}
   {/if}
 
   {#if named}
-    <!-- Signal text -->
     <UprightText class="pin small" x0={0} x180={0} y0={y - 3} y180={y + 3} text-anchor="middle">
       {signal}
     </UprightText>
   {/if}
 {/each}
 
-<!-- Label -->
 {#if device.label}
   <UprightText
     class="label"

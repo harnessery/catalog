@@ -17,12 +17,9 @@
   const pad = 4;
   const studX = $derived(-totalW / 2 - 12);
   const leftPad = $derived(stud ? pad + 16 : pad);
-  // A thin block's tabs face away from it across its thin side, so a wire or
-  // a portal stub leaves a tab square to the row, not along it. One row: up
-  // (the side wires drop in from when the block lies along the bottom of a
-  // diagram; a rotation turns it). One column: right, since the stud takes the
-  // left. A block of several rows and columns has no good side for an inner
-  // tab: its tabs stay without a direction.
+  // Tabs face across a thin block, so wires leave square to the row: up for
+  // one row (wires drop in from above), right for one column (the stud takes
+  // the left). A larger block has no good side: no direction.
   const tabDir = $derived<'up' | 'right' | undefined>(
     h === 1 ? 'up' : w === 1 ? 'right' : undefined,
   );
@@ -67,8 +64,7 @@
   class="opaque selection"
 />
 
-<!-- Footprint (hit target + geometry box): same box as the body — it already
-     bounds the pin grid and the optional stud terminal. -->
+<!-- Footprint: the body's box, which bounds the pins and the stud. -->
 <rect
   x={-totalW / 2 - leftPad}
   y={-totalH / 2 - 4}
@@ -83,7 +79,6 @@
 
 {#each { length: h }, row (row)}
   {#each { length: w }, col (col)}
-    <!-- Pins number down each column first (column-major): pin = col * rows + row + 1. -->
     {@const pin = col * h + row + 1}
     <circle
       cx={-totalW / 2 + col * pitch}
