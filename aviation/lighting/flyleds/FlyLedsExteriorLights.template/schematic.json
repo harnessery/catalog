@@ -519,7 +519,7 @@
     "fldg0001": {
       "type": "PowerFeed",
       "label": "LANDING PWR",
-      "notes": "A main bus position, 5 A, an example: size it for the landing lights fitted."
+      "notes": "A main bus position, 5 A, an example: size it for the landing lights installed."
     },
     "fpos0001": {
       "type": "PowerFeed",
@@ -534,7 +534,7 @@
     "ftxi0001": {
       "type": "PowerFeed",
       "label": "TAXI PWR",
-      "notes": "A main bus position, 7.5 A, an example: size it for the taxi lights fitted, plus about 2 A for flood mode (FlyLEDs Essentials kit Part 3, System Installation (June 2024))."
+      "notes": "A main bus position, 7.5 A, an example: size it for the taxi lights installed, plus about 2 A for flood mode (FlyLEDs Essentials kit Part 3, System Installation (June 2024))."
     },
     "gctl0001": {
       "type": "GroundReturn",
