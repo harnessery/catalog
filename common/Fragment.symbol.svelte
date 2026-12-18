@@ -8,11 +8,14 @@
     device,
     mirror = false,
     pinOrder,
+    pinPads,
     pinReferences,
   }: {
     device: SymbolDevice;
     mirror?: boolean;
     pinOrder?: string[];
+    // Empty slots (a pitch each) before a pin, by pin id.
+    pinPads?: Record<string, number>;
     // Where each pin is drawn elsewhere ("9·B3"). Shared by every pin: one
     // chip after the name; otherwise a chip beside each pin that has one.
     pinReferences?: Record<string, string>;
@@ -41,6 +44,18 @@
     const listed = (pinOrder ?? []).filter((pinId) => Object.hasOwn(device.pins, pinId));
     const rest = Object.keys(device.pins).filter((pinId) => !listed.includes(pinId));
     return [...listed, ...rest];
+  });
+
+  // Each pin's slot (pins and the pads before them, a pitch each), and the count.
+  const slots = $derived.by(() => {
+    const at: number[] = [];
+    let slot = 0;
+    for (const pinId of orderedPins) {
+      slot += pinPads?.[pinId] ?? 0;
+      at.push(slot);
+      slot += 1;
+    }
+    return { at, count: slot };
   });
 
   // The reference every pin shares; undefined when they differ.
@@ -83,7 +98,7 @@
         ),
     ),
   );
-  const height = $derived(Math.max(1, orderedPins.length) * pitch);
+  const height = $derived(Math.max(1, slots.count) * pitch);
   const halfW = $derived(width / 2);
   const halfH = $derived(height / 2);
 
@@ -94,7 +109,7 @@
   const pinChipX = $derived((halfW - numberInset - numberWidth - chipGap - chipColumn / 2) * side);
 
   function pinY(index: number): number {
-    return -halfH + pitch / 2 + index * pitch;
+    return -halfH + pitch / 2 + slots.at[index] * pitch;
   }
 
   // The name's line (name, then the shared chip), centered where the name alone
