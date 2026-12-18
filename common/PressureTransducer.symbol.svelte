@@ -5,8 +5,9 @@
   let { device }: { device: SymbolDevice } = $props();
 
   // A three-wire pressure transducer: the type's pins top to bottom in its
-  // order (supply, output, ground), 10 apart on the left; the pressure port on
-  // the right; each pin id above its lead. Name and part right of the port, so transducers stack in a column.
+  // order (the GPT's connector cavities A, B, C), 10 apart on the left, each
+  // pin id above its lead; the pressure port on the right. Name and part right
+  // of the port, so transducers stack in a column.
   const pinIds = $derived(Object.keys(device.pins).slice(0, 3));
   const pinY = (index: number) => (index - 1) * 10;
 
