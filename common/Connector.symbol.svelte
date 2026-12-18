@@ -5,13 +5,24 @@
   let {
     device,
     pinOrder,
+    mirror = false,
   }: {
     device: SymbolDevice;
     // Effective display order of the device element's pins (undefined → the
     // natural 1..N sequence). The male side is the connector's canonical
     // pinout; the female side mirrors it (male.N pairs with female.N).
     pinOrder?: string[];
+    // Mirrored, the drawing flips left to right: the male side on the right,
+    // the female on the left, the rows in the same order top to bottom. Text is
+    // placed at the flipped x, not flipped.
+    mirror?: boolean;
   } = $props();
+
+  const side = $derived(mirror ? -1 : 1);
+  const maleDirection = $derived(mirror ? 'right' : 'left');
+  const femaleDirection = $derived(mirror ? 'left' : 'right');
+  const maleAnchor = $derived<'start' | 'end'>(mirror ? 'start' : 'end');
+  const femaleAnchor = $derived<'start' | 'end'>(mirror ? 'end' : 'start');
 
   const pinCount = $derived(Number(device.attributes.pinCount ?? 0));
 
@@ -62,9 +73,11 @@
   const femaleDrawn = $derived(rows.some((row) => row.female));
   const maleArea = $derived(maleDrawn || !femaleDrawn);
   const femaleArea = $derived(femaleDrawn || !maleDrawn);
-  // The male pin is at x=-7, the female pin at x=5 (see the lines below).
-  const areaX = $derived(maleArea ? -9 : 0);
+  // The male pin is at x=-7, the female pin at x=5 (see the lines below), the
+  // other way round when mirrored.
   const areaWidth = $derived((maleArea ? 9 : 0) + (femaleArea ? 7 : 0));
+  const areaLeft = $derived(maleArea ? -9 : 0);
+  const areaX = $derived(mirror ? -(areaLeft + areaWidth) : areaLeft);
 </script>
 
 <!-- Footprint for selections -->
@@ -81,24 +94,27 @@
   {#if male}
     <!-- Male pin dot -->
     <circle
-      cx={-7}
+      cx={-7 * side}
       cy={y}
       r={1}
       class="transparent"
       data-pin-id={`male.${suffix}`}
-      data-pin-dir="left"
+      data-pin-dir={maleDirection}
     />
-    <!-- Male line with a right-pointing arrowhead; the pin is at the line's
-         end, where the wire's own color starts. -->
-    <path d="M-7,{y} H-1 M-4,{y - 2} l3,2 l-3,2" class="selection" />
+    <!-- Male line with an arrowhead pointing to the female side; the pin is at
+         the line's end, where the wire's own color starts. -->
+    <path
+      d="M{-7 * side},{y} H{-1 * side} M{-4 * side},{y - 2} l{3 * side},2 l{-3 * side},2"
+      class="selection"
+    />
     <!-- Pin number -->
     <UprightText
       class="pin"
-      x0={-9}
-      x180={-9}
+      x0={-9 * side}
+      x180={-9 * side}
       y0={y - 3}
       y180={y + 3}
-      text-anchor="end"
+      text-anchor={maleAnchor}
       dominant-baseline="central"
     >
       {suffix}
@@ -109,24 +125,27 @@
     <!-- Female line with arrow opening (>--), the pin at the line's end. It is
          shorter than the male's: the opening's outward fins make a line look
          longer (Müller-Lyer), the arrowhead's inward fins shorter. -->
-    <path d="M1,{y} H5 M-2,{y - 2} l3,2 l-3,2" class="selection" />
+    <path
+      d="M{side},{y} H{5 * side} M{-2 * side},{y - 2} l{3 * side},2 l{-3 * side},2"
+      class="selection"
+    />
     <!-- Female pin dot -->
     <circle
-      cx={5}
+      cx={5 * side}
       cy={y}
       r={1}
       class="transparent"
       data-pin-id={`female.${suffix}`}
-      data-pin-dir="right"
+      data-pin-dir={femaleDirection}
     />
     <!-- Pin number -->
     <UprightText
       class="pin"
-      x0={7}
-      x180={7}
+      x0={7 * side}
+      x180={7 * side}
       y0={y - 3}
       y180={y + 3}
-      text-anchor="start"
+      text-anchor={femaleAnchor}
       dominant-baseline="central"
     >
       {suffix}
