@@ -1,8 +1,34 @@
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { UprightText } from '@harnessery/sdk';
+  import { UprightText, textWidth } from '@harnessery/sdk';
 
-  let { device }: { device: SymbolDevice } = $props();
+  let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
+
+  const LINE = 7;
+
+  // Label, then part, on the side with no wire: below the body at 0°, above
+  // it at 180° (the sense wires leave the top edge), left of it at 90° and
+  // right at 270°, centred on it. The drawing is symmetric, so mirroring moves
+  // no text.
+  const lines = $derived.by(() => {
+    const present = [
+      { text: device.label, kind: 'label' },
+      { text: device.part, kind: 'part' },
+    ].filter((line): line is { text: string; kind: string } => Boolean(line.text));
+    return present.map((line, index) => {
+      const across = 8 + textWidth(line.text, 6) / 2;
+      const top = -2.2 + (index - (present.length - 1) / 2) * LINE;
+      return {
+        ...line,
+        y0: 8 + index * LINE,
+        y180: 12.4 + index * LINE,
+        x90: top,
+        y90: across,
+        x270: -top,
+        y270: across,
+      };
+    });
+  });
 </script>
 
 {#snippet studTerminal({
@@ -37,33 +63,33 @@
 {/snippet}
 
 <!-- Current studs on the body's sides, sense pins on its top edge; no leads. -->
+<g transform={mirror ? 'scale(-1, 1)' : undefined}>
+  <!-- Footprint: the whole symbol and its labels, with a margin. -->
+  <rect x="-18" y="-15" width="36" height="31" class="area" />
 
-<!-- Footprint: the whole symbol and its labels, with a margin. -->
-<rect x="-18" y="-15" width="36" height="31" class="area" />
+  <rect x="-12" y="-5" width="24" height="10" class="opaque selection" />
 
-<rect x="-12" y="-5" width="24" height="10" class="opaque selection" />
+  {@render studTerminal({ x: -12, y: 0, size: 4, pinId: 'STUD1', dir: 'left' })}
+  {@render studTerminal({ x: 12, y: 0, size: 4, pinId: 'STUD2', dir: 'right' })}
 
-{@render studTerminal({ x: -12, y: 0, size: 4, pinId: 'STUD1', dir: 'left' })}
-{@render studTerminal({ x: 12, y: 0, size: 4, pinId: 'STUD2', dir: 'right' })}
+  <circle cx={-6} cy={-5} r="1" class="opaque" data-pin-id="SHUNT1" data-pin-dir="up" />
+  <circle cx={6} cy={-5} r="1" class="opaque" data-pin-id="SHUNT2" data-pin-dir="up" />
+</g>
 
-<circle cx={-6} cy={-5} r="1" class="opaque" data-pin-id="SHUNT1" data-pin-dir="up" />
-<circle cx={6} cy={-5} r="1" class="opaque" data-pin-id="SHUNT2" data-pin-dir="up" />
-
-{#if device.label}
-  <UprightText class="label" x0={0} x180={0} y0={-8} y180={8} text-anchor="middle">
-    {device.label}
-  </UprightText>
-{/if}
-{#if device.part}
+{#each lines as line (line.kind)}
   <UprightText
-    class="part"
+    class={line.kind}
     x0={0}
+    y0={line.y0}
+    x90={line.x90}
+    y90={line.y90}
     x180={0}
-    y0={8}
-    y180={-8}
+    y180={line.y180}
+    x270={line.x270}
+    y270={line.y270}
     text-anchor="middle"
     dominant-baseline="hanging"
   >
-    {device.part}
+    {line.text}
   </UprightText>
-{/if}
+{/each}

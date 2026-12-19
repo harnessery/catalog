@@ -2,11 +2,14 @@
   import type { SymbolDevice } from '@harnessery/sdk';
   import { UprightText, textWidth } from '@harnessery/sdk';
 
-  let { device }: { device: SymbolDevice } = $props();
+  let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
 
   // A magneto and start key switch's face: positions clockwise, START springs
   // back; inputs left, outputs (START, L and R P-leads) right. Which contacts
-  // close in each position is in the type's description.
+  // close in each position is in the type's description. Mirrored, the
+  // terminals swap sides but the face does not flip: its positions still turn
+  // clockwise, as on the switch. Text is placed at the flipped x.
+  const side = $derived(mirror ? -1 : 1);
   const bezel = 22;
   const pinX = 50;
   const positions = [
@@ -42,19 +45,36 @@
   const springRadius = 15;
   const springEnd = point(38, springRadius);
   const top = -nameRadius - 4;
-  // At 270 the position names face the world left, so the label goes right of
-  // the face, its end a label width out.
+  // At 90° and 270° the position names face the screen's right and left, so
+  // the label goes on the other side; end-anchored (start, mirrored), the
+  // text that grows toward the face starts a label width out.
   const labelWidth = $derived(device.label ? textWidth(device.label, 6) : 0);
 </script>
 
-<circle cx="0" cy="0" r={bezel} class="opaque selection" />
-<!-- Footprint: the bezel, the position names and the terminals. -->
-<rect x={-pinX - 1} y={top - 1} width={2 * pinX + 2} height={bezel - top + 2} class="area" />
+<g transform={mirror ? 'scale(-1, 1)' : undefined}>
+  <circle cx="0" cy="0" r={bezel} class="opaque selection" />
+  <!-- Footprint: the bezel, the position names and the terminals. -->
+  <rect x={-pinX - 1} y={top - 1} width={2 * pinX + 2} height={bezel - top + 2} class="area" />
 
-<!-- The keyhole -->
-<circle cx="0" cy="0" r="3" />
-<path d="M-1,1 V7 H1 V1" class="solid" />
+  <!-- The keyhole -->
+  <circle cx="0" cy="0" r="3" />
+  <path d="M-1,1 V7 H1 V1" class="solid" />
 
+  {#each terminals as terminal (terminal.pin)}
+    {@const x = terminal.side * pinX}
+    <path d="M{terminal.side * edgeX(terminal.y)},{terminal.y} H{x}" />
+    <circle
+      cx={x}
+      cy={terminal.y}
+      r="1"
+      class="opaque"
+      data-pin-id={terminal.pin}
+      data-pin-dir={terminal.side < 0 ? 'left' : 'right'}
+    />
+  {/each}
+</g>
+
+<!-- The face's ticks, names and spring, unmirrored. -->
 {#each positions as position (position.name)}
   {@const inner = point(position.angle, tickInner)}
   {@const outer = point(position.angle, tickOuter)}
@@ -83,23 +103,15 @@
 />
 
 {#each terminals as terminal (terminal.pin)}
-  {@const x = terminal.side * pinX}
-  <path d="M{terminal.side * edgeX(terminal.y)},{terminal.y} H{x}" />
-  <circle
-    cx={x}
-    cy={terminal.y}
-    r="1"
-    class="opaque"
-    data-pin-id={terminal.pin}
-    data-pin-dir={terminal.side < 0 ? 'left' : 'right'}
-  />
+  {@const x = side * terminal.side * pinX}
+  {@const inward = side * terminal.side < 0 ? 'start' : 'end'}
   <UprightText
     class="pin"
-    x0={x - terminal.side * 2}
+    x0={x - side * terminal.side * 2}
     y0={terminal.y - 3}
-    x180={x - terminal.side * 2}
+    x180={x - side * terminal.side * 2}
     y180={terminal.y + 3}
-    text-anchor={terminal.side < 0 ? 'start' : 'end'}
+    text-anchor={inward}
   >
     {terminal.pin}
   </UprightText>
@@ -109,15 +121,15 @@
 {#if device.label}
   <UprightText
     class="label"
-    x0={-bezel - 2}
+    x0={side * (-bezel - 2)}
     y0={top - 2}
     x90={4}
-    y90={bezel + 6}
-    x180={bezel + 2}
+    y90={bezel + 6 + (mirror ? labelWidth : 0)}
+    x180={side * (bezel + 2)}
     y180={-top + 2 - 6}
     x270={-4}
-    y270={bezel + 4 + labelWidth}
-    text-anchor="end"
+    y270={bezel + 4 + (mirror ? 0 : labelWidth)}
+    text-anchor={mirror ? 'start' : 'end'}
   >
     {device.label}
   </UprightText>

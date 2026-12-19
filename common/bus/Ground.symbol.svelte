@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { UprightText } from '@harnessery/sdk';
+  import { UprightText, textWidth } from '@harnessery/sdk';
 
   let {
     device,
@@ -14,6 +14,10 @@
   // Shows only the device label, never its single pin's name.
   const label = $derived(device.label ?? '?');
   const part = $derived(device.part);
+  // Lying down (90° and 270°), label over part beside the glyph, away from the
+  // wire: on the left at 90°, its end 9 units off the stem; on the right at 270°.
+  const labelWidth = $derived(textWidth(label, 6));
+  const partWidth = $derived(part ? textWidth(part, 6) : 0);
 </script>
 
 <!-- Footprint -->
@@ -28,9 +32,13 @@
 <UprightText
   class="label"
   x0={8}
-  x180={8}
   y0={-2}
+  x90={-1}
+  y90={9 + labelWidth}
+  x180={8}
   y180={2}
+  x270={1}
+  y270={9}
   text-anchor="start"
   dominant-baseline="auto"
 >
@@ -40,9 +48,13 @@
   <UprightText
     class="part"
     x0={8}
-    x180={8}
     y0={12.25}
+    x90={1}
+    y90={9 + partWidth}
+    x180={8}
     y180={-12.25}
+    x270={-1}
+    y270={9}
     text-anchor="start"
     dominant-baseline="hanging"
   >
