@@ -1,7 +1,10 @@
 {
   "$schema": "https://harnessery.com/schemas/device-type/v1",
   "description": "Garmin GEA 24 engine/airframe unit (EAU)",
-  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "datasheets": [
+    "https://static.garmin.com/pumac/190-01115-01_ba.pdf",
+    "https://static.garmin.com/pumac/190-03123-20_05.pdf"
+  ],
   "pins": {
     "J241.1": {
       "signal": "CAN HI",
@@ -625,7 +628,7 @@
       "description": "9-pin male D-Sub connector"
     },
     "J242": {
-      "description": "25-pin male D-Sub connector"
+      "description": "25-pin female D-Sub connector"
     },
     "J243": {
       "description": "37-pin male D-Sub connector"
