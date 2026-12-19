@@ -125,15 +125,16 @@ A template is our own drawing of a conventional arrangement. Its wire gauges and
 
 ### Generic parts
 
-| Device           | Description                                                                    |
-| ---------------- | ------------------------------------------------------------------------------ |
-| `Fuse`           | Inline fuse holder                                                             |
-| `Diode`          | Inline diode holder                                                            |
-| `Splice`         | Solder or crimp splice                                                         |
-| `Ground`         | Ground reference                                                               |
-| `CircuitBreaker` | Circuit breaker, generic, push-to-reset; each device sets its rating           |
-| `WarningLight`   | Warning light, generic panel indicator; each device sets its lens color        |
-| `Potentiometer`  | Potentiometer, generic, such as a dimmer knob; each device sets its resistance |
+| Device           | Description                                                                                           |
+| ---------------- | ----------------------------------------------------------------------------------------------------- |
+| `Fuse`           | Inline fuse holder                                                                                    |
+| `Diode`          | Inline diode holder                                                                                   |
+| `Splice`         | Solder or crimp splice                                                                                |
+| `Ground`         | Ground reference                                                                                      |
+| `CircuitBreaker` | Circuit breaker, generic, push-to-reset; each device sets its rating                                  |
+| `WarningLight`   | Warning light, generic panel indicator; each device sets its lens color                               |
+| `Potentiometer`  | Potentiometer, generic, such as a dimmer knob; each device sets its resistance                        |
+| `Antenna`        | Antenna, generic, one coax connector (COM, NAV, transponder or GPS); each device sets its part number |
 
 ### Placeholders
 

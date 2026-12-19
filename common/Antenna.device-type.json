@@ -1,0 +1,11 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Antenna, generic, with one coax connector: a VHF COM whip, a VOR/LOC or other NAV antenna, a transponder blade or a passive GPS patch. Each device sets its part number",
+  "pins": {
+    "ANT": {
+      "signal": "ANTENNA",
+      "termination": "coax connector"
+    }
+  },
+  "symbol": "Antenna"
+}
