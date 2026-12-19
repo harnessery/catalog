@@ -408,10 +408,10 @@
   },
   "connectors": {
     "J3251": {
-      "description": "62-pin male D-Sub connector"
+      "description": "62-pin female high-density D-Sub connector"
     },
     "J3252": {
-      "description": "15-pin male D-Sub connector"
+      "description": "15-pin female high-density D-Sub connector"
     },
     "XPDR": {
       "description": "Transponder antenna BNC connector"
