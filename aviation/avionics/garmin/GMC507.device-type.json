@@ -1,7 +1,10 @@
 {
   "$schema": "https://harnessery.com/schemas/device-type/v1",
   "description": "Garmin GMC 507 autopilot (AFCS) mode controller",
-  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "datasheets": [
+    "https://static.garmin.com/pumac/190-01115-01_ba.pdf",
+    "https://static.garmin.com/pumac/190-03123-20_05.pdf"
+  ],
   "pins": {
     "J5701.1": {
       "signal": "UNIT ID 1",
@@ -84,7 +87,7 @@
   },
   "connectors": {
     "J5701": {
-      "description": "15-pin male high-density D-Sub connector"
+      "description": "15-pin female high-density D-Sub connector"
     }
   },
   "protocols": [
