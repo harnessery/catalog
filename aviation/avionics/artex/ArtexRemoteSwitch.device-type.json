@@ -1,0 +1,24 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Artex (ACR) 2-wire ELT cockpit remote switch with status LED, for the ELT 345: A3-06-2759 (standard) or A3-06-3214 (slimline), powered by the ELT; each device sets its part number",
+  "datasheets": [
+    "https://www.acrartex.com/wp-content/uploads/2021/03/ELT_345_Manual_Y1-03-0282P-1.pdf"
+  ],
+  "pins": {
+    "J1.8": {
+      "signal": "2-WIRE RMT SW",
+      "termination": "crimp contact (Molex 0.062 in., 151-6628)"
+    },
+    "J1.7": {
+      "signal": "EXTERNAL ON",
+      "termination": "crimp contact (Molex 0.062 in., 151-6628)"
+    }
+  },
+  "connectors": {
+    "J1": {
+      "description": "9-pin Molex receptacle; the harness plug is a 151-5009 housing"
+    }
+  },
+  "pinsHideable": true,
+  "pinOrderable": true
+}

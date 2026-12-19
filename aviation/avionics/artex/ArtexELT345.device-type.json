@@ -1,0 +1,66 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Artex (ACR) ELT 345 406/121.5 MHz emergency locator transmitter, 2-wire remote switch; the harness plug jumpers the G-switch loop (pins 5 and 12), and the buzzer ground is common with the ELT ground",
+  "part": "A3-06-2880",
+  "datasheets": [
+    "https://www.acrartex.com/wp-content/uploads/2021/03/ELT_345_Manual_Y1-03-0282P-1.pdf"
+  ],
+  "pins": {
+    "J1.3": {
+      "signal": "2-WIRE RMT SW",
+      "groups": ["remote switch"],
+      "termination": "solder cup (D-sub plug 150-1130)"
+    },
+    "J1.14": {
+      "signal": "EXTERNAL ON",
+      "groups": ["remote switch"],
+      "termination": "solder cup (D-sub plug 150-1130)"
+    },
+    "J1.7": {
+      "signal": "GND",
+      "termination": "solder cup (D-sub plug 150-1130)"
+    },
+    "J1.5": {
+      "signal": "G-SW LOOP",
+      "groups": ["g-switch loop"],
+      "termination": "solder cup (D-sub plug 150-1130)"
+    },
+    "J1.12": {
+      "signal": "G-SW LOOP",
+      "groups": ["g-switch loop"],
+      "termination": "solder cup (D-sub plug 150-1130)"
+    },
+    "J1.8": {
+      "signal": "BUZZER POWER",
+      "groups": ["buzzer"],
+      "termination": "solder cup (D-sub plug 150-1130)"
+    },
+    "J1.9": {
+      "signal": "RS-232 RX",
+      "groups": ["nav data"],
+      "termination": "solder cup (D-sub plug 150-1130)"
+    },
+    "ANT.RF": {
+      "signal": "ELT ANTENNA",
+      "termination": "BNC coax connector"
+    }
+  },
+  "connectors": {
+    "J1": {
+      "description": "15-pin female D-Sub receptacle; the harness plug is a 150-1130 solder-cup plug"
+    },
+    "ANT": {
+      "description": "Antenna BNC connector"
+    }
+  },
+  "protocols": [
+    {
+      "type": "RS-232",
+      "signals": {
+        "RX": "::RS-232 RX"
+      }
+    }
+  ],
+  "pinsHideable": true,
+  "pinOrderable": true
+}
