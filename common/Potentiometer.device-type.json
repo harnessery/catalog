@@ -1,0 +1,27 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Potentiometer, generic, panel-mounted: a resistive track between lugs 1 and 3 and a wiper on lug 2 that moves toward lug 3 as the knob turns clockwise. For a dimmer or a control input, wire 3 to the reference (+5 V or the supply), 1 to ground and read the wiper; for a rheostat, use the wiper and one end. Each device sets its resistance",
+  "pins": {
+    "1": {
+      "signal": "CCW",
+      "termination": "solder lug"
+    },
+    "2": {
+      "signal": "WIPER",
+      "termination": "solder lug"
+    },
+    "3": {
+      "signal": "CW",
+      "termination": "solder lug"
+    }
+  },
+  "attributes": [
+    {
+      "key": "resistance",
+      "type": "string",
+      "label": "Resistance",
+      "description": "The track resistance, such as 10k, written beside the potentiometer."
+    }
+  ],
+  "symbol": "Potentiometer"
+}
