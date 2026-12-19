@@ -1,0 +1,44 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "General aviation headset jacks, one seat's pair: a 1/4 in stereo phone jack for the PJ-055 headphone plug (such as the Switchcraft 12B) and a 0.206 in mic jack for the PJ-068 mic plug (such as the Switchcraft S12B). Phone: tip left, ring right, sleeve ground. Mic: tip PTT, ring mic hi, sleeve mic lo. Isolate both from the airframe with insulating washers (such as the Switchcraft S1028 flat and S1029 shoulder washers). Wiring left and right backwards defeats an audio panel's failsafe with a mono headset. For a mono phone jack, hide PHONE.R",
+  "datasheets": [
+    "https://www.switchcraft.com/1-4-stereo-3-conductor-jack-w-nut-and-washer-double-open-circuit/12b/",
+    "https://www.switchcraft.com/210-id-open-frame-jack-3-conductor/s12b/"
+  ],
+  "connectors": {
+    "PHONE": {
+      "description": "1/4 in stereo phone jack for the PJ-055 headphone plug"
+    },
+    "MIC": {
+      "description": "0.206 in mic jack for the PJ-068 mic plug"
+    }
+  },
+  "pins": {
+    "PHONE.T": {
+      "signal": "HEADSET LEFT",
+      "termination": "solder lug"
+    },
+    "PHONE.R": {
+      "signal": "HEADSET RIGHT",
+      "termination": "solder lug"
+    },
+    "PHONE.S": {
+      "signal": "HEADSET GND",
+      "termination": "solder lug"
+    },
+    "MIC.T": {
+      "signal": "PTT",
+      "hideGroup": "ptt",
+      "termination": "solder lug"
+    },
+    "MIC.R": {
+      "signal": "MIC HI",
+      "termination": "solder lug"
+    },
+    "MIC.S": {
+      "signal": "MIC LO",
+      "termination": "solder lug"
+    }
+  },
+  "pinsHideable": true
+}

@@ -10,7 +10,7 @@ The catalog is a tree of folders, shown in the editor's catalog dialogs. A folde
 
 The top level is the area a part belongs to. A project can use the whole catalog or only some of these folders:
 
-- **`aviation`**: parts and templates only an aircraft uses: avionics, magnetos and the key switch, aircraft lighting, aircraft power templates.
+- **`aviation`**: parts and templates only an aircraft uses: avionics, headset jacks, magnetos and the key switch, aircraft lighting, aircraft power templates.
 - **`automotive`**: parts and templates only a vehicle uses. Empty for now: today's vehicle parts are all in `common`.
 - **`common`**: parts any area uses: fuses, diodes, splices, connectors, relays, a generic load, and the `bus`, `engine`, `power` and `switches` parts that are not one area's, with the `placeholders` and `portals` every template draws with.
 - **`unsupported`**: rare or one-off parts, kept but not maintained like the rest.
@@ -82,6 +82,13 @@ A template is our own drawing of a conventional arrangement. Its wire gauges and
 | `GTP59`  | GTP 59 outside air temperature probe                                              |
 | `GTX345` | GTX 345 Mode S ES transponder with ADS-B In and Out                               |
 | `GPT`    | GPT pressure transducer (manifold, fuel or oil); each device sets its part number |
+
+### Audio
+
+| Device            | Description                                                                                                                             |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `HeadsetJacks`    | General aviation headset jacks for one seat: a stereo phone jack (PJ-055 plug) and a mic jack (PJ-068 plug), isolated from the airframe |
+| `LemoHeadsetJack` | 6-pin panel-power headset jack for the aviation "LEMO" plug, such as the Bose panel connector kit, wired in parallel with the jacks     |
 
 ### FlyLEDs
 

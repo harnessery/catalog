@@ -1,0 +1,31 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "6-pin panel-power headset jack for the aviation \"LEMO\" headset plug (a Redel P-series size 1P connector), such as the Bose panel-power connector kit 323172-0010. Wired in parallel with a seat's headset jacks (HeadsetJacks): left and right to the phone jack tip and ring, mic hi and lo to the mic jack ring and sleeve. No PTT pin: PTT stays on the aircraft's own switch. Power 10 to 32 V DC through a 1/2 A fuse or breaker (Bose). Isolate it from the airframe like the other headset jacks",
+  "pins": {
+    "1": {
+      "signal": "POWER",
+      "termination": "wire"
+    },
+    "2": {
+      "signal": "GND",
+      "termination": "wire"
+    },
+    "3": {
+      "signal": "HEADSET LEFT",
+      "termination": "wire"
+    },
+    "4": {
+      "signal": "HEADSET RIGHT",
+      "termination": "wire"
+    },
+    "5": {
+      "signal": "MIC HI",
+      "termination": "wire"
+    },
+    "6": {
+      "signal": "MIC LO",
+      "termination": "wire"
+    }
+  },
+  "pinsHideable": true
+}
