@@ -1,0 +1,20 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Artex (ACR) ELT buzzer, the audible alert TSO-C126b requires, powered by the ELT; its ground must be common with the ELT ground",
+  "part": "452-6505",
+  "datasheets": [
+    "https://www.acrartex.com/wp-content/uploads/2021/03/ELT_345_Manual_Y1-03-0282P-1.pdf"
+  ],
+  "pins": {
+    "RED": {
+      "signal": "BUZZER POWER",
+      "termination": "wire"
+    },
+    "BLK": {
+      "signal": "GND",
+      "termination": "wire"
+    }
+  },
+  "pinsHideable": true,
+  "pinOrderable": true
+}

@@ -84,6 +84,14 @@ A template is our own drawing of a conventional arrangement. Its wire gauges and
 | `GTX345`             | GTX 345 Mode S ES transponder with ADS-B In and Out                                                                                                           |
 | `GPT`                | GPT pressure transducer (manifold, fuel or oil); each device sets its part number                                                                             |
 
+### Artex
+
+| Device              | Description                                                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `ArtexELT345`       | Artex (ACR) ELT 345 406/121.5 MHz emergency locator transmitter, with a 2-wire remote switch, a buzzer and an `Antenna`            |
+| `ArtexRemoteSwitch` | Artex (ACR) 2-wire ELT cockpit remote switch with status LED (A3-06-2759 or slimline A3-06-3214); each device sets its part number |
+| `ArtexBuzzer`       | Artex (ACR) ELT buzzer, powered by the ELT                                                                                         |
+
 ### Audio
 
 | Device            | Description                                                                                                                             |
