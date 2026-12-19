@@ -1,0 +1,15 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Port fuel injector, generic: a solenoid with no polarity. One lead to its ECU's injector driver output, which switches it to ground; the other to switched +12 V, usually through a fuse or breaker shared by the injectors or one per injector",
+  "pins": {
+    "INJ": {
+      "signal": "INJECTOR DRIVE",
+      "termination": "crimp contact"
+    },
+    "PWR": {
+      "signal": "+12V",
+      "termination": "crimp contact"
+    }
+  },
+  "symbol": "Injector"
+}
