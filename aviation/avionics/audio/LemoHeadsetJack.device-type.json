@@ -27,5 +27,6 @@
       "termination": "wire"
     }
   },
-  "pinsHideable": true
+  "pinsHideable": true,
+  "symbol": "LemoHeadsetJack"
 }

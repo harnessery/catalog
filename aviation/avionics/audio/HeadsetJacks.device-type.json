@@ -40,5 +40,6 @@
       "termination": "solder lug"
     }
   },
-  "pinsHideable": true
+  "pinsHideable": true,
+  "symbol": "HeadsetJacks"
 }
