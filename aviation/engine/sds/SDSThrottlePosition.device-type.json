@@ -1,6 +1,6 @@
 {
   "$schema": "https://harnessery.com/schemas/device-type/v1",
-  "description": "SDS throttle position sensor (TPS), factory-mounted on the SDS throttle body, 3-position sealed connector. On a 4-cylinder dual ECU only the primary ECU reads it (EM-6 manual pp. 9, 26)",
+  "description": "SDS throttle position sensor (TPS), factory-mounted on the SDS throttle body, 3-position sealed connector. On a 4-cylinder dual ECU only the primary ECU reads it (EM-6 manual pp. 9, 26; wire functions p. 71)",
   "datasheets": ["http://www.sdsefi.com/em6acman14.9.pdf"],
   "pins": {
     "1": {
