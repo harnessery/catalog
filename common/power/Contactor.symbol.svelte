@@ -1,8 +1,20 @@
 <script lang="ts">
-  import { UprightText } from '@harnessery/sdk';
+  import { UprightText, textWidth } from '@harnessery/sdk';
   import type { SymbolDevice } from '@harnessery/sdk';
 
-  let { device }: { device: SymbolDevice } = $props();
+  let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
+
+  // Mirrored, the drawing flips left to right; text is placed at the flipped
+  // x with the opposite anchor, never flipped itself.
+  const side = $derived(mirror ? -1 : 1);
+  const swapped = (anchor: 'start' | 'end') =>
+    mirror ? (anchor === 'start' ? 'end' : 'start') : anchor;
+
+  // Standing on end, the terminals face up and down: the label sits left of
+  // the body and the part right of it, centred on it.
+  const across = 23;
+  const labelHalf = $derived(textWidth(device.label ?? '', 6) / 2);
+  const partHalf = $derived(textWidth(device.part ?? '', 6) / 2);
 </script>
 
 {#snippet studTerminal({
@@ -45,27 +57,72 @@
   <path d="M-22,6 h14 M22,6 h-14" class="opaque" />
 {/snippet}
 
-<rect x="-22" y="-20" width="44" height="40" class="opaque selection" />
-<!-- Footprint: the body, extended past the studs (r=4 at x=±22). -->
-<rect x={-26} y={-20} width={52} height={40} class="area" />
-{@render relayGroup()}
+<g transform={mirror ? 'scale(-1, 1)' : undefined}>
+  <rect x="-22" y="-20" width="44" height="40" class="opaque selection" />
+  <!-- Footprint: the body, extended past the studs (r=4 at x=±22). -->
+  <rect x={-26} y={-20} width={52} height={40} class="area" />
+  {@render relayGroup()}
 
-{@render studTerminal({ x: -22, y: -8, size: 4, pinId: '1', dir: 'left' })}
-<UprightText x0={-24} x180={-24} y0={-14} y180={0} class="pin" text-anchor="end">+A1</UprightText>
+  {@render studTerminal({ x: -22, y: -8, size: 4, pinId: '1', dir: 'left' })}
+  {@render studTerminal({ x: 22, y: -8, size: 4, pinId: '2', dir: 'right' })}
+  <circle cx="-22" cy="6" r="1" class="opaque" data-pin-id="3" data-pin-dir="left" />
+  <circle cx="22" cy="6" r="1" class="opaque" data-pin-id="4" data-pin-dir="right" />
+</g>
 
-{@render studTerminal({ x: 22, y: -8, size: 4, pinId: '2', dir: 'right' })}
-<UprightText x0={24} x180={24} y0={-14} y180={0} class="pin" text-anchor="start">
+<UprightText
+  x0={side * -24}
+  x180={side * -24}
+  y0={-14}
+  y180={0}
+  class="pin"
+  text-anchor={swapped('end')}
+>
+  +A1
+</UprightText>
+<UprightText
+  x0={side * 24}
+  x180={side * 24}
+  y0={-14}
+  y180={0}
+  class="pin"
+  text-anchor={swapped('start')}
+>
   A2&minus;
 </UprightText>
-
-<circle cx="-22" cy="6" r="1" class="opaque" data-pin-id="3" data-pin-dir="left" />
-<UprightText x0={-24} x180={-24} y0={4} y180={10} text-anchor="end" class="pin">X1</UprightText>
-
-<circle cx="22" cy="6" r="1" class="opaque" data-pin-id="4" data-pin-dir="right" />
-<UprightText x0={24} x180={24} y0={4} y180={10} text-anchor="start" class="pin">X2</UprightText>
+<UprightText
+  x0={side * -24}
+  x180={side * -24}
+  y0={4}
+  y180={10}
+  text-anchor={swapped('end')}
+  class="pin"
+>
+  X1
+</UprightText>
+<UprightText
+  x0={side * 24}
+  x180={side * 24}
+  y0={4}
+  y180={10}
+  text-anchor={swapped('start')}
+  class="pin"
+>
+  X2
+</UprightText>
 
 {#if device.label}
-  <UprightText class="label" x0={0} x180={0} y0={-22.5} y180={22.5} text-anchor="middle">
+  <UprightText
+    class="label"
+    x0={0}
+    x180={0}
+    y0={-22.5}
+    y180={22.5}
+    x90={2}
+    y90={across + labelHalf}
+    x270={-2}
+    y270={-across - labelHalf}
+    text-anchor="middle"
+  >
     {device.label}
   </UprightText>
 {/if}
@@ -76,6 +133,10 @@
     x180={0}
     y0={22.5}
     y180={-22.5}
+    x90={-2}
+    y90={-across - partHalf}
+    x270={2}
+    y270={across + partHalf}
     text-anchor="middle"
     dominant-baseline="hanging"
   >

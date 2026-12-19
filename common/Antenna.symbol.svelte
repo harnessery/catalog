@@ -30,6 +30,23 @@
   const halfWidth = $derived(Math.max(PRONG_HALF, widestName / 2) + 1);
   const lastX = $derived(Math.max(0, pinIds.length - 1) * pitch);
   const middleX = $derived((side * lastX) / 2);
+
+  // Lying (90° and 270°), the antennas point sideways: each name past its
+  // prongs' tips, centred on it, and the label and part over the topmost one,
+  // centred over the antenna and its name.
+  const NAME_GAP = 2;
+  const nameReach = (name: string) => -PRONG_Y + NAME_GAP + textWidth(name, 5) / 2;
+  const lyingX = $derived((-PRONG_Y + NAME_GAP + widestName) / 2);
+  // The topmost antenna's offset along the column at 90° and at 270°.
+  const top90 = $derived(Math.min(0, side * lastX));
+  const top270 = $derived(Math.min(0, -side * lastX));
+  // A line `above` this far over the topmost antenna's axis when lying.
+  const lying = (above: number) => ({
+    x90: top90 - PRONG_HALF - above,
+    y90: -lyingX,
+    x270: -top270 + PRONG_HALF + above,
+    y270: -lyingX,
+  });
 </script>
 
 {#snippet antenna(pinId: string, x: number)}
@@ -60,9 +77,13 @@
   <UprightText
     class="pin"
     x0={side * index * pitch}
-    x180={side * index * pitch}
     y0={NAME_Y}
+    x90={side * index * pitch}
+    y90={-nameReach(names[index])}
+    x180={side * index * pitch}
     y180={NAME_Y}
+    x270={side * index * pitch}
+    y270={-nameReach(names[index])}
     text-anchor="middle"
     dominant-baseline="central"
   >
@@ -74,9 +95,10 @@
   <UprightText
     class="part"
     x0={middleX}
-    x180={middleX}
     y0={PART_Y}
+    x180={middleX}
     y180={PART_Y}
+    {...lying(5.5)}
     text-anchor="middle"
     dominant-baseline="central"
   >
@@ -87,9 +109,10 @@
   <UprightText
     class="label"
     x0={middleX}
-    x180={middleX}
     y0={device.part ? LABEL_Y : PART_Y}
+    x180={middleX}
     y180={device.part ? LABEL_Y : PART_Y}
+    {...lying(device.part ? 12.5 : 5.5)}
     text-anchor="middle"
     dominant-baseline="central"
   >

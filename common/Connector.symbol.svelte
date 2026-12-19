@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { UprightText } from '@harnessery/sdk';
+  import { UprightText, textWidth } from '@harnessery/sdk';
 
   let {
     device,
@@ -63,6 +63,15 @@
   const areaWidth = $derived((pinArea ? 9 : 0) + (socketArea ? 7 : 0));
   const areaLeft = $derived(pinArea ? -9 : 0);
   const areaX = $derived(mirror ? -(areaLeft + areaWidth) : areaLeft);
+
+  // Lying (90° and 270°), the rows run across the screen: the label left of
+  // them and the part right, centred (both are middle-anchored) on the band
+  // between pin and socket (x = -1, mirrored 1). The shifts put the label's
+  // text-bottom and the part's hanging baseline level with that middle.
+  const labelReach = $derived(halfHeight + 4 + textWidth(device.label ?? '', 6) / 2);
+  const partReach = $derived(halfHeight + 4 + textWidth(device.part ?? '', 6) / 2);
+  const LABEL_SHIFT = 2.5;
+  const PART_SHIFT = -2.5;
 </script>
 
 {#snippet number(x: number, y: number, anchor: 'start' | 'end', suffix: number)}
@@ -133,9 +142,13 @@
   <UprightText
     class="label"
     x0={0}
-    x180={0}
     y0={-halfHeight - 5}
+    x90={-side + LABEL_SHIFT}
+    y90={labelReach}
+    x180={0}
     y180={halfHeight + 5}
+    x270={-side - LABEL_SHIFT}
+    y270={-labelReach}
     text-anchor="middle"
     dominant-baseline="text-bottom"
   >
@@ -146,9 +159,13 @@
   <UprightText
     class="part"
     x0={0}
-    x180={0}
     y0={halfHeight}
+    x90={-side + PART_SHIFT}
+    y90={-partReach}
+    x180={0}
     y180={-halfHeight}
+    x270={-side - PART_SHIFT}
+    y270={partReach}
     text-anchor="middle"
     dominant-baseline="hanging"
   >

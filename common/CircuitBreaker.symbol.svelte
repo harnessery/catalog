@@ -2,7 +2,7 @@
   import type { SymbolDevice } from '@harnessery/sdk';
   import { UprightText, textWidth } from '@harnessery/sdk';
 
-  let { device }: { device: SymbolDevice } = $props();
+  let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
 
   // Push-to-reset: an arc with the reset button bridges the contacts. The arc
   // keeps to the top, or to the right when the breaker stands on end.
@@ -11,6 +11,8 @@
   const label = $derived(device.label ?? '');
   const rating = $derived(String(device.attributes.rating ?? ''));
   // Standing on end, label and rating sit left of the wire, centered on it.
+  // The drawing is symmetric left to right and the arc keeps its side when
+  // mirrored, so mirroring moves no text.
   const gap = 6;
   const labelHalf = $derived(textWidth(label, 6) / 2);
   const ratingHalf = $derived(textWidth(rating, 6) / 2);
@@ -26,19 +28,21 @@
   </g>
 {/snippet}
 
-<!-- Footprint: leads, contacts and the arc on either side. -->
-<rect x={-pinX - 1} y={-11} width={2 * pinX + 2} height={22} class="area" />
+<g transform={mirror ? 'scale(-1, 1)' : undefined}>
+  <!-- Footprint: leads, contacts and the arc on either side. -->
+  <rect x={-pinX - 1} y={-11} width={2 * pinX + 2} height={22} class="area" />
 
-<!-- Black leads at the wire's gauge; the wire's own color starts at the pin. -->
-<path d="M{-pinX},0 H{-contactX}" class="wire-thickness" data-connected-pin-id="LINE" />
-<path d="M{contactX},0 H{pinX}" class="wire-thickness" data-connected-pin-id="LOAD" />
-<circle cx={-contactX} cy="0" r="1.5" class="opaque" />
-<circle cx={contactX} cy="0" r="1.5" class="opaque" />
-<circle cx={-pinX} cy="0" r="1" class="transparent" data-pin-id="LINE" data-pin-dir="left" />
-<circle cx={pinX} cy="0" r="1" class="transparent" data-pin-id="LOAD" data-pin-dir="right" />
+  <!-- Black leads at the wire's gauge; the wire's own color starts at the pin. -->
+  <path d="M{-pinX},0 H{-contactX}" class="wire-thickness" data-connected-pin-id="LINE" />
+  <path d="M{contactX},0 H{pinX}" class="wire-thickness" data-connected-pin-id="LOAD" />
+  <circle cx={-contactX} cy="0" r="1.5" class="opaque" />
+  <circle cx={contactX} cy="0" r="1.5" class="opaque" />
+  <circle cx={-pinX} cy="0" r="1" class="transparent" data-pin-id="LINE" data-pin-dir="left" />
+  <circle cx={pinX} cy="0" r="1" class="transparent" data-pin-id="LOAD" data-pin-dir="right" />
 
-{@render arc(-1, 'rot0 rot90')}
-{@render arc(1, 'rot180 rot270')}
+  {@render arc(-1, 'rot0 rot90')}
+  {@render arc(1, 'rot180 rot270')}
+</g>
 
 {#if label}
   <UprightText

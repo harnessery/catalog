@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { UprightText } from '@harnessery/sdk';
+  import { UprightText, textWidth } from '@harnessery/sdk';
 
-  let { device }: { device: SymbolDevice } = $props();
+  let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
 
   // The `fuse` attrGroup on the output stud pins.
   interface FusePinAttributes {
@@ -19,6 +19,72 @@
   const fuseSwitched = $derived((device.pins['3']?.attributes ?? {}) as FusePinAttributes);
   const fuseUnswitched = $derived((device.pins['2']?.attributes ?? {}) as FusePinAttributes);
   const part = $derived(device.part);
+  const both = $derived(unswitched && switched);
+
+  // Mirrored, the drawing flips left to right; text is placed at the flipped
+  // x, never flipped itself.
+  const side = $derived(mirror ? -1 : 1);
+
+  // The body's top and bottom edges; it is centred on x = 0.
+  const top = $derived(both ? -17.5 : -10);
+  const bottom = $derived(both ? 32.5 : switched ? 25 : 10);
+
+  // Each half's fuse: where its group sits, its stud's x in the group, and
+  // where its rating goes when the module stands on end (across the fuse, so
+  // below it: between the fuses, above the relay's coil line, or out of a
+  // body too narrow for it). The stud's short name sits above its wire;
+  // standing on end, centred between the two wires when there are two.
+  interface Half {
+    key: string;
+    fuse: FusePinAttributes;
+    x: number;
+    y: number;
+    studX: number;
+    ratingAcross: number;
+    shortAcross: number;
+  }
+  const halves = $derived(
+    [
+      switched
+        ? {
+            key: 'switched',
+            fuse: fuseSwitched,
+            x: -15,
+            y: unswitched ? 7.5 : 0,
+            studX: 55,
+            ratingAcross: relay ? 7 : 2.5 + textWidth(fuseSwitched.rating ?? '', 6) / 2,
+            shortAcross: unswitched ? -7.5 : -2.5 - textWidth(fuseSwitched.short ?? '', 6) / 2,
+          }
+        : undefined,
+      unswitched
+        ? {
+            key: 'unswitched',
+            fuse: fuseUnswitched,
+            x: switched ? -15 : 0,
+            y: switched ? -7.5 : 0,
+            studX: switched ? 55 : 25,
+            ratingAcross: switched ? 6.35 : 13 + textWidth(fuseUnswitched.rating ?? '', 6) / 2,
+            shortAcross: -2.5 - textWidth(fuseUnswitched.short ?? '', 6) / 2,
+          }
+        : undefined,
+    ].filter((half): half is Half => half !== undefined),
+  );
+
+  // Label above the body and part below it; standing on end, both beside its
+  // top edge, centred on it, label over part.
+  const LINE = 7;
+  const lines = $derived.by(() => {
+    const present = [
+      { text: device.label, kind: 'label', baseline: 'auto', y0: top - 3, y180: bottom + 3 },
+      { text: part, kind: 'part', baseline: 'hanging', y0: bottom + 3, y180: top - 3 },
+    ].filter((line): line is typeof line & { text: string } => Boolean(line.text));
+    return present.map((line, index) => {
+      const middle = (index - (present.length - 1) / 2) * LINE;
+      const level = line.baseline === 'hanging' ? middle - 2.2 : middle + 2.2;
+      const across = top - 3 - textWidth(line.text, 6) / 2;
+      return { ...line, x90: level, y90: across, x270: -level, y270: across };
+    });
+  });
 </script>
 
 {#snippet studTerminal({
@@ -61,101 +127,116 @@
   <path d="M-22,6 h14 M22,6 h-14" class="opaque" />
 {/snippet}
 
-{#if unswitched && switched}
-  <rect x="-40" y="-17.5" width="80" height="50" class="opaque selection" />
-  <!-- Footprint: the body extended past the stud terminals (r=4 at x=±40). -->
-  <rect x="-44" y="-17.5" width="88" height="50" class="area" />
-{:else if unswitched}
-  <rect x="-25" y="-10" width="50" height="20" class="opaque selection" />
-  <rect x="-29" y="-10" width="58" height="20" class="area" />
-{:else if switched}
-  <rect x="-40" y="-10" width="80" height="35" class="opaque selection" />
-  <rect x="-44" y="-10" width="88" height="35" class="area" />
-{/if}
+<g transform={mirror ? 'scale(-1, 1)' : undefined}>
+  {#if unswitched && switched}
+    <rect x="-40" y="-17.5" width="80" height="50" class="opaque selection" />
+    <!-- Footprint: the body extended past the stud terminals (r=4 at x=±40). -->
+    <rect x="-44" y="-17.5" width="88" height="50" class="area" />
+  {:else if unswitched}
+    <rect x="-25" y="-10" width="50" height="20" class="opaque selection" />
+    <rect x="-29" y="-10" width="58" height="20" class="area" />
+  {:else if switched}
+    <rect x="-40" y="-10" width="80" height="35" class="opaque selection" />
+    <rect x="-44" y="-10" width="88" height="35" class="area" />
+  {/if}
 
-<!-- A fuse's short name by its stud at shortX, its rating over the fuse. -->
-{#snippet captions(fuse: FusePinAttributes, shortX: number)}
-  {#if fuse.short}
-    <UprightText class="caption" x0={shortX} x180={shortX} y0={-5} y180={5} text-anchor="start">
-      {fuse.short}
+  <!-- Switched -->
+  {#if switched}
+    {@const y = unswitched ? 7.5 : 0}
+    <g transform="translate(-15,{y})">
+      <title>{fuseSwitched.label}</title>
+      <path d="M-10,0 c10,-8 10,8 20,0 h{relay ? 1 : 45}" />
+      <path d="M-25,{-y} l10,{y} h5" />
+      {#if relay}
+        <g transform="translate(33, 8)">
+          {@render relayGroup()}
+        </g>
+        <path d="M-25,14 h36" />
+      {/if}
+      <circle cx="-10" cy="0" r="1" class="opaque" />
+      <circle cx="10" cy="0" r="1" class="opaque" />
+
+      {#if relay}
+        <circle cx="-25" cy="14" r="1" class="opaque" data-pin-id="J1.1" data-pin-dir="left" />
+        <circle cx="55" cy="14" r="1" class="opaque" data-pin-id="J1.2" data-pin-dir="right" />
+      {/if}
+
+      {@render studTerminal({ x: 55, y: 0, size: 4, pinId: '3', dir: 'right' })}
+    </g>
+  {/if}
+
+  <!-- Unswitched -->
+  {#if unswitched}
+    {@const y = switched ? -7.5 : 0}
+    <g transform="translate({switched ? -15 : 0}, {y})">
+      <title>{fuseUnswitched.label}</title>
+
+      <path d="M-10,0 c10,-8 10,8 20,0 h{switched ? 45 : 15}" />
+      <path d="M-25,{-y} l10,{y} h5" />
+      <circle cx="-10" cy="0" r="1" class="opaque" />
+      <circle cx="10" cy="0" r="1" class="opaque" />
+      {@render studTerminal({ x: switched ? 55 : 25, y: 0, size: 4, pinId: '2', dir: 'right' })}
+    </g>
+  {/if}
+
+  {@render studTerminal({ x: switched ? -40 : -25, y: 0, size: 4, pinId: '1', dir: 'left' })}
+</g>
+
+<!-- A fuse's short name by its stud, its rating over the fuse (beside it,
+     standing on end); each centred on one spot per pose. -->
+{#each halves as half (half.key)}
+  {#if half.fuse.short}
+    {@const shortX = half.x + half.studX + 2 + textWidth(half.fuse.short, 6) / 2}
+    {@const studAcrossX = half.x + half.studX + 6.5}
+    <UprightText
+      class="caption"
+      x0={side * shortX}
+      y0={half.y - 7.2}
+      x90={side * studAcrossX}
+      y90={half.y + half.shortAcross}
+      x180={side * shortX}
+      y180={half.y + 7.2}
+      x270={side * studAcrossX}
+      y270={half.y + half.shortAcross}
+      text-anchor="middle"
+      dominant-baseline="central"
+    >
+      {half.fuse.short}
     </UprightText>
   {/if}
-  {#if fuse.rating}
-    <UprightText class="caption" x0={-5} x180={-5} y0={-3} y180={3} text-anchor="middle">
-      {fuse.rating}
+  {#if half.fuse.rating}
+    <UprightText
+      class="caption"
+      x0={side * (half.x - 5)}
+      y0={half.y - 5.2}
+      x90={side * (half.x - 5)}
+      y90={half.y + half.ratingAcross}
+      x180={side * (half.x - 5)}
+      y180={half.y + 5.2}
+      x270={side * (half.x - 5)}
+      y270={half.y + half.ratingAcross}
+      text-anchor="middle"
+      dominant-baseline="central"
+    >
+      {half.fuse.rating}
     </UprightText>
   {/if}
-{/snippet}
+{/each}
 
-<!-- Switched -->
-{#if switched}
-  {@const y = unswitched ? 7.5 : 0}
-  <g transform="translate(-15,{y})">
-    <title>{fuseSwitched.label}</title>
-    <path d="M-10,0 c10,-8 10,8 20,0 h{relay ? 1 : 45}" />
-    <path d="M-25,{-y} l10,{y} h5" />
-    {#if relay}
-      <g transform="translate(33, 8)">
-        {@render relayGroup()}
-      </g>
-      <path d="M-25,14 h36" />
-    {/if}
-    <circle cx="-10" cy="0" r="1" class="opaque" />
-    <circle cx="10" cy="0" r="1" class="opaque" />
-
-    {#if relay}
-      <circle cx="-25" cy="14" r="1" class="opaque" data-pin-id="J1.1" data-pin-dir="left" />
-      <circle cx="55" cy="14" r="1" class="opaque" data-pin-id="J1.2" data-pin-dir="right" />
-    {/if}
-
-    {@render studTerminal({ x: 55, y: 0, size: 4, pinId: '3', dir: 'right' })}
-
-    {@render captions(fuseSwitched, 57)}
-  </g>
-{/if}
-
-<!-- Unswitched -->
-{#if unswitched}
-  {@const y = switched ? -7.5 : 0}
-  <g transform="translate({switched ? -15 : 0}, {y})">
-    <title>{fuseUnswitched.label}</title>
-
-    <path d="M-10,0 c10,-8 10,8 20,0 h{switched ? 45 : 15}" />
-    <path d="M-25,{-y} l10,{y} h5" />
-    <circle cx="-10" cy="0" r="1" class="opaque" />
-    <circle cx="10" cy="0" r="1" class="opaque" />
-    {@render studTerminal({ x: switched ? 55 : 25, y: 0, size: 4, pinId: '2', dir: 'right' })}
-
-    {@render captions(fuseUnswitched, switched ? 57 : 27)}
-  </g>
-{/if}
-
-{@render studTerminal({ x: switched ? -40 : -25, y: 0, size: 4, pinId: '1', dir: 'left' })}
-
-{#if device.label}
-  {@const both = unswitched && switched}
+{#each lines as line (line.kind)}
   <UprightText
-    class="label"
+    class={line.kind}
     x0={0}
+    y0={line.y0}
+    x90={line.x90}
+    y90={line.y90}
     x180={0}
-    y0={both ? -20.5 : -13}
-    y180={both ? 20.5 : 23}
+    y180={line.y180}
+    x270={line.x270}
+    y270={line.y270}
     text-anchor="middle"
+    dominant-baseline={line.baseline}
   >
-    {device.label}
+    {line.text}
   </UprightText>
-{/if}
-{#if part}
-  {@const vy = unswitched && switched ? 35.5 : unswitched ? 13 : 28}
-  <UprightText
-    class="part"
-    x0={0}
-    x180={0}
-    y0={vy}
-    y180={-vy}
-    text-anchor="middle"
-    dominant-baseline="hanging"
-  >
-    {part}
-  </UprightText>
-{/if}
+{/each}

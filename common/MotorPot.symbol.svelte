@@ -57,6 +57,15 @@
       potLow === undefined ? undefined : { pinId: potLow, y: 20, fromX: 0 },
     ].filter((lead): lead is Lead => lead !== undefined),
   );
+
+  // Lying, label and part go on the side the wires do not leave: above at
+  // 90°, below at 270° (the other way, mirrored), centred across the leads,
+  // past the motor (the drawing's far edge from the pin column).
+  const back = MOTOR_RADIUS - MOTOR_X;
+  const above = { label: -back - 10, part: -back - 8 };
+  const below = { label: back + 8, part: back + 10 };
+  const at90 = $derived(mirror ? below : above);
+  const at270 = $derived(mirror ? above : below);
 </script>
 
 <!-- An actuator (trim servo, flap motor) whose motor drives the pot's wiper. -->
@@ -104,9 +113,13 @@
 <UprightText
   class="caption"
   x0={side * MOTOR_X}
-  x180={side * MOTOR_X}
   y0={MOTOR_Y}
+  x90={side * MOTOR_X}
+  y90={MOTOR_Y}
+  x180={side * MOTOR_X}
   y180={MOTOR_Y}
+  x270={side * MOTOR_X}
+  y270={MOTOR_Y}
   text-anchor="middle"
   dominant-baseline="central"
 >
@@ -130,9 +143,13 @@
   <UprightText
     class="label"
     x0={(side * pinX) / 2}
-    x180={(side * pinX) / 2}
     y0={-28}
+    x90={at90.label}
+    y90={0}
+    x180={(side * pinX) / 2}
     y180={28}
+    x270={-at270.label}
+    y270={0}
     text-anchor="middle"
   >
     {device.label}
@@ -142,9 +159,13 @@
   <UprightText
     class="part"
     x0={(side * pinX) / 2}
-    x180={(side * pinX) / 2}
     y0={25}
+    x90={at90.part}
+    y90={0}
+    x180={(side * pinX) / 2}
     y180={-25}
+    x270={-at270.part}
+    y270={0}
     text-anchor="middle"
     dominant-baseline="hanging"
   >
