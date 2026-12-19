@@ -89,8 +89,12 @@
     const { topLamp, topLampY, bottomLamp, bottomLampY, illumination, dualPole, offset } = visuals;
     const spots: { pin: string; x: number; y: number }[] = [];
     if (topLamp) {
-      if (illumination?.top?.[0] === '8') spots.push({ pin: '8', x: -16, y: topLampY });
-      if (illumination?.top?.[1] === '7') spots.push({ pin: '7', x: 16, y: topLampY });
+      if (illumination?.top?.[0] === '8') {
+        spots.push({ pin: '8', x: -16, y: topLampY });
+      }
+      if (illumination?.top?.[1] === '7') {
+        spots.push({ pin: '7', x: 16, y: topLampY });
+      }
     }
     if (bottomLamp) {
       const anode = illumination?.bottom?.[0];
@@ -105,7 +109,9 @@
     const downOff = DOWN_OFF.includes(circuit);
     const firstY = dualPole ? offset - 10 : offset;
     spots.push({ pin: '2', x: -16, y: firstY });
-    if (!downOff && circuit !== 'H') spots.push({ pin: '1', x: 16, y: firstY - 5 });
+    if (!downOff && circuit !== 'H') {
+      spots.push({ pin: '1', x: 16, y: firstY - 5 });
+    }
     spots.push({ pin: '3', x: 16, y: firstY + 5 });
     if (dualPole) {
       const secondY = offset + 10;
@@ -113,7 +119,9 @@
       if (!downOff && circuit !== 'S' && circuit !== 'R') {
         spots.push({ pin: '4', x: 16, y: secondY - 5 });
       }
-      if (circuit !== 'H') spots.push({ pin: '6', x: 16, y: secondY + 5 });
+      if (circuit !== 'H') {
+        spots.push({ pin: '6', x: 16, y: secondY + 5 });
+      }
     }
     return spots;
   });
