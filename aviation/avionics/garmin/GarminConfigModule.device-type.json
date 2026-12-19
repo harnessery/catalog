@@ -1,0 +1,23 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin configuration module: an EEPROM board in the backshell of a unit's main connector that keeps its installation settings with the aircraft. One four-wire interface (power, ground, data, clock) on every unit; wire each pin to the matching CONFIG MODULE pin of the unit. Its pigtail ends in #22D crimp contacts (28 AWG) inserted in the unit's connector. Each device sets its part number: kit 011-00979-03 (GTN, GTX 335/345, GNX 375, GPS 175, GNC 355, GDL 88), 011-00979-00 (as -03 with a spacer), or the G3X GDU 4XX modules 011-00979-20 and 010-12253-00 (GTN 6XX/7XX maintenance manual 190-01007-A1 Rev. 5, sec. 6.6; G3X install manual 190-01115-01, sec. 2.3.1)",
+  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "pins": {
+    "POWER": {
+      "signal": "CONFIG MODULE POWER",
+      "termination": "crimp contact (#22D, 28 AWG pigtail)"
+    },
+    "GROUND": {
+      "signal": "CONFIG MODULE GROUND",
+      "termination": "crimp contact (#22D, 28 AWG pigtail)"
+    },
+    "DATA": {
+      "signal": "CONFIG MODULE DATA",
+      "termination": "crimp contact (#22D, 28 AWG pigtail)"
+    },
+    "CLOCK": {
+      "signal": "CONFIG MODULE CLOCK",
+      "termination": "crimp contact (#22D, 28 AWG pigtail)"
+    }
+  }
+}

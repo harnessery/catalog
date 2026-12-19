@@ -66,22 +66,23 @@ A template is our own drawing of a conventional arrangement. Its wire gauges and
 
 ### Garmin
 
-| Device   | Description                                                                       |
-| -------- | --------------------------------------------------------------------------------- |
-| `G5`     | G5 electronic flight instrument                                                   |
-| `GA37`   | GA 37 GPS/WAAS and SiriusXM antenna                                               |
-| `GAD27`  | GAD 27 flaps, lights and trim controller                                          |
-| `GAP26`  | GAP 26 heated and regulated pitot/AOA probe, with its heater control box          |
-| `GDU116` | GDU 116 flight display (116B, 116C and 116NC)                                     |
-| `GEA24`  | GEA 24 engine and airframe unit                                                   |
-| `GI275`  | GI 275 electronic flight instrument (ADI, HSI, MFD)                               |
-| `GMC507` | GMC 507 autopilot mode controller                                                 |
-| `GMU11`  | GMU 11 remote magnetometer                                                        |
-| `GSA28`  | GSA 28 autopilot servo                                                            |
-| `GSU25`  | GSU 25 air data, attitude and heading reference system (ADAHRS)                   |
-| `GTP59`  | GTP 59 outside air temperature probe                                              |
-| `GTX345` | GTX 345 Mode S ES transponder with ADS-B In and Out                               |
-| `GPT`    | GPT pressure transducer (manifold, fuel or oil); each device sets its part number |
+| Device               | Description                                                                                                               |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `G5`                 | G5 electronic flight instrument                                                                                           |
+| `GA37`               | GA 37 GPS/WAAS and SiriusXM antenna                                                                                       |
+| `GarminConfigModule` | Configuration module in a unit's connector backshell, the same four wires on every unit; each device sets its part number |
+| `GAD27`              | GAD 27 flaps, lights and trim controller                                                                                  |
+| `GAP26`              | GAP 26 heated and regulated pitot/AOA probe, with its heater control box                                                  |
+| `GDU116`             | GDU 116 flight display (116B, 116C and 116NC)                                                                             |
+| `GEA24`              | GEA 24 engine and airframe unit                                                                                           |
+| `GI275`              | GI 275 electronic flight instrument (ADI, HSI, MFD)                                                                       |
+| `GMC507`             | GMC 507 autopilot mode controller                                                                                         |
+| `GMU11`              | GMU 11 remote magnetometer                                                                                                |
+| `GSA28`              | GSA 28 autopilot servo                                                                                                    |
+| `GSU25`              | GSU 25 air data, attitude and heading reference system (ADAHRS)                                                           |
+| `GTP59`              | GTP 59 outside air temperature probe                                                                                      |
+| `GTX345`             | GTX 345 Mode S ES transponder with ADS-B In and Out                                                                       |
+| `GPT`                | GPT pressure transducer (manifold, fuel or oil); each device sets its part number                                         |
 
 ### Audio
 
