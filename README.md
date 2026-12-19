@@ -15,7 +15,7 @@ The top level is the area a part belongs to. A project can use the whole catalog
 - **`common`**: parts any area uses: fuses, diodes, splices, connectors, relays, a generic load, and the `bus`, `engine`, `power` and `switches` parts that are not one area's, with the `placeholders` and `portals` every template draws with.
 - **`unsupported`**: rare or one-off parts, kept but not maintained like the rest.
 
-Inside an area, a folder is what a part does (`power`, `engine`, `lighting`). A manufacturer gets its own folder only for a family of parts, such as `aviation/avionics/garmin`, `aviation/engine/sds` or `aviation/lighting/flyleds`; any other manufacturer's part goes in the folder for what it does, with the manufacturer in its name and description, so a search finds it. A part that belongs to more than one area goes in `common`.
+Inside an area, a folder is what a part does (`power`, `engine`, `lighting`). A manufacturer gets its own folder only for a family of parts, such as `aviation/avionics/garmin` or `aviation/lighting/flyleds`; any other manufacturer's part goes in the folder for what it does, with the manufacturer in its name and description, so a search finds it. A part that belongs to more than one area goes in `common`.
 
 `common/placeholders` holds the stand-ins a template uses for a pin it cannot know, each to be replaced with a real pin.
 
@@ -105,23 +105,12 @@ A template is our own drawing of a conventional arrangement. Its wire gauges and
 | Device          | Description                                                                                                          |
 | --------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `FuelPump`      | Electric fuel pump, generic: +12 V and ground                                                                        |
+| `FuelInjector`  | Port fuel injector, generic: the ECU's injector drive and switched +12 V                                             |
 | `Starter`       | Starter motor, generic: a stud from the starter contactor and a case ground (hideable)                               |
 | `Magneto`       | Magneto, generic: the P-lead terminal; it fires unless its P-lead is grounded                                        |
 | `KeySwitch`     | Magneto and start key switch, generic: OFF, R, L, BOTH, START, drawn as its face                                     |
 | `ThermocoupleK` | Type K thermocouple probe, generic, such as the Alcor 86253 CHT or 86255 EGT probe; each device sets its part number |
 | `UMA1B3R`       | UMA 1B3-series RTD temperature probe, such as the 1B3-2.5R oil temperature probe; each device sets its part number   |
-
-### SDS EFI
-
-| Device                | Description                                                             |
-| --------------------- | ----------------------------------------------------------------------- |
-| `SDSInjector`         | Port fuel injector: drive from the ECU, +12 V through its own breaker   |
-| `SDSCoilPack`         | 4-cylinder ignition coil pack, wasted spark, two triggers               |
-| `SDSHallSensor`       | Crankshaft Hall sensor, trigger and sync, with its DB9 cable to the ECU |
-| `SDSMapSensor`        | Manifold absolute pressure (MAP) sensor                                 |
-| `SDSThrottlePosition` | Throttle position sensor on the SDS throttle body                       |
-| `SDSTempSensor`       | Air or engine (CHT) temperature thermistor for the ECU                  |
-| `SDSMixtureKnob`      | Panel mixture knob potentiometer                                        |
 
 ### Sensors and actuators
 
