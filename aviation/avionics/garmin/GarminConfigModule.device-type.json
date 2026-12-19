@@ -1,23 +1,26 @@
 {
   "$schema": "https://harnessery.com/schemas/device-type/v1",
-  "description": "Garmin configuration module: an EEPROM board in the backshell of a unit's main connector that keeps its installation settings with the aircraft. One four-wire interface (power, ground, data, clock) on every unit; wire each pin to the matching CONFIG MODULE pin of the unit. Its pigtail ends in #22D crimp contacts (28 AWG) inserted in the unit's connector. Each device sets its part number: kit 011-00979-03 (GTN, GTX 335/345, GNX 375, GPS 175, GNC 355, GDL 88), 011-00979-00 (as -03 with a spacer), or the G3X GDU 4XX modules 011-00979-20 and 010-12253-00 (GTN 6XX/7XX maintenance manual 190-01007-A1 Rev. 5, sec. 6.6; G3X install manual 190-01115-01, sec. 2.3.1)",
-  "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
+  "description": "Garmin configuration module: an EEPROM board in the backshell of a unit's main connector that keeps its installation settings with the aircraft. Every unit uses the same four signals; wire each pin to the matching CONFIG MODULE pin of the unit. Its harness is 28 AWG, crimped onto the special contacts supplied with the module and inserted in the unit's connector. Each device sets its part number: AXIS GDU 116 and GI 275 use the 2 Mbit module 011-04037-00 (kits 011-04038-00/-01/-02), one in every AXIS display (AXIS install manual 190-03123-20 Rev. 5, sec. 4.3.3, 4.4.3.5, A.1.5.2, Fig. B-1.1; GI 275 install manual 190-02246-14, Table 3-2, sec. 4.4.1); GTN, GNX 375, GPS 175, GNC 355 and GDL 88 use kit 011-00979-03 (011-00979-00 adds a spacer; GTN maintenance manual 190-01007-A1 Rev. 5, sec. 6.6). A GTX 335/345 interfaced to AXIS displays has none (190-03123-20 Rev. 5, sec. 1.2.13).",
+  "datasheets": [
+    "https://static.garmin.com/pumac/190-03123-20_05.pdf",
+    "https://static.garmin.com/pumac/190-02246-14_20.pdf"
+  ],
   "pins": {
     "POWER": {
-      "signal": "CONFIG MODULE POWER",
-      "termination": "crimp contact (#22D, 28 AWG pigtail)"
+      "signal": "CONFIG MODULE POWER (RED)",
+      "termination": "crimp contact supplied with the module (28 AWG harness)"
     },
     "GROUND": {
-      "signal": "CONFIG MODULE GROUND",
-      "termination": "crimp contact (#22D, 28 AWG pigtail)"
+      "signal": "CONFIG MODULE GROUND (BLACK)",
+      "termination": "crimp contact supplied with the module (28 AWG harness)"
     },
     "DATA": {
-      "signal": "CONFIG MODULE DATA",
-      "termination": "crimp contact (#22D, 28 AWG pigtail)"
+      "signal": "CONFIG MODULE DATA (YELLOW)",
+      "termination": "crimp contact supplied with the module (28 AWG harness)"
     },
     "CLOCK": {
-      "signal": "CONFIG MODULE CLOCK",
-      "termination": "crimp contact (#22D, 28 AWG pigtail)"
+      "signal": "CONFIG MODULE CLOCK (WHITE)",
+      "termination": "crimp contact supplied with the module (28 AWG harness)"
     }
   }
 }
