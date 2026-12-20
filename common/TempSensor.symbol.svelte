@@ -5,13 +5,16 @@
   let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
 
   // A two-lead temperature sensor (thermistor or RTD), no polarity: both leads
-  // on the left, 10 apart, the type's two pins in its order, top then bottom.
+  // on the left, 10 apart, the type's two pins in its order, top (at the
+  // origin) then bottom.
   const pinIds = $derived(Object.keys(device.pins));
 
   const PIN = 20;
   const BODY = 10;
   const SPREAD = 5;
   const HEIGHT = 8;
+  // The body's centre line: the pins at 0 and 10.
+  const MIDDLE = 5;
 
   // Mirrored, the leads are on the right and the text on the left: placed at
   // the flipped x with the opposite anchor, not flipped itself.
@@ -26,20 +29,20 @@
     const across = BODY + 2 + (device.part ? 8 : 5);
     return {
       x0: side * (BODY + 6),
-      y0: offset,
+      y0: MIDDLE + offset,
       x90: side * across + offset,
-      y90: side * halfWidth,
+      y90: MIDDLE + side * halfWidth,
       x180: side * (BODY + 6),
-      y180: -offset,
+      y180: MIDDLE - offset,
       x270: side * across - offset,
-      y270: -side * halfWidth,
+      y270: MIDDLE - side * halfWidth,
     };
   };
 </script>
 
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
   {#each pinIds.slice(0, 2) as pinId, index (pinId)}
-    {@const y = index === 0 ? -SPREAD : SPREAD}
+    {@const y = MIDDLE + (index === 0 ? -SPREAD : SPREAD)}
     <path
       d="M{-PIN},{y} H{-BODY}"
       class="selection wire-thickness tag-color"
@@ -49,13 +52,22 @@
   {/each}
 
   <!-- The sensing element, crossed by the temperature slash, its foot level. -->
-  <rect x={-BODY} y={-HEIGHT} width={2 * BODY} height={2 * HEIGHT} class="opaque selection" />
-  <path d="M{-BODY - 4},{HEIGHT + 3} h3 L{BODY + 2},{-HEIGHT - 3}" class="selection" />
+  <rect
+    x={-BODY}
+    y={MIDDLE - HEIGHT}
+    width={2 * BODY}
+    height={2 * HEIGHT}
+    class="opaque selection"
+  />
+  <path
+    d="M{-BODY - 4},{MIDDLE + HEIGHT + 3} h3 L{BODY + 2},{MIDDLE - HEIGHT - 3}"
+    class="selection"
+  />
 
   <!-- Footprint: leads, body and slash. -->
   <rect
     x={-PIN - 1}
-    y={-HEIGHT - 3.5}
+    y={MIDDLE - HEIGHT - 3.5}
     width={PIN + BODY + 3.5}
     height={2 * HEIGHT + 7}
     class="area"

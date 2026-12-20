@@ -26,8 +26,8 @@
   const side = $derived(mirror ? -1 : 1);
 
   // The body's top and bottom edges; it is centred on x = 0.
-  const top = $derived(both ? -17.5 : -10);
-  const bottom = $derived(both ? 32.5 : switched ? 25 : 10);
+  const top = $derived(both ? -20 : -10);
+  const bottom = $derived(both ? 30 : switched ? 20 : 10);
 
   // Each half's fuse: where its group sits, its stud's x in the group, and
   // where its rating goes when the module stands on end (across the fuse, so
@@ -50,10 +50,10 @@
             key: 'switched',
             fuse: fuseSwitched,
             x: -15,
-            y: unswitched ? 7.5 : 0,
+            y: unswitched ? 10 : 0,
             studX: 55,
-            ratingAcross: relay ? 7 : 2.5 + textWidth(fuseSwitched.rating ?? '', 6) / 2,
-            shortAcross: unswitched ? -7.5 : -2.5 - textWidth(fuseSwitched.short ?? '', 6) / 2,
+            ratingAcross: relay ? 5 : 2.5 + textWidth(fuseSwitched.rating ?? '', 6) / 2,
+            shortAcross: unswitched ? -10 : -2.5 - textWidth(fuseSwitched.short ?? '', 6) / 2,
           }
         : undefined,
       unswitched
@@ -61,8 +61,8 @@
             key: 'unswitched',
             fuse: fuseUnswitched,
             x: switched ? -15 : 0,
-            y: switched ? -7.5 : 0,
-            studX: switched ? 55 : 25,
+            y: switched ? -10 : 0,
+            studX: switched ? 55 : 20,
             ratingAcross: switched ? 6.35 : 13 + textWidth(fuseUnswitched.rating ?? '', 6) / 2,
             shortAcross: -2.5 - textWidth(fuseUnswitched.short ?? '', 6) / 2,
           }
@@ -122,27 +122,27 @@
   <path d="M-22,-8 h13.5 l14.4,-4.5 M8.5,-8 h13.5" />
   <circle cx="-8.5" cy="-8" r="1" class="opaque" />
   <circle cx="8.5" cy="-8" r="1" class="opaque" />
-  <path d="M0,0 v-10.25" stroke-dasharray="2 1" />
-  <rect x="-8" y="0" width="16" height="12" class="opaque" />
-  <path d="M-22,6 h14 M22,6 h-14" class="opaque" />
+  <path d="M0,-4 v-6.25" stroke-dasharray="2 1" />
+  <rect x="-8" y="-4" width="16" height="12" class="opaque" />
+  <path d="M-22,2 h14 M22,2 h-14" class="opaque" />
 {/snippet}
 
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
   {#if unswitched && switched}
-    <rect x="-40" y="-17.5" width="80" height="50" class="opaque selection" />
+    <rect x="-40" y="-20" width="80" height="50" class="opaque selection" />
     <!-- Footprint: the body extended past the stud terminals (r=4 at x=±40). -->
-    <rect x="-44" y="-17.5" width="88" height="50" class="area" />
+    <rect x="-44" y="-20" width="88" height="50" class="area" />
   {:else if unswitched}
-    <rect x="-25" y="-10" width="50" height="20" class="opaque selection" />
-    <rect x="-29" y="-10" width="58" height="20" class="area" />
+    <rect x="-20" y="-10" width="40" height="20" class="opaque selection" />
+    <rect x="-24" y="-10" width="48" height="20" class="area" />
   {:else if switched}
-    <rect x="-40" y="-10" width="80" height="35" class="opaque selection" />
-    <rect x="-44" y="-10" width="88" height="35" class="area" />
+    <rect x="-40" y="-10" width="80" height="30" class="opaque selection" />
+    <rect x="-44" y="-10" width="88" height="30" class="area" />
   {/if}
 
   <!-- Switched -->
   {#if switched}
-    {@const y = unswitched ? 7.5 : 0}
+    {@const y = unswitched ? 10 : 0}
     <g transform="translate(-15,{y})">
       <title>{fuseSwitched.label}</title>
       <path d="M-10,0 c10,-8 10,8 20,0 h{relay ? 1 : 45}" />
@@ -151,14 +151,14 @@
         <g transform="translate(33, 8)">
           {@render relayGroup()}
         </g>
-        <path d="M-25,14 h36" />
+        <path d="M-25,10 h36" />
       {/if}
       <circle cx="-10" cy="0" r="1" class="opaque" />
       <circle cx="10" cy="0" r="1" class="opaque" />
 
       {#if relay}
-        <circle cx="-25" cy="14" r="1" class="opaque" data-pin-id="J1.1" data-pin-dir="left" />
-        <circle cx="55" cy="14" r="1" class="opaque" data-pin-id="J1.2" data-pin-dir="right" />
+        <circle cx="-25" cy="10" r="1" class="opaque" data-pin-id="J1.1" data-pin-dir="left" />
+        <circle cx="55" cy="10" r="1" class="opaque" data-pin-id="J1.2" data-pin-dir="right" />
       {/if}
 
       {@render studTerminal({ x: 55, y: 0, size: 4, pinId: '3', dir: 'right' })}
@@ -167,19 +167,19 @@
 
   <!-- Unswitched -->
   {#if unswitched}
-    {@const y = switched ? -7.5 : 0}
+    {@const y = switched ? -10 : 0}
     <g transform="translate({switched ? -15 : 0}, {y})">
       <title>{fuseUnswitched.label}</title>
 
-      <path d="M-10,0 c10,-8 10,8 20,0 h{switched ? 45 : 15}" />
-      <path d="M-25,{-y} l10,{y} h5" />
+      <path d="M-10,0 c10,-8 10,8 20,0 h{switched ? 45 : 10}" />
+      <path d="M{switched ? -25 : -20},{-y} l{switched ? 10 : 5},{y} h5" />
       <circle cx="-10" cy="0" r="1" class="opaque" />
       <circle cx="10" cy="0" r="1" class="opaque" />
-      {@render studTerminal({ x: switched ? 55 : 25, y: 0, size: 4, pinId: '2', dir: 'right' })}
+      {@render studTerminal({ x: switched ? 55 : 20, y: 0, size: 4, pinId: '2', dir: 'right' })}
     </g>
   {/if}
 
-  {@render studTerminal({ x: switched ? -40 : -25, y: 0, size: 4, pinId: '1', dir: 'left' })}
+  {@render studTerminal({ x: switched ? -40 : -20, y: 0, size: 4, pinId: '1', dir: 'left' })}
 </g>
 
 <!-- A fuse's short name by its stud, its rating over the fuse (beside it,

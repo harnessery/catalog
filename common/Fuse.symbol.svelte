@@ -13,14 +13,14 @@
 
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
   <rect x="-6" y="-3" width="12" height="6" class="opaque selection" />
-  <!-- Footprint: the body, extended past the pins (±13). -->
-  <rect x={-14} y={-3} width={28} height={6} class="area" />
+  <!-- Footprint: the body, extended past the pins (±10). -->
+  <rect x={-11} y={-3} width={22} height={6} class="area" />
   <!-- Black leads at the wire's gauge; the wire's own color starts at the pin. -->
-  <path d="M-13,0 h7" class="wire-thickness" data-connected-pin-id="1" />
+  <path d="M-10,0 h4" class="wire-thickness" data-connected-pin-id="1" />
   <path d="M-6,0 c6,-4.8 6,4.8 12,0" />
-  <path d="M6,0 h7" class="wire-thickness" data-connected-pin-id="2" />
-  <circle cx="-13" cy="0" r="1" class="transparent" data-pin-id="1" data-pin-dir="left" />
-  <circle cx="13" cy="0" r="1" class="transparent" data-pin-id="2" data-pin-dir="right" />
+  <path d="M6,0 h4" class="wire-thickness" data-connected-pin-id="2" />
+  <circle cx="-10" cy="0" r="1" class="transparent" data-pin-id="1" data-pin-dir="left" />
+  <circle cx="10" cy="0" r="1" class="transparent" data-pin-id="2" data-pin-dir="right" />
 </g>
 
 {#if device.label}

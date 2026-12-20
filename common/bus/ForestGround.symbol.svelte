@@ -17,8 +17,15 @@
   const totalW = $derived((w - 1) * pitch);
   const totalH = $derived((h - 1) * pitch);
   const pad = 4;
-  const studX = $derived(-totalW / 2 - 12);
-  const leftPad = $derived(stud ? pad + 16 : pad);
+  // The block shifts 5 right for an even column count and 5 down for an even
+  // row count, so every tab sits on the grid.
+  const shiftX = $derived(w % 2 === 0 ? 5 : 0);
+  const shiftY = $derived(h % 2 === 0 ? 5 : 0);
+  // The stud on the grid line nearest 12 left of the first column, on the
+  // middle row (the upper middle one of an even count), the body reaching at
+  // least 8 past its centre.
+  const studX = $derived(Math.round((-totalW / 2 + shiftX - 12) / 10) * 10 - shiftX);
+  const leftPad = $derived(stud ? Math.max(pad + 16, -totalW / 2 - studX + 8) : pad);
   // Tabs face across a thin block, so wires leave square to the row: up for
   // one row (wires drop in from above), right for one column (the stud takes
   // the left). A larger block has no good side: no direction.
@@ -40,7 +47,8 @@
 
   // Lying down, beside the block where no wire leaves: left of it at 90°,
   // right of it at 270°, centred on the block's middle (`middleX`, local x).
-  const middleX = $derived((side * (pad - leftPad)) / 2);
+  const middleX = $derived(side * ((pad - leftPad) / 2 + shiftX));
+  const textX = $derived(side * shiftX);
   const labelWidth = $derived(device.label ? textWidth(device.label, 6) : 0);
   const partWidth = $derived(device.part ? textWidth(device.part, 6) : 0);
   const labelScreenY = $derived(device.part ? -1.5 : 2);
@@ -79,52 +87,54 @@
 {/snippet}
 
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
-  <rect
-    x={-totalW / 2 - leftPad}
-    y={-totalH / 2 - 4}
-    width={totalW + leftPad + pad}
-    height={totalH + 4 * 2}
-    class="opaque selection"
-  />
+  <g transform="translate({shiftX}, {shiftY})">
+    <rect
+      x={-totalW / 2 - leftPad}
+      y={-totalH / 2 - 4}
+      width={totalW + leftPad + pad}
+      height={totalH + 4 * 2}
+      class="opaque selection"
+    />
 
-  <!-- Footprint: the body's box, which bounds the pins and the stud. -->
-  <rect
-    x={-totalW / 2 - leftPad}
-    y={-totalH / 2 - 4}
-    width={totalW + leftPad + pad}
-    height={totalH + 4 * 2}
-    class="area"
-  />
+    <!-- Footprint: the body's box, which bounds the pins and the stud. -->
+    <rect
+      x={-totalW / 2 - leftPad}
+      y={-totalH / 2 - 4}
+      width={totalW + leftPad + pad}
+      height={totalH + 4 * 2}
+      class="area"
+    />
 
-  {#if stud}
-    {@render studTerminal({ x: studX, y: 0, size: 6, pinId: w * h + 1, dir: 'left' })}
-  {/if}
+    {#if stud}
+      {@render studTerminal({ x: studX, y: -shiftY, size: 6, pinId: w * h + 1, dir: 'left' })}
+    {/if}
 
-  {#each { length: h }, row (row)}
-    {#each { length: w }, col (col)}
-      {@const pin = col * h + row + 1}
-      <circle
-        cx={-totalW / 2 + col * pitch}
-        cy={totalH / 2 - row * pitch}
-        r="1"
-        data-pin-id={pin}
-        data-pin-dir={tabDir}
-      />
+    {#each { length: h }, row (row)}
+      {#each { length: w }, col (col)}
+        {@const pin = col * h + row + 1}
+        <circle
+          cx={-totalW / 2 + col * pitch}
+          cy={totalH / 2 - row * pitch}
+          r="1"
+          data-pin-id={pin}
+          data-pin-dir={tabDir}
+        />
+      {/each}
     {/each}
-  {/each}
+  </g>
 </g>
 
 {#if device.label}
   <UprightText
     class="label"
-    x0={0}
-    y0={labelY}
+    x0={textX}
+    y0={labelY + shiftY}
     x90={middleX + labelScreenY}
-    y90={edge + 3 + labelWidth / 2}
-    x180={0}
-    y180={labelY180}
+    y90={shiftY + edge + 3 + labelWidth / 2}
+    x180={textX}
+    y180={labelY180 + shiftY}
     x270={middleX - labelScreenY}
-    y270={edge + 3 + labelWidth / 2}
+    y270={shiftY + edge + 3 + labelWidth / 2}
     text-anchor="middle"
   >
     {device.label}
@@ -133,14 +143,14 @@
 {#if device.part}
   <UprightText
     class="part"
-    x0={0}
-    y0={partY}
+    x0={textX}
+    y0={partY + shiftY}
     x90={middleX + partScreenY}
-    y90={edge + 3 + partWidth / 2}
-    x180={0}
-    y180={partY180}
+    y90={shiftY + edge + 3 + partWidth / 2}
+    x180={textX}
+    y180={partY180 + shiftY}
     x270={middleX - partScreenY}
-    y270={edge + 3 + partWidth / 2}
+    y270={shiftY + edge + 3 + partWidth / 2}
     dominant-baseline="hanging"
     text-anchor="middle"
   >

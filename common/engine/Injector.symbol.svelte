@@ -7,7 +7,7 @@
   // A fuel injector: its solenoid between the drive lead (left) and the
   // supply lead (right), the spray nozzle below. Mirrored, the leads swap
   // sides; the nozzle stays below, so the text does not move.
-  const PIN = 16;
+  const PIN = 20;
   const BODY = 7;
   const HEIGHT = 4;
   const halfWidth = $derived(device.label ? textWidth(device.label, 6) / 2 : 0);

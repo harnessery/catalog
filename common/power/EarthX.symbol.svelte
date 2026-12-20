@@ -22,7 +22,7 @@
 
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
   <!-- Footprint: body and leads, plus the fault lead when drawn. -->
-  <rect x="-15" y="-16.75" width={hasFault ? 43.5 : 30} height="33.5" class="area" />
+  <rect x="-15" y="-21" width={hasFault ? 46 : 30} height="42" class="area" />
 
   <line x1="-15" y1="-9" x2="15" y2="-9" class="thick selection" />
   <line x1="-7.5" y1="-3" x2="7.5" y2="-3" class="thick selection" />
@@ -32,34 +32,34 @@
   <!-- Black leads at the wire's gauge; the wire's own color starts at the pin. -->
   <line
     x1="0"
-    y1="-15.75"
+    y1="-20"
     x2="0"
     y2="-9"
     class="thick selection wire-thickness"
     data-connected-pin-id="+12V"
   />
-  <circle cx="0" cy="-15.75" r="1" class="transparent" data-pin-id="+12V" data-pin-dir="up" />
+  <circle cx="0" cy="-20" r="1" class="transparent" data-pin-id="+12V" data-pin-dir="up" />
   <line
     x1="0"
     y1="9"
     x2="0"
-    y2="15.75"
+    y2="20"
     class="thick selection wire-thickness"
     data-connected-pin-id="GND"
   />
-  <circle cx="0" cy="15.75" r="1" class="transparent" data-pin-id="GND" data-pin-dir="down" />
+  <circle cx="0" cy="20" r="1" class="transparent" data-pin-id="GND" data-pin-dir="down" />
 
   {#if hasFault}
     <line
       x1="15"
-      y1="-3"
-      x2="27"
-      y2="-3"
+      y1="0"
+      x2="30"
+      y2="0"
       class="thick wire-thickness tag-color"
       data-connected-pin-id="FAULT"
     />
-    <circle cx="27" cy="-3" r="1" class="transparent" data-pin-id="FAULT" data-pin-dir="right" />
-    <circle cx="15" cy="-3" r="1" class="solid" />
+    <circle cx="30" cy="0" r="1" class="transparent" data-pin-id="FAULT" data-pin-dir="right" />
+    <circle cx="15" cy="0" r="1" class="solid" />
   {/if}
 </g>
 
@@ -86,13 +86,13 @@
   <UprightText
     class="biglabel"
     x0={side * 22.5}
-    y0={-10}
+    y0={-7}
     x90={side * 22.5}
-    y90={-10}
+    y90={-7}
     x180={side * 22.5}
-    y180={-10}
+    y180={-7}
     x270={side * 22.5}
-    y270={-10}
+    y270={-7}
     text-anchor="middle"
     dominant-baseline="central"
   >
