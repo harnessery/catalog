@@ -867,7 +867,7 @@
     },
     "GPS.ANT": {
       "signal": "GPS ANTENNA",
-      "termination": "BNC coax connector"
+      "termination": "TNC coax connector (BNC on 116B)"
     },
     "COM.ANT": {
       "signal": "COM ANTENNA",
@@ -893,7 +893,7 @@
       "removable": true
     },
     "GPS": {
-      "description": "GPS antenna BNC connector"
+      "description": "GPS antenna TNC connector (BNC on 116B)"
     },
     "COM": {
       "description": "COM antenna BNC connector (116C/116NC only)",
