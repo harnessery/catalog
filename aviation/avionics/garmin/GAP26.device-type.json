@@ -18,6 +18,5 @@
       "termination": "wire"
     }
   },
-  "pinsHideable": true,
   "pinOrderable": true
 }

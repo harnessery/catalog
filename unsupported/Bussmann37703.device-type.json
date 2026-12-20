@@ -30,7 +30,8 @@
     "1": {
       "signal": "INPUT",
       "portal": "Stud",
-      "termination": "stud"
+      "termination": "stud",
+      "hideable": false
     },
     "2": {
       "signal": "OUTPUT NS",

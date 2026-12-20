@@ -4,23 +4,28 @@
   "pins": {
     "BAT": {
       "signal": "POWER",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     },
     "GND": {
       "signal": "GND",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     },
     "START": {
       "signal": "START",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     },
     "L": {
       "signal": "P-LEAD L",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     },
     "R": {
       "signal": "P-LEAD R",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     }
   },
   "transfers": [

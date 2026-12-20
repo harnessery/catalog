@@ -5,7 +5,8 @@
     "1": {
       "signal": "GND",
       "portal": "Ground",
-      "termination": "ring terminal"
+      "termination": "ring terminal",
+      "hideable": false
     }
   },
   "symbol": "Ground",

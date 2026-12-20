@@ -80,8 +80,14 @@ export function resolveHoneywell(part: HoneywellType) {
     throw new Error(`Unsupported Honeywell variant: ${part}`);
   }
   const pins: Record<number, DeviceTypePinInfo> = {};
+  // The symbol draws each pole (2, and 5 on a two-pole switch) whatever it is
+  // given, and lays out a second pole by pin 5: poles are never hidden. A throw
+  // is drawn only when given.
   for (const pin of variant.pins) {
-    pins[pin] = { termination: '0.250" faston tab' };
+    pins[pin] = {
+      termination: '0.250" faston tab',
+      ...(pin === 2 || pin === 5 ? { hideable: false } : {}),
+    };
   }
   return { variant, pins };
 }

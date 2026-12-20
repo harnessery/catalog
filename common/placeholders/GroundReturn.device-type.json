@@ -4,7 +4,8 @@
   "pins": {
     "1": {
       "signal": "GND",
-      "portal": "GroundReturn"
+      "portal": "GroundReturn",
+      "hideable": false
     }
   },
   "placeholder": true,

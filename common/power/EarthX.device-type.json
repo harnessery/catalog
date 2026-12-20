@@ -8,11 +8,13 @@
   "pins": {
     "+12V": {
       "signal": "+12V",
-      "termination": "M6 stud, 35 in-lbs"
+      "termination": "M6 stud, 35 in-lbs",
+      "hideable": false
     },
     "GND": {
       "signal": "GND",
-      "termination": "M6 stud, 35 in-lbs"
+      "termination": "M6 stud, 35 in-lbs",
+      "hideable": false
     },
     "FAULT": {
       "signal": "FAULT",

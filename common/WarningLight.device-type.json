@@ -4,11 +4,13 @@
   "pins": {
     "PWR": {
       "signal": "POWER",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     },
     "GND": {
       "signal": "GND",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     }
   },
   "transfers": [

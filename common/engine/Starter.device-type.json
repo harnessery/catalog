@@ -5,7 +5,8 @@
     "STUD": {
       "signal": "START",
       "portal": "Stud",
-      "termination": "stud"
+      "termination": "stud",
+      "hideable": false
     },
     "GND": {
       "signal": "GND",

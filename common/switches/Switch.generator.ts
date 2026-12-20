@@ -111,8 +111,9 @@ export function generateDeviceType(params: TemplateParameters): GenerateDeviceTy
   }
 
   const pinDefs: Record<string, DeviceTypePinInfo> = {};
+  // The symbol draws every pole and throw whatever it is given: never hidden.
   for (const p of pinSet) {
-    pinDefs[p] = {};
+    pinDefs[p] = { hideable: false };
   }
 
   // Template parameters become readOnly device attributes with defaults — fixed

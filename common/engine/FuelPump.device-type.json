@@ -4,12 +4,14 @@
   "pins": {
     "PWR": {
       "signal": "+12V",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     },
     "GND": {
       "signal": "GND",
       "portal": "Ground",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     }
   },
   "symbol": "FuelPump"

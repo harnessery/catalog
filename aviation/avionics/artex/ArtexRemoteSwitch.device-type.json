@@ -19,6 +19,5 @@
       "description": "9-pin Molex receptacle; the harness plug is a 151-5009 housing"
     }
   },
-  "pinsHideable": true,
   "pinOrderable": true
 }

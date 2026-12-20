@@ -6,20 +6,24 @@
     "STUD1": {
       "signal": "STUD 1",
       "portal": "Stud",
-      "termination": "stud"
+      "termination": "stud",
+      "hideable": false
     },
     "STUD2": {
       "signal": "STUD 2",
       "portal": "Stud",
-      "termination": "stud"
+      "termination": "stud",
+      "hideable": false
     },
     "SHUNT1": {
       "signal": "SHUNT1",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     },
     "SHUNT2": {
       "signal": "SHUNT2",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     }
   },
   "transfers": [

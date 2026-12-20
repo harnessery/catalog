@@ -4,11 +4,13 @@
   "pins": {
     "LINE": {
       "signal": "LINE",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     },
     "LOAD": {
       "signal": "LOAD",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     }
   },
   "transfers": [

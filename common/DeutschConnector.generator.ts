@@ -88,7 +88,6 @@ export function generateDeviceType({
       $schema: DEVICE_TYPE_SCHEMA_V1,
       description: `Deutsch ${series} ${pinCount}-pin connector: ${receptacle} receptacle (pins), ${plug} plug (sockets)`,
       symbol: 'Connector',
-      pinsHideable: true,
       pinOrderable: true,
       attributes: [pinCountAttribute(pinCount)],
       pins,

@@ -4,11 +4,13 @@
   "pins": {
     "1": {
       "signal": "ANODE",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     },
     "2": {
       "signal": "CATHODE",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     }
   },
   "transfers": [

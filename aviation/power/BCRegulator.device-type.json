@@ -47,6 +47,5 @@
       "termination": "screw terminal"
     }
   },
-  "pinsHideable": true,
   "pinOrderable": true
 }

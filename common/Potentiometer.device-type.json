@@ -4,15 +4,18 @@
   "pins": {
     "1": {
       "signal": "CCW",
-      "termination": "solder lug"
+      "termination": "solder lug",
+      "hideable": false
     },
     "2": {
       "signal": "WIPER",
-      "termination": "solder lug"
+      "termination": "solder lug",
+      "hideable": false
     },
     "3": {
       "signal": "CW",
-      "termination": "solder lug"
+      "termination": "solder lug",
+      "hideable": false
     }
   },
   "attributes": [
