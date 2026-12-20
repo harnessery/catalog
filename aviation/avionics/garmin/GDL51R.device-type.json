@@ -1,0 +1,127 @@
+{
+  "$schema": "https://harnessery.com/schemas/device-type/v1",
+  "description": "Garmin GDL 51R remote SiriusXM receiver: SiriusXM weather and audio, with GPS and attitude/pressure sensors, to Connext displays over RS-232 or Bluetooth. Wired stereo music out (differential, with MUSIC OUT COMMON) for an audio panel music input. Power 14/28 VDC on a 3 A fuse or breaker.",
+  "datasheets": ["https://static.garmin.com/pumac/190-02087-10_03.pdf"],
+  "pins": {
+    "J521.1": {
+      "signal": "RESERVED",
+      "groups": ["reserved"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.2": {
+      "signal": "RESERVED",
+      "groups": ["reserved"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.3": {
+      "signal": "RESERVED",
+      "groups": ["reserved"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.4": {
+      "signal": "RESERVED",
+      "groups": ["reserved"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.5": {
+      "signal": "RS-232 TX 2",
+      "groups": ["rs-232 2"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.6": {
+      "signal": "RS-232 RX 2",
+      "groups": ["rs-232 2"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.7": {
+      "signal": "RS-232 TX 1",
+      "groups": ["rs-232 1"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.8": {
+      "signal": "RS-232 RX 1",
+      "groups": ["rs-232 1"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.9": {
+      "signal": "POWER GROUND",
+      "groups": ["power"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.10": {
+      "signal": "AIRCRAFT POWER",
+      "groups": ["power"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.11": {
+      "signal": "RS-232 GROUND 1",
+      "groups": ["rs-232 1"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.12": {
+      "signal": "RS-232 GROUND 2",
+      "groups": ["rs-232 2"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.13": {
+      "signal": "MUSIC OUT LEFT",
+      "groups": ["music"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.14": {
+      "signal": "MUSIC OUT COMMON",
+      "groups": ["music"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.15": {
+      "signal": "MUSIC OUT RIGHT",
+      "groups": ["music"],
+      "termination": "crimp contact (D-sub #20)"
+    },
+    "J521.SHELL": {
+      "signal": "BACKSHELL",
+      "portal": "Backshell",
+      "termination": "screw"
+    },
+    "GPS.ANT": {
+      "signal": "GPS ANTENNA",
+      "termination": "BNC coax connector"
+    },
+    "XM.ANT": {
+      "signal": "XM ANTENNA",
+      "termination": "TNC coax connector"
+    }
+  },
+  "connectors": {
+    "J521": {
+      "description": "15-pin D-Sub connector; the mating connector (330-00625-15) takes size 20 crimp sockets"
+    },
+    "GPS": {
+      "description": "GPS antenna BNC connector",
+      "removable": true
+    },
+    "XM": {
+      "description": "SiriusXM antenna TNC connector"
+    }
+  },
+  "protocols": [
+    {
+      "type": "RS-232",
+      "id": "1",
+      "signals": {
+        "TX": "::RS-232 TX 1",
+        "RX": "::RS-232 RX 1"
+      }
+    },
+    {
+      "type": "RS-232",
+      "id": "2",
+      "signals": {
+        "TX": "::RS-232 TX 2",
+        "RX": "::RS-232 RX 2"
+      }
+    }
+  ],
+  "pinsHideable": true,
+  "pinOrderable": true
+}
