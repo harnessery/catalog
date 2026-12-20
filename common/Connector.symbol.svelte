@@ -70,12 +70,9 @@
   const areaWidth = $derived((socketArea ? 12 : 2) - areaLeft);
   const areaX = $derived(mirror ? -(areaLeft + areaWidth) : areaLeft);
 
-  // Text is centred on the halves drawn: the origin with both, else the
-  // middle of the one side (x = -5 for the pins, 5 for the sockets).
-  const textX = $derived(pinArea && socketArea ? 0 : (pinArea ? -5 : 5) * side);
-
   // Lying (90° and 270°), the rows run across the screen: the label left of
-  // them and the part right, centred (both are middle-anchored) on textX. The
+  // them and the part right, centred (both are middle-anchored) on the band
+  // between pin and socket (x = 0), drawn there whichever sides are shown. The
   // shifts put the label's text-bottom and the part's hanging baseline level
   // with that middle.
   const labelReach = $derived(halfHeight + 4 + textWidth(device.label ?? '', 6) / 2);
@@ -142,14 +139,7 @@
   {/if}
 
   {#if named}
-    <UprightText
-      class="pin small"
-      x0={textX}
-      x180={textX}
-      y0={y - 3}
-      y180={y + 3}
-      text-anchor="middle"
-    >
+    <UprightText class="pin small" x0={0} x180={0} y0={y - 3} y180={y + 3} text-anchor="middle">
       {signal}
     </UprightText>
   {/if}
@@ -158,13 +148,13 @@
 {#if device.label}
   <UprightText
     class="label"
-    x0={textX}
+    x0={0}
     y0={top - 10}
-    x90={textX + LABEL_SHIFT}
+    x90={LABEL_SHIFT}
     y90={middle + labelReach}
-    x180={textX}
+    x180={0}
     y180={bottom + 10}
-    x270={textX - LABEL_SHIFT}
+    x270={-LABEL_SHIFT}
     y270={middle - labelReach}
     text-anchor="middle"
     dominant-baseline="text-bottom"
@@ -175,13 +165,13 @@
 {#if device.part}
   <UprightText
     class="part"
-    x0={textX}
+    x0={0}
     y0={bottom + 5}
-    x90={textX + PART_SHIFT}
+    x90={PART_SHIFT}
     y90={middle - partReach}
-    x180={textX}
+    x180={0}
     y180={top - 5}
-    x270={textX - PART_SHIFT}
+    x270={-PART_SHIFT}
     y270={middle + partReach}
     text-anchor="middle"
     dominant-baseline="hanging"
