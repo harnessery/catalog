@@ -49,10 +49,11 @@
     bottomLamp: boolean;
     bottomLampY: number;
     illumination: Illumination;
-    stackHeight: number;
+    poleRows: number[];
+    bodyTop: number;
+    bodyBottom: number;
     dualPole: boolean;
     arrow: 'up' | 'center' | 'down';
-    offset: number;
   }
   const circuit = $derived(part[1]);
   const visuals = $derived.by(() => {
@@ -62,65 +63,72 @@
     const lampHidden = !Object.hasOwn(device.pins, '7');
     const topLamp = illumination?.top ? !lampHidden : false;
     const bottomLamp = illumination?.bottom ? !lampHidden : false;
-    const stackHeight = (topLamp ? 12.5 : 0) + (bottomLamp ? 12.5 : 0) + 20 + (dualPole ? 20 : 0);
-    const topLampY = -stackHeight / 2 + 7.5;
-    const bottomLampY = stackHeight / 2 - 7.5;
+    // Poles 20 apart, each with its top throw 10 above it and its bottom throw
+    // level with it; a lamp 10 past the outer throw. Pole pins and lamp anodes
+    // at x=-10, throws and cathodes at x=20: every pin on the grid, and the
+    // poles stay put whether the lamps are drawn or not.
+    const poleRows = dualPole ? [-10, 10] : [0];
+    const topLampY = poleRows[0] - 20;
+    const bottomLampY = poleRows[poleRows.length - 1] + 10;
+    const bodyTop = (topLamp ? topLampY : poleRows[0] - 10) - 5;
+    const bodyBottom = (bottomLamp ? bottomLampY : poleRows[poleRows.length - 1]) + 5;
     const arrow = HAS_CENTER.includes(circuit)
       ? 'center'
       : DOWN_MOMENTARY.includes(circuit)
         ? 'down'
         : 'up';
-    const offset = (topLamp ? 6.25 : 0) + (bottomLamp ? -6.25 : 0);
     return {
       topLamp,
       topLampY,
       bottomLamp,
       bottomLampY,
       illumination,
-      stackHeight,
+      poleRows,
+      bodyTop,
+      bodyBottom,
       dualPole,
       arrow,
-      offset,
     } satisfies Visuals;
   });
 
   // The pins as drawn below (x, y unmirrored), for their numbers.
   const pinSpots = $derived.by(() => {
-    const { topLamp, topLampY, bottomLamp, bottomLampY, illumination, dualPole, offset } = visuals;
+    const { topLamp, topLampY, bottomLamp, bottomLampY, illumination, dualPole, poleRows } =
+      visuals;
     const spots: { pin: string; x: number; y: number }[] = [];
     if (topLamp) {
       if (illumination?.top?.[0] === '8') {
-        spots.push({ pin: '8', x: -16, y: topLampY });
+        spots.push({ pin: '8', x: -10, y: topLampY });
       }
       if (illumination?.top?.[1] === '7') {
-        spots.push({ pin: '7', x: 16, y: topLampY });
+        spots.push({ pin: '7', x: 20, y: topLampY });
       }
     }
     if (bottomLamp) {
       const anode = illumination?.bottom?.[0];
       const cathode = illumination?.bottom?.[1];
       if (anode === '10' || (anode === '8' && illumination?.top?.[0] !== '8')) {
-        spots.push({ pin: anode, x: -16, y: bottomLampY });
+        spots.push({ pin: anode, x: -10, y: bottomLampY });
       }
       if (cathode === '9' || (cathode === '7' && illumination?.top?.[1] !== '7')) {
-        spots.push({ pin: cathode, x: 16, y: bottomLampY });
+        spots.push({ pin: cathode, x: 20, y: bottomLampY });
       }
     }
     const downOff = DOWN_OFF.includes(circuit);
-    const firstY = dualPole ? offset - 10 : offset;
-    spots.push({ pin: '2', x: -16, y: firstY });
+    const firstY = poleRows[0];
+    spots.push({ pin: '2', x: -10, y: firstY });
     if (!downOff && circuit !== 'H') {
-      spots.push({ pin: '1', x: 16, y: firstY - 5 });
+      spots.push({ pin: '1', x: 20, y: firstY - 10 });
     }
-    spots.push({ pin: '3', x: 16, y: firstY + 5 });
+    spots.push({ pin: '3', x: 20, y: firstY });
     if (dualPole) {
-      const secondY = offset + 10;
-      spots.push({ pin: '5', x: -16, y: secondY });
+      const secondY = poleRows[1];
+      spots.push({ pin: '5', x: -10, y: secondY });
       if (!downOff && circuit !== 'S' && circuit !== 'R') {
-        spots.push({ pin: '4', x: 16, y: secondY - 5 });
+        spots.push({ pin: '4', x: 20, y: secondY - 10 });
       }
       if (circuit !== 'H') {
-        spots.push({ pin: '6', x: 16, y: secondY + 5 });
+        spots.push({ pin: '6', x: 20, y: secondY });
       }
     }
     return spots;
@@ -160,29 +168,40 @@
   const partWidth = $derived(part ? textWidth(part, 6) : 0);
   const labelScreenY = $derived(part ? -1.5 : 2);
   const partScreenY = $derived(device.label ? 1.5 : -2);
-  const textScreenX = $derived(visuals.stackHeight / 2 + 4);
+  // A pole's lever, from its pivot (-3, 0) toward the top throw's contact
+  // (13, -10) ('up'), the bottom throw's (13, 0) ('down') or between them
+  // ('center'), stopping short of it; and its arrowhead's two wings.
+  function lever(arrow: 'up' | 'center' | 'down') {
+    const x = 11.4;
+    const y = arrow === 'up' ? -9 : arrow === 'center' ? -4.5 : 0;
+    const back = Math.atan2(y, x + 3) + Math.PI;
+    const wing = (turn: number) =>
+      `M${x},${y} l${(3.35 * Math.cos(back + turn)).toFixed(3)},${(3.35 * Math.sin(back + turn)).toFixed(3)}`;
+    return { x, y, wings: `${wing(0.26)} ${wing(-0.26)}` };
+  }
 </script>
 
 <!-- A throw's contact at y, with its pin when given. -->
 {#snippet contact(pin: number | undefined, y: number, momentary: boolean | undefined)}
   {#if pin}
-    <path d="M8,{y} h8" />
-    <circle cx="16" cy={y} r="1" class="opaque" data-pin-id={pin} data-pin-dir="right" />
+    <path d="M13,{y} h7" />
+    <circle cx="20" cy={y} r="1" class="opaque" data-pin-id={pin} data-pin-dir="right" />
   {/if}
-  <circle cx="8" cy={y} r="1" class="opaque" />
+  <circle cx="13" cy={y} r="1" class="opaque" />
   {#if momentary}
-    <path d="M8,{y - 1} l-0.87,1.5 h1.74 Z" class="solid thin" />
+    <path d="M13,{y - 1} l-0.87,1.5 h1.74 Z" class="solid thin" />
   {/if}
 {/snippet}
 
+<!-- A lamp's pins, drawn in its group (centred at x=5): anode at x=-10, cathode at x=20. -->
 {#snippet lampAnode(pin: string)}
-  <path d="M-16,0 h14.5" class="thin" />
-  <circle class="opaque" cx="-16" cy="0" r="1" data-pin-id={pin} data-pin-dir="left" />
+  <path d="M-15,0 h13.5" class="thin" />
+  <circle class="opaque" cx="-15" cy="0" r="1" data-pin-id={pin} data-pin-dir="left" />
 {/snippet}
 
 {#snippet lampCathode(pin: string)}
-  <path d="M2,0 h14" class="thin" />
-  <circle class="opaque" cx="16" cy="0" r="1" data-pin-id={pin} data-pin-dir="right" />
+  <path d="M2,0 h13" class="thin" />
+  <circle class="opaque" cx="15" cy="0" r="1" data-pin-id={pin} data-pin-dir="right" />
 {/snippet}
 
 {#snippet switchPole({
@@ -202,53 +221,43 @@
   tie?: 'top' | 'bottom' | undefined;
   arrow: 'up' | 'center' | 'down';
 })}
+  {@const tip = lever(arrow)}
   {#if tie === 'top'}
-    <path d="M8.8,0 A16.8,16.8 0,0,0 8,-5" />
+    <path d="M13.8,-5 A16.8,16.8 0,0,0 13,-10" />
   {/if}
   {#if tie === 'bottom'}
-    <path d="M8.8,0 A16.8,16.8 0,0,1 8,5" />
+    <path d="M13.8,-5 A16.8,16.8 0,0,1 13,0" />
   {/if}
   {#if tie || arrow === 'center'}
-    <circle cx="8.8" cy="0" r="1" class="opaque" />
+    <circle cx="13.8" cy="-5" r="1" class="opaque" />
   {/if}
 
-  {@render contact(topPin, -5, topMomentary)}
-  {@render contact(bottomPin, 5, bottomMomentary)}
+  {@render contact(topPin, -10, topMomentary)}
+  {@render contact(bottomPin, 0, bottomMomentary)}
 
-  <path d="M-16,0 h8" />
-  <circle cx="-8" cy="0" r="0.5" class="solid" />
-  <circle cx="-16" cy="0" r="1" class="opaque" data-pin-id={polePin} data-pin-dir="left" />
+  <path d="M-10,0 h7" />
+  <circle cx="-3" cy="0" r="0.5" class="solid" />
+  <circle cx="-10" cy="0" r="1" class="opaque" data-pin-id={polePin} data-pin-dir="left" />
 
-  {#if arrow === 'center'}
-    <line x1="-8" y1="0" x2="7.08" y2="0" />
-    <path d="M7.08,0 l-3.24,0.87" />
-    <path d="M7.08,0 l-3.24,-0.87" />
-  {:else if arrow === 'up'}
-    <line x1="-8" y1="0" x2="6.4" y2="-4.5" />
-    <path d="M6.4,-4.5 l-2.83214,1.79415" />
-    <path d="M6.4,-4.5 l-3.34978,-0.1377" />
-  {:else}
-    <line x1="-8" y1="0" x2="6.4" y2="4.5" />
-    <path d="M6.4,4.5 l-2.83214,-1.79415" />
-    <path d="M6.4,4.5 l-3.34978,0.1377" />
-  {/if}
+  <line x1="-3" y1="0" x2={tip.x} y2={tip.y} />
+  <path d={tip.wings} />
 {/snippet}
 
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
   <rect
-    x={-16}
-    y={-visuals.stackHeight / 2}
-    width={32}
-    height={visuals.stackHeight}
+    x={-10}
+    y={visuals.bodyTop}
+    width={30}
+    height={visuals.bodyBottom - visuals.bodyTop}
     class="opaque selection"
   />
 
   <!-- Footprint: the body padded a unit past the pins, so a wire clearing it clears them. -->
   <rect
-    x={-17}
-    y={-visuals.stackHeight / 2 - 1}
-    width={34}
-    height={visuals.stackHeight + 2}
+    x={-11}
+    y={visuals.bodyTop - 1}
+    width={32}
+    height={visuals.bodyBottom - visuals.bodyTop + 2}
     class="area"
   />
 
@@ -256,7 +265,7 @@
   {#if visuals.topLamp}
     {@const anode = visuals.illumination?.top?.[0]}
     {@const cathode = visuals.illumination?.top?.[1]}
-    <g transform="translate(0, {visuals.topLampY})">
+    <g transform="translate(5, {visuals.topLampY})">
       <circle cx="0" cy="0" r="4" />
       <path d="M2,0 v2v-4v2 l-3.5,-2 v4 Z" />
 
@@ -281,7 +290,7 @@
   {#if visuals.bottomLamp}
     {@const anode = visuals.illumination?.bottom?.[0]}
     {@const cathode = visuals.illumination?.bottom?.[1]}
-    <g transform="translate(0, {visuals.bottomLampY})">
+    <g transform="translate(5, {visuals.bottomLampY})">
       <circle cx="0" cy="0" r="4" />
       <path d="M2,0 v2v-4v2 l-3.5,-2 v4 Z" />
 
@@ -315,7 +324,7 @@
   {/if}
 
   <!-- FIXME: probably want flexibility in where the center points connect. -->
-  <g transform="translate(0, {visuals.dualPole ? visuals.offset - 10 : visuals.offset})">
+  <g transform="translate(0, {visuals.poleRows[0]})">
     {@render switchPole({
       polePin: 2,
       topPin: DOWN_OFF.includes(circuit) || circuit === 'H' ? undefined : 1,
@@ -328,7 +337,7 @@
   </g>
 
   {#if visuals.dualPole}
-    <g transform="translate(0, {visuals.offset + 10})">
+    <g transform="translate(0, {visuals.poleRows[1]})">
       {@render switchPole({
         polePin: 5,
         topPin: DOWN_OFF.includes(circuit) || circuit === 'S' || circuit === 'R' ? undefined : 4,
@@ -340,12 +349,13 @@
       })}
     </g>
     <!-- Pole tie -->
+    <!-- At x=5, where the levers cross it. -->
     {#if visuals.arrow === 'center'}
-      <path d="M0,{visuals.offset - 10} v20" stroke-dasharray="2 1" />
+      <path d="M5,{visuals.poleRows[0] - 2.5} v20" stroke-dasharray="2 1" />
     {:else if visuals.arrow === 'up'}
-      <path d="M0,{visuals.offset - 12.5} v20" stroke-dasharray="2 1" />
+      <path d="M5,{visuals.poleRows[0] - 5} v20" stroke-dasharray="2 1" />
     {:else}
-      <path d="M0,{visuals.offset - 7.5} v20" stroke-dasharray="2 1" />
+      <path d="M5,{visuals.poleRows[0]} v20" stroke-dasharray="2 1" />
     {/if}
   {/if}
 </g>
@@ -370,14 +380,14 @@
 {#if device.label}
   <UprightText
     class="label"
-    x0={0}
-    y0={-visuals.stackHeight / 2 - 2.5}
-    x90={labelScreenY}
-    y90={-(textScreenX + labelWidth / 2)}
-    x180={0}
-    y180={visuals.stackHeight / 2 + 2.5}
-    x270={-labelScreenY}
-    y270={textScreenX + labelWidth / 2}
+    x0={5 * side}
+    y0={visuals.bodyTop - 2.5}
+    x90={5 * side + labelScreenY}
+    y90={visuals.bodyTop - 4 - labelWidth / 2}
+    x180={5 * side}
+    y180={visuals.bodyBottom + 2.5}
+    x270={5 * side - labelScreenY}
+    y270={visuals.bodyBottom + 4 + labelWidth / 2}
     text-anchor="middle"
   >
     {device.label}
@@ -386,14 +396,14 @@
 {#if part}
   <UprightText
     class="part"
-    x0={0}
-    y0={visuals.stackHeight / 2 + 2.5}
-    x90={partScreenY}
-    y90={-(textScreenX + partWidth / 2)}
-    x180={0}
-    y180={-visuals.stackHeight / 2 - 2.5}
-    x270={-partScreenY}
-    y270={textScreenX + partWidth / 2}
+    x0={5 * side}
+    y0={visuals.bodyBottom + 2.5}
+    x90={5 * side + partScreenY}
+    y90={visuals.bodyTop - 4 - partWidth / 2}
+    x180={5 * side}
+    y180={visuals.bodyTop - 2.5}
+    x270={5 * side - partScreenY}
+    y270={visuals.bodyBottom + 4 + partWidth / 2}
     dominant-baseline="hanging"
     text-anchor="middle"
   >

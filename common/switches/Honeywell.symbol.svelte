@@ -19,8 +19,11 @@
   const dualPole = $derived(pins[5]);
   const center = $derived(CENTER_PARTS.includes(part));
   const tied = $derived(TIED_PARTS.includes(part));
-  const y0 = $derived(dualPole ? 22.5 : 12.5);
-  const stackHeight = $derived(dualPole ? 40 : 20);
+  // Poles 20 apart, each with its top throw 10 above it and its bottom throw
+  // level with it; pole pins at x=-10, throws at x=20: every pin on the grid.
+  const poleRows = $derived(dualPole ? [-10, 10] : [0]);
+  const bodyTop = $derived(poleRows[0] - 15);
+  const bodyBottom = $derived(poleRows[poleRows.length - 1] + 5);
 
   // Mirrored, the drawing flips left to right; text is placed at the flipped
   // x with the opposite anchor, never flipped itself.
@@ -29,12 +32,12 @@
   // Pin numbers: above the wire past the pin; beside the wire past the pin
   // when the switch lies (90° and 270°).
   const pinNumbers = $derived(
-    (dualPole ? [-10, 10] : [0]).flatMap((poleY, index) => {
+    poleRows.flatMap((poleY, index) => {
       const offset = index * 3;
       return [
-        { pin: 2 + offset, x: -16, y: poleY },
-        { pin: 1 + offset, x: 16, y: poleY - 5 },
-        { pin: 3 + offset, x: 16, y: poleY + 5 },
+        { pin: 2 + offset, x: -10, y: poleY },
+        { pin: 1 + offset, x: 20, y: poleY - 10 },
+        { pin: 3 + offset, x: 20, y: poleY },
       ]
         .filter(({ pin }) => pins[pin])
         .map(({ pin, x, y }) => {
@@ -69,17 +72,28 @@
   const partWidth = $derived(part ? textWidth(part, 6) : 0);
   const labelScreenY = $derived(part ? -1.5 : 2);
   const partScreenY = $derived(device.label ? 1.5 : -2);
+  // A pole's lever, from its pivot (-3, 0) toward the top throw's contact
+  // (13, -10) ('up'), the bottom throw's (13, 0) ('down') or between them
+  // ('center'), stopping short of it; and its arrowhead's two wings.
+  function lever(arrow: 'up' | 'center' | 'down') {
+    const x = 11.4;
+    const y = arrow === 'up' ? -9 : arrow === 'center' ? -4.5 : 0;
+    const back = Math.atan2(y, x + 3) + Math.PI;
+    const wing = (turn: number) =>
+      `M${x},${y} l${(3.35 * Math.cos(back + turn)).toFixed(3)},${(3.35 * Math.sin(back + turn)).toFixed(3)}`;
+    return { x, y, wings: `${wing(0.26)} ${wing(-0.26)}` };
+  }
 </script>
 
 <!-- A throw's contact at y, with its pin when given. -->
 {#snippet contact(pin: number | undefined, y: number, momentary: boolean | undefined)}
   {#if pin}
-    <path d="M8,{y} h8" />
-    <circle cx="16" cy={y} r="1" class="opaque" data-pin-id={pin} data-pin-dir="right" />
+    <path d="M13,{y} h7" />
+    <circle cx="20" cy={y} r="1" class="opaque" data-pin-id={pin} data-pin-dir="right" />
   {/if}
-  <circle cx="8" cy={y} r="1" class="opaque" />
+  <circle cx="13" cy={y} r="1" class="opaque" />
   {#if momentary}
-    <path d="M8,{y - 1} l-0.87,1.5 h1.74 Z" class="solid thin" />
+    <path d="M13,{y - 1} l-0.87,1.5 h1.74 Z" class="solid thin" />
   {/if}
 {/snippet}
 
@@ -100,43 +114,33 @@
   tie?: 'top' | 'bottom' | undefined;
   arrow: 'up' | 'center' | 'down';
 })}
+  {@const tip = lever(arrow)}
   {#if tie === 'top'}
-    <path d="M8.8,0 A16.8,16.8 0,0,0 8,-5" />
+    <path d="M13.8,-5 A16.8,16.8 0,0,0 13,-10" />
   {/if}
   {#if tie === 'bottom'}
-    <path d="M8.8,0 A16.8,16.8 0,0,1 8,5" />
+    <path d="M13.8,-5 A16.8,16.8 0,0,1 13,0" />
   {/if}
   {#if tie || arrow === 'center'}
-    <circle cx="8.8" cy="0" r="1" class="opaque" />
+    <circle cx="13.8" cy="-5" r="1" class="opaque" />
   {/if}
 
-  {@render contact(topPin, -5, topMomentary)}
-  {@render contact(bottomPin, 5, bottomMomentary)}
+  {@render contact(topPin, -10, topMomentary)}
+  {@render contact(bottomPin, 0, bottomMomentary)}
 
-  <path d="M-16,0 h8" />
-  <circle cx="-8" cy="0" r="0.5" class="solid" />
-  <circle cx="-16" cy="0" r="1" class="opaque" data-pin-id={polePin} data-pin-dir="left" />
+  <path d="M-10,0 h7" />
+  <circle cx="-3" cy="0" r="0.5" class="solid" />
+  <circle cx="-10" cy="0" r="1" class="opaque" data-pin-id={polePin} data-pin-dir="left" />
 
-  {#if arrow === 'center'}
-    <line x1="-8" y1="0" x2="7.08" y2="0" />
-    <path d="M7.08,0 l-3.24,0.87" />
-    <path d="M7.08,0 l-3.24,-0.87" />
-  {:else if arrow === 'up'}
-    <line x1="-8" y1="0" x2="6.4" y2="-4.5" />
-    <path d="M6.4,-4.5 l-2.83214,1.79415" />
-    <path d="M6.4,-4.5 l-3.34978,-0.1377" />
-  {:else}
-    <line x1="-8" y1="0" x2="6.4" y2="4.5" />
-    <path d="M6.4,4.5 l-2.83214,-1.79415" />
-    <path d="M6.4,4.5 l-3.34978,0.1377" />
-  {/if}
+  <line x1="-3" y1="0" x2={tip.x} y2={tip.y} />
+  <path d={tip.wings} />
 {/snippet}
 
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
-  <rect x={-16} y={-stackHeight / 2} width={32} height={stackHeight} class="opaque selection" />
+  <rect x={-10} y={bodyTop} width={30} height={bodyBottom - bodyTop} class="opaque selection" />
 
   <!-- Footprint: the body padded a unit past the pins, so a wire clearing it clears them. -->
-  <rect x={-17} y={-stackHeight / 2 - 1} width={34} height={stackHeight + 2} class="area" />
+  <rect x={-11} y={bodyTop - 1} width={32} height={bodyBottom - bodyTop + 2} class="area" />
 
   {#if dualPole}
     <g transform="translate(0, -10)">
@@ -187,14 +191,14 @@
 {#if device.label}
   <UprightText
     class="label"
-    x0={0}
-    y0={-y0}
-    x90={labelScreenY}
-    y90={-(stackHeight / 2 + 4 + labelWidth / 2)}
-    x180={0}
-    y180={y0}
-    x270={-labelScreenY}
-    y270={stackHeight / 2 + 4 + labelWidth / 2}
+    x0={5 * side}
+    y0={bodyTop - 2.5}
+    x90={5 * side + labelScreenY}
+    y90={bodyTop - 4 - labelWidth / 2}
+    x180={5 * side}
+    y180={bodyBottom + 2.5}
+    x270={5 * side - labelScreenY}
+    y270={bodyBottom + 4 + labelWidth / 2}
     text-anchor="middle"
   >
     {device.label}
@@ -203,14 +207,14 @@
 {#if part}
   <UprightText
     class="part"
-    x0={0}
-    {y0}
-    x90={partScreenY}
-    y90={-(stackHeight / 2 + 4 + partWidth / 2)}
-    x180={0}
-    y180={-y0}
-    x270={-partScreenY}
-    y270={stackHeight / 2 + 4 + partWidth / 2}
+    x0={5 * side}
+    y0={bodyBottom + 2.5}
+    x90={5 * side + partScreenY}
+    y90={bodyTop - 4 - partWidth / 2}
+    x180={5 * side}
+    y180={bodyTop - 2.5}
+    x270={5 * side - partScreenY}
+    y270={bodyBottom + 4 + partWidth / 2}
     text-anchor="middle"
     dominant-baseline="hanging"
   >
