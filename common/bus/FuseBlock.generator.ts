@@ -64,9 +64,9 @@ export function generateDeviceType({
     splitAt === 0 ? 'fuses' : position <= splitAt ? 'fuses1' : 'fuses2';
 
   const pins: Record<string, DeviceTypePinInfo> = {};
+  // A fuse has no signal until the device names what it feeds.
   for (let i = 1; i <= positions; i++) {
     pins[i] = {
-      signal: `OUT ${i}`,
       groups: [groupOf(i)],
       portal: 'Power',
       attrGroup: 'fuse',
