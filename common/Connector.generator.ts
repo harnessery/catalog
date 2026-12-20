@@ -59,7 +59,6 @@ export function generateDeviceType({
       $schema: DEVICE_TYPE_SCHEMA_V1,
       description: description ?? `${pinCount}-pin connector`,
       symbol: 'Connector',
-      pinsHideable: true,
       pinOrderable: true,
       attributes,
       pins,

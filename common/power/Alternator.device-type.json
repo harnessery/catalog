@@ -5,11 +5,13 @@
     "B+": {
       "signal": "B+",
       "portal": "Stud",
-      "termination": "stud"
+      "termination": "stud",
+      "hideable": false
     },
     "FLD": {
       "signal": "FLD",
-      "termination": "faston tab"
+      "termination": "faston tab",
+      "hideable": false
     },
     "GND": {
       "signal": "GND",

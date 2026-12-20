@@ -4,7 +4,8 @@
   "pins": {
     "1": {
       "signal": "POWER",
-      "portal": "PowerFeed"
+      "portal": "PowerFeed",
+      "hideable": false
     }
   },
   "placeholder": true,

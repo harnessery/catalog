@@ -23,6 +23,5 @@
   },
   "connectors": {
     "OAT": {}
-  },
-  "pinsHideable": true
+  }
 }

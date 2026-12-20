@@ -4,7 +4,8 @@
   "pins": {
     "P": {
       "signal": "P-LEAD",
-      "termination": "P-lead terminal"
+      "termination": "P-lead terminal",
+      "hideable": false
     }
   },
   "symbol": "Magneto"

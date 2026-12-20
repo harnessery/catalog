@@ -3,10 +3,12 @@
   "description": "Solder / crimp splice, generic",
   "pins": {
     "1": {
-      "signal": "1"
+      "signal": "1",
+      "hideable": false
     },
     "2": {
-      "signal": "2"
+      "signal": "2",
+      "hideable": false
     }
   },
   "transfers": [

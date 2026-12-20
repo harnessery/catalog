@@ -4,12 +4,14 @@
   "pins": {
     "SIGNAL": {
       "signal": "FUEL LEVEL",
-      "termination": "ring terminal"
+      "termination": "ring terminal",
+      "hideable": false
     },
     "GND": {
       "signal": "GND",
       "portal": "Ground",
-      "termination": "ring terminal"
+      "termination": "ring terminal",
+      "hideable": false
     }
   },
   "symbol": "StewartWarnerFuelSender"

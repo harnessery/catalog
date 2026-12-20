@@ -4,7 +4,8 @@
   "pins": {
     "1": {
       "signal": "SIGNAL",
-      "portal": "SignalEnd"
+      "portal": "SignalEnd",
+      "hideable": false
     }
   },
   "placeholder": true,

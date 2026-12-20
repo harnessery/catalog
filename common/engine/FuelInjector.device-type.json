@@ -4,11 +4,13 @@
   "pins": {
     "INJ": {
       "signal": "INJECTOR DRIVE",
-      "termination": "crimp contact"
+      "termination": "crimp contact",
+      "hideable": false
     },
     "PWR": {
       "signal": "+12V",
-      "termination": "crimp contact"
+      "termination": "crimp contact",
+      "hideable": false
     }
   },
   "symbol": "Injector"

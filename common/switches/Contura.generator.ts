@@ -114,6 +114,13 @@ export function generateDeviceType({ part }: TemplateParameters): GenerateDevice
     pinDefs['9'].hideGroup = 'illumination';
     pinDefs['10'].hideGroup = 'illumination';
   }
+  // The symbol draws the switch's poles and throws whatever it is given: only
+  // the illumination hides.
+  for (const pinDef of Object.values(pinDefs)) {
+    if (pinDef.hideGroup === undefined) {
+      pinDef.hideable = false;
+    }
+  }
 
   return {
     device: {

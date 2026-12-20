@@ -5,11 +5,13 @@
   "pins": {
     "HI": {
       "signal": "+ (YELLOW)",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     },
     "LO": {
       "signal": "- (RED)",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     }
   },
   "symbol": "Thermocouple"

@@ -4,12 +4,14 @@
   "pins": {
     "IN": {
       "signal": "FLD SUPPLY",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     },
     "GND": {
       "signal": "GND",
       "portal": "Ground",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     }
   },
   "symbol": "OverVoltageProtection"

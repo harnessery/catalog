@@ -18,8 +18,8 @@
     rows: number;
   };
 
-  // Fuse sections top to bottom, one per side of a split. A section whose fuse
-  // pins are not given (hide groups `fuses1` / `fuses2` / `fuses`) draws skeleton rows.
+  // Fuse sections top to bottom, one per side of a split. Each fuse is a pin
+  // hidden on its own; a section with none of its fuse pins given draws skeleton rows.
   const sections = $derived.by(() => {
     const groups =
       split > 0
@@ -31,7 +31,9 @@
     const collapsedRows = split > 0 ? 1 : 2;
     let top = 0;
     const placed = groups.map(({ first, count }): Section => {
-      const visible = Object.hasOwn(device.pins, String(first));
+      const visible = Array.from({ length: count }, (_, index) => String(first + index)).some(
+        (position) => Object.hasOwn(device.pins, position),
+      );
       const rows = visible ? Math.ceil(count / 2) : collapsedRows;
       const section = { first, count, visible, top, length: rows * 20, rows };
       top += section.length;
@@ -63,7 +65,7 @@
             position: section.first + index,
             y: section.top + 10 + Math.floor(index / 2) * 20,
             x: side * (index % 2 === 0 ? -1 : 1),
-          })).filter(({ position }) => device.pins[position]?.attributes.rating)
+          })).filter(({ position }) => Object.hasOwn(device.pins, String(position)))
         : [],
     ),
   );
@@ -188,7 +190,7 @@
 {#snippet fuse(position: number, y: number, side: 'left' | 'right')}
   {@const sign = side === 'left' ? -1 : 1}
   {@const pin = device.pins[position]}
-  {#if pin?.attributes.rating}
+  {#if pin}
     <g class="fuse">
       <title>{pin.signal}</title>
       <path d={`M${side === 'left' ? -25 : 5},${y} c10,-8 10,8 20,0`} />

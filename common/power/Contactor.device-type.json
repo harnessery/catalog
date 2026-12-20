@@ -4,17 +4,21 @@
   "pins": {
     "1": {
       "signal": "A1+",
-      "portal": "Stud"
+      "portal": "Stud",
+      "hideable": false
     },
     "2": {
       "signal": "A2-",
-      "portal": "Stud"
+      "portal": "Stud",
+      "hideable": false
     },
     "3": {
-      "signal": "COIL+"
+      "signal": "COIL+",
+      "hideable": false
     },
     "4": {
-      "signal": "COIL-"
+      "signal": "COIL-",
+      "hideable": false
     }
   },
   "transfers": [

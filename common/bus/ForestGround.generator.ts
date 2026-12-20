@@ -49,11 +49,22 @@ export function generateDeviceType({
   const total = columns * rows;
 
   const pins: Record<number, DeviceTypePinInfo> = {};
+  // The symbol draws every tab and the stud whatever it is given: never hidden.
   for (let i = 1; i <= total; i++) {
-    pins[i] = { portal: 'Ground', termination: '0.250" faston tab', attrGroup: 'tabs' };
+    pins[i] = {
+      portal: 'Ground',
+      termination: '0.250" faston tab',
+      attrGroup: 'tabs',
+      hideable: false,
+    };
   }
   if (stud) {
-    pins[total + 1] = { signal: 'GND STUD', portal: 'GroundStud', termination: 'M6 stud' };
+    pins[total + 1] = {
+      signal: 'GND STUD',
+      portal: 'GroundStud',
+      termination: 'M6 stud',
+      hideable: false,
+    };
   }
 
   // Template parameters become readOnly device attributes with defaults — fixed

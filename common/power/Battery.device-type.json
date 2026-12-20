@@ -5,12 +5,14 @@
     "POS": {
       "signal": "BAT+",
       "portal": "Stud",
-      "termination": "terminal post"
+      "termination": "terminal post",
+      "hideable": false
     },
     "NEG": {
       "signal": "GND",
       "portal": "Ground",
-      "termination": "terminal post"
+      "termination": "terminal post",
+      "hideable": false
     }
   },
   "transfers": [

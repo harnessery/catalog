@@ -4,11 +4,13 @@
   "pins": {
     "1": {
       "signal": "1",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     },
     "2": {
       "signal": "2",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     }
   },
   "transfers": [
