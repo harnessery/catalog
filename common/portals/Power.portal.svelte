@@ -2,7 +2,7 @@
   import type { SymbolDevice } from '@harnessery/sdk';
   import { UprightText, textWidth } from '@harnessery/sdk';
 
-  // The rating: 6px bold (`caption strong`).
+  // The rating: 6px regular (`caption`), as fuse blocks print theirs.
   const ratingFontSize = 6;
   // The reference chip, as a pill's reference segment: 4.5px bold monospace,
   // 2.5px padding each side, 10px minimum length; 6px high.
@@ -52,7 +52,7 @@
     Math.max(
       4.5,
       -chipX + 1,
-      rating ? stemTextX + textWidth(rating, ratingFontSize, { weight: 'bold' }) + 1 : 0,
+      rating ? stemTextX + textWidth(rating, ratingFontSize) + 1 : 0,
     ),
   );
   const top = $derived(portalReference ? chipY - chipHeight / 2 - 1 : -10);
@@ -94,7 +94,7 @@
 
 {#if rating}
   <UprightText
-    class="caption strong"
+    class="caption"
     x0={stemTextX}
     x180={stemTextX}
     y0={stemTextY}
