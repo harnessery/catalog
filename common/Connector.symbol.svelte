@@ -50,8 +50,12 @@
       .filter((row) => row.pin || row.socket),
   );
 
-  const totalHeight = $derived(rows.length * 10);
-  const halfHeight = $derived(totalHeight / 2);
+  // Rows 10 apart from the origin's row, so they stay on the grid with the
+  // origin whatever their count; an even count sits 5 below centre.
+  const top = $derived(-10 * Math.floor(Math.max(rows.length - 1, 0) / 2));
+  const bottom = $derived(top + 10 * Math.max(rows.length - 1, 0));
+  const middle = $derived((top + bottom) / 2);
+  const halfHeight = $derived(rows.length * 5);
 
   // A side's half of the footprint is there when a pin of that side is drawn
   // (both halves when none is, so the footprint keeps a width).
@@ -59,14 +63,15 @@
   const socketDrawn = $derived(rows.some((row) => row.socket));
   const pinArea = $derived(pinDrawn || !socketDrawn);
   const socketArea = $derived(socketDrawn || !pinDrawn);
-  // The pin is at x=-7, the socket at x=5, mirrored the other way round.
-  const areaWidth = $derived((pinArea ? 9 : 0) + (socketArea ? 7 : 0));
-  const areaLeft = $derived(pinArea ? -9 : 0);
+  // The socket is at the origin, the pin at x=-10 (mirrored, x=10), both on
+  // the grid; the band between them is centred at x=-5.
+  const areaWidth = $derived((pinArea ? 7 : 0) + (socketArea ? 7 : 0));
+  const areaLeft = $derived(pinArea ? -12 : -5);
   const areaX = $derived(mirror ? -(areaLeft + areaWidth) : areaLeft);
 
   // Lying (90° and 270°), the rows run across the screen: the label left of
   // them and the part right, centred (both are middle-anchored) on the band
-  // between pin and socket (x = -1, mirrored 1). The shifts put the label's
+  // between pin and socket (x = -5, mirrored 5). The shifts put the label's
   // text-bottom and the part's hanging baseline level with that middle.
   const labelReach = $derived(halfHeight + 4 + textWidth(device.label ?? '', 6) / 2);
   const partReach = $derived(halfHeight + 4 + textWidth(device.part ?? '', 6) / 2);
@@ -88,17 +93,17 @@
   </UprightText>
 {/snippet}
 
-<rect x={areaX} y={-halfHeight - 10} width={areaWidth} height={totalHeight + 20} class="area" />
+<rect x={areaX} y={top - 15} width={areaWidth} height={bottom - top + 30} class="area" />
 
 {#each rows as { suffix, pin, socket }, idx (suffix)}
-  {@const y = (2 * idx - rows.length + 1) * 5}
+  {@const y = top + 10 * idx}
   <!-- A pin without a signal name carries its number (the generator's default). -->
   {@const signal = device.pins[`pin.${suffix}`]?.signal ?? device.pins[`socket.${suffix}`]?.signal}
   {@const named = signal !== undefined && signal !== '' && signal !== String(suffix)}
 
   {#if pin}
     <circle
-      cx={-7 * side}
+      cx={-10 * side}
       cy={y}
       r={1}
       class="transparent"
@@ -107,32 +112,39 @@
     />
     <!-- An arrowhead toward the socket side; the pin at the line's end. -->
     <path
-      d="M{-7 * side},{y} H{-1 * side} M{-4 * side},{y - 2} l{3 * side},2 l{-3 * side},2"
+      d="M{-10 * side},{y} H{-5 * side} M{-8 * side},{y - 2} l{3 * side},2 l{-3 * side},2"
       class="selection"
     />
-    {@render number(-9 * side, y, pinAnchor, suffix)}
+    {@render number(-12 * side, y, pinAnchor, suffix)}
   {/if}
 
   {#if socket}
     <!-- An opening (>--), shorter than the pin's line: outward fins make a line
          look longer (Müller-Lyer). -->
     <path
-      d="M{side},{y} H{5 * side} M{-2 * side},{y - 2} l{3 * side},2 l{-3 * side},2"
+      d="M{-3 * side},{y} H0 M{-6 * side},{y - 2} l{3 * side},2 l{-3 * side},2"
       class="selection"
     />
     <circle
-      cx={5 * side}
+      cx={0}
       cy={y}
       r={1}
       class="transparent"
       data-pin-id={`socket.${suffix}`}
       data-pin-dir={socketDirection}
     />
-    {@render number(7 * side, y, socketAnchor, suffix)}
+    {@render number(2 * side, y, socketAnchor, suffix)}
   {/if}
 
   {#if named}
-    <UprightText class="pin small" x0={0} x180={0} y0={y - 3} y180={y + 3} text-anchor="middle">
+    <UprightText
+      class="pin small"
+      x0={-5 * side}
+      x180={-5 * side}
+      y0={y - 3}
+      y180={y + 3}
+      text-anchor="middle"
+    >
       {signal}
     </UprightText>
   {/if}
@@ -141,14 +153,14 @@
 {#if device.label}
   <UprightText
     class="label"
-    x0={0}
-    y0={-halfHeight - 5}
-    x90={-side + LABEL_SHIFT}
-    y90={labelReach}
-    x180={0}
-    y180={halfHeight + 5}
-    x270={-side - LABEL_SHIFT}
-    y270={-labelReach}
+    x0={-5 * side}
+    y0={top - 10}
+    x90={-5 * side + LABEL_SHIFT}
+    y90={middle + labelReach}
+    x180={-5 * side}
+    y180={bottom + 10}
+    x270={-5 * side - LABEL_SHIFT}
+    y270={middle - labelReach}
     text-anchor="middle"
     dominant-baseline="text-bottom"
   >
@@ -158,14 +170,14 @@
 {#if device.part}
   <UprightText
     class="part"
-    x0={0}
-    y0={halfHeight}
-    x90={-side + PART_SHIFT}
-    y90={-partReach}
-    x180={0}
-    y180={-halfHeight}
-    x270={-side - PART_SHIFT}
-    y270={partReach}
+    x0={-5 * side}
+    y0={bottom + 5}
+    x90={-5 * side + PART_SHIFT}
+    y90={middle - partReach}
+    x180={-5 * side}
+    y180={top - 5}
+    x270={-5 * side - PART_SHIFT}
+    y270={middle + partReach}
     text-anchor="middle"
     dominant-baseline="hanging"
   >
