@@ -1,21 +1,21 @@
-<!-- harnessery-symbol: source=github:harnessery/catalog commit=a2f6ae3f499a711d15d218af3c5d807d45f617f6 name=GroundStud hash=41653a10 -->
+<!-- harnessery-symbol: source=github:harnessery/catalog commit=586eaafdb26340d6e0b88c22e02a9e88c519654e name=GroundStud hash=2188ca12 -->
 <script lang="ts">
   import type { PortalFacing, SymbolDevice } from '@harnessery/sdk';
   import { textWidth } from '@harnessery/sdk';
 
-  // The label: 6px (`label`), its glyphs centered about 2.2 units above the
-  // baseline.
+  // The label: 6px (`label`), its glyphs centered about 2.2 above the baseline.
   const labelFontSize = 6;
   const labelCenterAboveBaseline = 2.2;
-  // The reference chip, sized as a pill's reference segment: 4.5px bold
-  // monospace (`reference`), 2.5px padding each side, 10px minimum length;
-  // 6px high, rounded.
+  // The reference chip, as a pill's reference segment: 4.5px bold monospace,
+  // 2.5px padding each side, 10px minimum length; 6px high.
   const referenceFontSize = 4.5;
   const referencePadding = 2.5;
   const minReferenceLength = 10;
   const chipHeight = 6;
-  // The space between the label and the chip.
   const chipGap = 1.5;
+  const studSize = 4;
+  const studHalfWidth = studSize * (Math.sqrt(3) / 2);
+  const studHalfSide = studSize * 0.5;
 
   let {
     device,
@@ -26,31 +26,22 @@
   }: {
     device: SymbolDevice;
     portalPin?: string;
-    // The peer pin's intrinsic direction (which way its wire leaves the pin),
-    // used only when this cap is glued onto that pin. A fixed glyph: a free
-    // cap keeps the canonical flare-down pose instead of chasing the wire.
-    // The label stays above the stud (above the flare when it points up).
-    // Absent (headless renders) → default pose: flare down.
+    // The peer pin's intrinsic direction, used only when glued: a free cap
+    // keeps the flare down rather than chase its wire. Absent → down.
     side?: PortalFacing;
     // Whether the cap is glued onto the visible peer pin (no wire waypoints).
     glued?: boolean;
-    // Where the ground point is drawn ("2·D1"): a tinted chip after the
-    // label. Absent → the label alone.
+    // Where the ground point is drawn ("2·D1"): a tinted chip after the label.
     portalReference?: string;
   } = $props();
 
   const SIDE_ANGLE = { right: 0, down: 90, left: 180, up: 270 } as const;
 
   const pinId = $derived(portalPin ?? '1');
-  // GroundStud portal: a stud bolt over the traditional ground symbol
-  // (vertical stem with three horizontal thick bars), following the Ground
-  // device and Ground portal symbols. Shows "<label>:<pin>".
   const label = $derived(`${device.label ?? '?'}:${portalPin ?? '?'}`);
 
-  // The flare's rotation: rotate(0) = flare down (the canonical pose, used
-  // whenever the cap is free), 180 = up, -90 = right, 90 = left — the bars
-  // point along the glued peer pin's intrinsic direction, away from the wire
-  // leaving it. No side (headless render) → the canonical pose.
+  // The flare's rotation: 0 = down, 180 = up, -90 = right, 90 = left; a glued
+  // cap's bars point away from the wire leaving the peer pin.
   const angle = $derived.by(() => {
     if (!glued) {
       return 0;
@@ -64,9 +55,9 @@
   const labelY = $derived(angle === 180 ? -17 : -8);
   const labelCenterY = $derived(labelY - labelCenterAboveBaseline);
 
-  // With a reference, the label line (label, then the chip) is centered over
-  // the stud. The label is end-anchored against the chip, so a label in a
-  // fallback font only shifts the line, never overlaps the chip.
+  // With a reference, the line (label, then chip) is centered over the stud.
+  // The label is end-anchored against the chip, so a fallback font only
+  // shifts the line, never overlaps the chip.
   const chipWidth = $derived(
     portalReference
       ? Math.max(
@@ -79,9 +70,8 @@
   const lineWidth = $derived(textWidth(label, labelFontSize) + chipGap + chipWidth);
   const chipX = $derived(lineWidth / 2 - chipWidth);
 
-  // The footprint with a reference, in drawing coordinates: the stud and
-  // flare in their pose (the flare reaches 14 units from the stud, 6 either
-  // side of it) and the label line.
+  // The footprint with a reference: the stud and flare in their pose (the
+  // flare reaches 14 from the stud, 6 either side) and the label line.
   const referenceFootprint = $derived.by(() => {
     const flare =
       angle === 0
@@ -99,39 +89,7 @@
   });
 </script>
 
-{#snippet studTerminal({
-  x = 0,
-  y = 0,
-  size = 6,
-  pinId,
-  dir,
-}: {
-  x?: number;
-  y?: number;
-  size?: number;
-  pinId?: string | number;
-  dir?: 'right' | 'left' | 'up' | 'down';
-})}
-  {@const sx = Number(x)}
-  {@const sy = Number(y)}
-  {@const hr = size * (Math.sqrt(3) / 2)}
-  {@const vr = size * 0.5}
-  <circle
-    cx={sx}
-    cy={sy}
-    r={size}
-    class="opaque selection"
-    data-pin-id={pinId}
-    data-pin-dir={dir}
-  />
-  <polygon
-    points={`${sx},${sy - size} ${sx + hr},${sy - vr} ${sx + hr},${sy + vr} ${sx},${sy + size} ${sx - hr},${sy + vr} ${sx - hr},${sy - vr}`}
-  />
-  <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
-{/snippet}
-
 {#if portalReference}
-  <!-- Footprint for selections: stud, flare and the label line -->
   <rect
     x={referenceFootprint.x}
     y={referenceFootprint.y}
@@ -141,12 +99,9 @@
   />
 {/if}
 
-<!-- The ground flare (stem + three thick bars) in its canonical down pose,
-     rotated so the bars point away from the wire. The stud at the origin is
-     the pin; the label stays above it. -->
+<!-- The ground flare, drawn down and rotated into its pose. -->
 <g transform="rotate({angle})">
   {#if !portalReference}
-    <!-- Footprint for selections: stud + flare -->
     <rect x={-5.2} y={-4} width={10.4} height={18} class="area" />
   {/if}
   <path d="M0,4 V8" class="thick selection" />
@@ -155,12 +110,16 @@
   <line x1={-2} y1={14} x2={2} y2={14} class="thick selection" />
 </g>
 
-<!-- Stud bolt at the origin — the pin, the wire attachment point -->
-{@render studTerminal({ x: 0, y: 0, size: 4, pinId })}
+<!-- The stud bolt: the pin, where the wire attaches. -->
+<circle cx={0} cy={0} r={studSize} class="opaque selection" data-pin-id={pinId} />
+<polygon
+  points={`0,${-studSize} ${studHalfWidth},${-studHalfSide} ${studHalfWidth},${studHalfSide} 0,${studSize} ${-studHalfWidth},${studHalfSide} ${-studHalfWidth},${-studHalfSide}`}
+/>
+<circle cx={0} cy={0} r={studSize * 0.5} class="solid" />
 
-<!-- Label above the stud, then the reference chip: `data-portal-reference`
-     tells the editor this symbol draws the reference (and makes it followable
-     in View). The tint follows the wire's color (`data-connected-pin-id`). -->
+<!-- The label, then the chip: `data-portal-reference` marks the reference
+     this symbol draws (followable in View); the tint follows the wire's
+     color (`data-connected-pin-id`). -->
 {#if portalReference}
   <text class="label" x={chipX - chipGap} y={labelY} text-anchor="end" dominant-baseline="auto">
     {label}

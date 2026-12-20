@@ -1,14 +1,24 @@
-<!-- harnessery-symbol: source=github:harnessery/catalog commit=fdb2ced267920d658abb2bbe0cd19332278f40f2 name=Starter hash=da1a1a98 -->
+<!-- harnessery-symbol: source=github:harnessery/catalog commit=586eaafdb26340d6e0b88c22e02a9e88c519654e name=Starter hash=fbf62eb8 -->
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { UprightText } from '@harnessery/sdk';
+  import { UprightText, textWidth } from '@harnessery/sdk';
 
-  let { device }: { device: SymbolDevice } = $props();
+  let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
 
-  // The motor: a circle with "M". Its stud is on the left edge, toward the
-  // starter contactor; the case ground, a hide group, is at the bottom.
+  // Stud on the left (the right, mirrored), toward the starter contactor; the
+  // case ground (a hide group) at the bottom. Text is placed at the flipped x,
+  // not flipped itself.
+  const side = $derived(mirror ? -1 : 1);
   const radius = 20;
   const hasGround = $derived(Object.hasOwn(device.pins, 'GND'));
+  const groundWidth = textWidth('GND', 5);
+
+  // Label and part above the circle, or below it when the stud's wire leaves up.
+  const above = { label: -radius - 3, part: -radius - 10 };
+  const below = { label: radius + 7, part: radius + 14 };
+  // At 90° the stud's wire leaves up (down, mirrored); at 270° the other way.
+  const at90 = $derived(mirror ? above : below);
+  const at270 = $derived(mirror ? below : above);
 </script>
 
 {#snippet studTerminal({
@@ -42,11 +52,25 @@
   <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
 {/snippet}
 
-<!-- Footprint (hit target + geometry box): the circle, padded past the stud
-     (r=4 at x=-20). -->
-<rect x={-radius - 5} y={-radius - 1} width={2 * radius + 6} height={2 * radius + 2} class="area" />
+<g transform={mirror ? 'scale(-1, 1)' : undefined}>
+  <!-- Footprint: the circle, padded past the stud (r=4 at x=-20). -->
+  <rect
+    x={-radius - 5}
+    y={-radius - 1}
+    width={2 * radius + 6}
+    height={2 * radius + 2}
+    class="area"
+  />
 
-<circle cx="0" cy="0" r={radius} class="opaque selection" />
+  <circle cx="0" cy="0" r={radius} class="opaque selection" />
+
+  {@render studTerminal({ x: -radius, y: 0, size: 4, pinId: 'STUD', dir: 'left' })}
+
+  {#if hasGround}
+    <circle cx="0" cy={radius} r="1" class="opaque" data-pin-id="GND" data-pin-dir="down" />
+  {/if}
+</g>
+
 <UprightText
   class="biglabel"
   x0={0}
@@ -63,32 +87,37 @@
   M
 </UprightText>
 
-{@render studTerminal({ x: -radius, y: 0, size: 4, pinId: 'STUD', dir: 'left' })}
-
+<!-- "GND" beside its wire; above it when the wire leaves sideways. -->
 {#if hasGround}
-  <circle cx="0" cy={radius} r="1" class="opaque" data-pin-id="GND" data-pin-dir="down" />
   <UprightText
     class="pin"
-    x0={3}
-    x180={3}
+    x0={side * 3}
     y0={radius + 5}
+    x90={-3.5}
+    y90={radius + 2 + (mirror ? 0 : groundWidth)}
+    x180={side * 3}
     y180={radius + 5}
-    text-anchor="start"
+    x270={3.5}
+    y270={radius + 2 + (mirror ? groundWidth : 0)}
+    text-anchor={mirror ? 'end' : 'start'}
     dominant-baseline="central"
   >
     GND
   </UprightText>
 {/if}
 
-<!-- The label on the side with no terminal: above the circle, below it when
-     upside down; beside it, along the circle, when it lies. -->
+<!-- Label on the side with no terminal. -->
 {#if device.label}
   <UprightText
     class="label"
     x0={0}
-    y0={-radius - 3}
+    y0={above.label}
+    x90={at90.label}
+    y90={0}
     x180={0}
     y180={-radius - 7}
+    x270={-at270.label}
+    y270={0}
     text-anchor="middle"
   >
     {device.label}
@@ -98,9 +127,13 @@
   <UprightText
     class="part"
     x0={0}
-    y0={-radius - 10}
+    y0={above.part}
+    x90={at90.part}
+    y90={0}
     x180={0}
     y180={-radius - 14}
+    x270={-at270.part}
+    y270={0}
     text-anchor="middle"
   >
     {device.part}

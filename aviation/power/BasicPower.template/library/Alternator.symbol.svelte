@@ -1,17 +1,46 @@
-<!-- harnessery-symbol: source=github:harnessery/catalog commit=c3c85c89f3e120724cee82aa5f9b12f7c151a0ee name=Alternator hash=ab2efe83 -->
+<!-- harnessery-symbol: source=github:harnessery/catalog commit=586eaafdb26340d6e0b88c22e02a9e88c519654e name=Alternator hash=4c83cf9b -->
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
-  import { UprightText } from '@harnessery/sdk';
+  import { UprightText, textWidth } from '@harnessery/sdk';
 
-  let { device }: { device: SymbolDevice } = $props();
+  let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
 
-  // The machine: a circle with "ALT" and a sine wave. B+ is a stud on the
-  // right edge, the field terminal on the left edge (toward a regulator
-  // beside it) and the case ground at the bottom. The ground is a hide
-  // group: hidden, the alternator grounds through its case and mount, and
-  // its terminal is not drawn.
+  // B+ stud right, field left (toward a regulator beside it), case ground at
+  // the bottom: a hide group, hidden when grounded through case and mount.
   const radius = 20;
   const hasGround = $derived(Object.hasOwn(device.pins, 'GND'));
+
+  // Mirrored, the drawing flips left to right; text is placed at the flipped
+  // x with the opposite anchor, never flipped itself.
+  const side = $derived(mirror ? -1 : 1);
+  const swapped = (anchor: 'start' | 'end') =>
+    mirror ? (anchor === 'start' ? 'end' : 'start') : anchor;
+
+  const LINE = 7;
+
+  // Label, then part, outward on the side with no terminal: above the body at
+  // 0°, below at 180°, right of it at 90° and left at 270° (mirrored too).
+  // Lying, the two lines stack centred on the body, baselines a line apart.
+  const lines = $derived.by(() => {
+    const present = [
+      { text: device.label, kind: 'label' },
+      { text: device.part, kind: 'part' },
+    ].filter((line): line is { text: string; kind: string } => Boolean(line.text));
+    return present.map((line, index) => {
+      const halfWidth = textWidth(line.text, 6) / 2;
+      const baseline = 2 + (index - (present.length - 1) / 2) * LINE;
+      const across = radius + 3 + halfWidth;
+      return {
+        ...line,
+        y0: -radius - 3 - index * LINE,
+        y180: -radius - 7 - index * LINE,
+        x90: baseline,
+        y90: -across,
+        x270: -baseline,
+        y270: -across,
+      };
+    });
+  });
 </script>
 
 {#snippet studTerminal({
@@ -45,11 +74,25 @@
   <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
 {/snippet}
 
-<!-- Footprint (hit target + geometry box): the circle, padded past the B+
-     stud (r=4 at x=20). -->
-<rect x={-radius - 1} y={-radius - 1} width={2 * radius + 6} height={2 * radius + 2} class="area" />
+<g transform={mirror ? 'scale(-1, 1)' : undefined}>
+  <!-- Footprint: the circle, padded past the B+ stud (r=4 at x=20). -->
+  <rect
+    x={-radius - 1}
+    y={-radius - 1}
+    width={2 * radius + 6}
+    height={2 * radius + 2}
+    class="area"
+  />
 
-<circle cx="0" cy="0" r={radius} class="opaque selection" />
+  <circle cx="0" cy="0" r={radius} class="opaque selection" />
+
+  {@render studTerminal({ x: radius, y: 0, size: 4, pinId: 'B+', dir: 'right' })}
+  <circle cx={-radius} cy="0" r="1" class="opaque" data-pin-id="FLD" data-pin-dir="left" />
+  {#if hasGround}
+    <circle cx="0" cy={radius} r="1" class="opaque" data-pin-id="GND" data-pin-dir="down" />
+  {/if}
+</g>
+
 <UprightText
   class="biglabel"
   x0={0}
@@ -65,8 +108,7 @@
 >
   ALT
 </UprightText>
-<!-- The sine wave under "ALT", kept level with it: one copy per rotation,
-     each turned back. -->
+<!-- Sine wave under "ALT": one copy per rotation, to stay level with it. -->
 {#each [0, 90, 180, 270] as rotation (rotation)}
   <path
     d="M-7,8 c2.5,-4 4.5,-4 7,0 s4.5,4 7,0"
@@ -75,52 +117,53 @@
   />
 {/each}
 
-<!-- B+ output stud (right) -->
-{@render studTerminal({ x: radius, y: 0, size: 4, pinId: 'B+', dir: 'right' })}
-<UprightText class="pin" x0={26} x180={26} y0={-6} y180={-6} text-anchor="start">B+</UprightText>
-
-<!-- Field terminal (left) and case ground (bottom, when given), on the
-     circle's edge. -->
-<circle cx={-radius} cy="0" r="1" class="opaque" data-pin-id="FLD" data-pin-dir="left" />
-<UprightText class="pin" x0={-22} x180={-22} y0={-4} y180={-4} text-anchor="end">FLD</UprightText>
+<UprightText
+  class="pin"
+  x0={side * 26}
+  x180={side * 26}
+  y0={-6}
+  y180={-6}
+  text-anchor={swapped('start')}
+>
+  B+
+</UprightText>
+<UprightText
+  class="pin"
+  x0={side * -22}
+  x180={side * -22}
+  y0={-4}
+  y180={-4}
+  text-anchor={swapped('end')}
+>
+  FLD
+</UprightText>
 {#if hasGround}
-  <circle cx="0" cy={radius} r="1" class="opaque" data-pin-id="GND" data-pin-dir="down" />
   <UprightText
     class="pin"
-    x0={3}
-    x180={3}
+    x0={side * 3}
+    x180={side * 3}
     y0={radius + 5}
     y180={radius + 5}
-    text-anchor="start"
+    text-anchor={swapped('start')}
     dominant-baseline="central"
   >
     GND
   </UprightText>
 {/if}
 
-<!-- The label on the side that has no terminal: above the circle, below it
-     when upside down; beside it, along the circle, when it lies. -->
-{#if device.label}
+{#each lines as line (line.kind)}
   <UprightText
-    class="label"
+    class={line.kind}
     x0={0}
-    y0={-radius - 3}
+    y0={line.y0}
+    x90={line.x90}
+    y90={line.y90}
     x180={0}
-    y180={-radius - 7}
+    y180={line.y180}
+    x270={line.x270}
+    y270={line.y270}
     text-anchor="middle"
   >
-    {device.label}
+    {line.text}
   </UprightText>
-{/if}
-{#if device.part}
-  <UprightText
-    class="part"
-    x0={0}
-    y0={-radius - 10}
-    x180={0}
-    y180={-radius - 14}
-    text-anchor="middle"
-  >
-    {device.part}
-  </UprightText>
-{/if}
+{/each}

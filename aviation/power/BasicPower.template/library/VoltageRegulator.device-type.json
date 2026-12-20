@@ -5,10 +5,10 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "VoltageRegulator",
-    "sourceHash": "c6a43c13"
+    "sourceHash": "432c5831"
   },
   "connectors": {},
   "description": "Voltage regulator, generic, for an externally regulated alternator: field supply in, field out, a low-voltage warning lamp output, and ground",

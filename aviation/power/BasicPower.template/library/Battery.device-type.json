@@ -5,10 +5,10 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "Battery",
-    "sourceHash": "d7f46e10"
+    "sourceHash": "0e694600"
   },
   "connectors": {},
   "description": "Battery, generic: positive and negative terminals",
@@ -16,12 +16,14 @@
     "POS": {
       "signal": "BAT+",
       "portal": "Stud",
-      "termination": "terminal post"
+      "termination": "terminal post",
+      "hideable": false
     },
     "NEG": {
       "signal": "GND",
       "portal": "Ground",
-      "termination": "terminal post"
+      "termination": "terminal post",
+      "hideable": false
     }
   },
   "symbol": "Battery",

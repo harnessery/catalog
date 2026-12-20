@@ -5,7 +5,7 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "d85b34013fbb94f6033216a31b01e9e52ce33fa3"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "ForestGround",
     "templateParameters": {
@@ -13,7 +13,7 @@
       "rows": 1,
       "stud": true
     },
-    "sourceHash": "25e48afe"
+    "sourceHash": "0bbde57f"
   },
   "attributeGroups": {
     "tabs": {
@@ -56,87 +56,104 @@
     "1": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "2": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "3": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "4": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "5": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "6": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "7": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "8": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "9": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "10": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "11": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "12": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "13": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "14": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "15": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "16": {
       "portal": "Ground",
       "termination": "0.250\" faston tab",
-      "attrGroup": "tabs"
+      "attrGroup": "tabs",
+      "hideable": false
     },
     "17": {
       "signal": "GND STUD",
       "portal": "GroundStud",
-      "termination": "M6 stud"
+      "termination": "M6 stud",
+      "hideable": false
     }
   },
   "symbol": "ForestGround",

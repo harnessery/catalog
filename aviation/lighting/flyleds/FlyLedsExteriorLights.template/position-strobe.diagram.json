@@ -16,7 +16,7 @@
       "type": "device",
       "device": "fpos0001",
       "x": 200,
-      "y": 55,
+      "y": 50,
       "rotation": 90,
       "scale": 1
     },
@@ -24,7 +24,7 @@
       "type": "device",
       "device": "fstr0001",
       "x": 200,
-      "y": 95,
+      "y": 90,
       "rotation": 90,
       "scale": 1
     },
@@ -32,7 +32,7 @@
       "type": "device",
       "device": "gctl0001",
       "x": 460,
-      "y": 316,
+      "y": 300,
       "rotation": 0,
       "scale": 1
     },
@@ -40,7 +40,7 @@
       "type": "device",
       "device": "lwng0001",
       "x": 300,
-      "y": 175,
+      "y": 170,
       "rotation": 0,
       "scale": 1,
       "pinOrder": ["2", "4", "3", "1"]
@@ -49,7 +49,7 @@
       "type": "device",
       "device": "rwng0001",
       "x": 200,
-      "y": 215,
+      "y": 210,
       "rotation": 0,
       "scale": 1,
       "pinOrder": ["2", "4", "3", "1"]
@@ -58,7 +58,7 @@
       "type": "device",
       "device": "swps0001",
       "x": 300,
-      "y": 55,
+      "y": 50,
       "rotation": 0,
       "scale": 1
     },
@@ -66,7 +66,7 @@
       "type": "device",
       "device": "swst0001",
       "x": 300,
-      "y": 95,
+      "y": 90,
       "rotation": 0,
       "scale": 1
     },
@@ -74,7 +74,7 @@
       "type": "device",
       "device": "tail0001",
       "x": 100,
-      "y": 245,
+      "y": 240,
       "rotation": 0,
       "scale": 1,
       "pinOrder": ["1", "2"]
@@ -164,7 +164,7 @@
       "connection": "clw00004",
       "waypoints": [
         {
-          "x": 420,
+          "x": 414,
           "y": 190
         }
       ]
@@ -185,7 +185,7 @@
       "connection": "clw00008",
       "waypoints": [
         {
-          "x": 360,
+          "x": 366,
           "y": 190
         }
       ]
@@ -206,7 +206,7 @@
       "connection": "crw00004",
       "waypoints": [
         {
-          "x": 420,
+          "x": 414,
           "y": 230
         }
       ]
@@ -227,7 +227,7 @@
       "connection": "crw00008",
       "waypoints": [
         {
-          "x": 260,
+          "x": 266,
           "y": 230
         }
       ]
@@ -244,7 +244,7 @@
       "connection": "ctl00003",
       "waypoints": [
         {
-          "x": 420,
+          "x": 414,
           "y": 260
         }
       ]
@@ -303,7 +303,7 @@
       "waypoints": [
         {
           "x": 460,
-          "y": 60
+          "y": 50
         },
         {
           "x": 460,
@@ -320,7 +320,7 @@
       "waypoints": [
         {
           "x": 450,
-          "y": 100
+          "y": 90
         },
         {
           "x": 450,

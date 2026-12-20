@@ -1,24 +1,21 @@
-<!-- harnessery-symbol: source=github:harnessery/catalog commit=a2f6ae3f499a711d15d218af3c5d807d45f617f6 name=Ground hash=8b3f0235 -->
+<!-- harnessery-symbol: source=github:harnessery/catalog commit=586eaafdb26340d6e0b88c22e02a9e88c519654e name=Ground hash=785ba786 -->
 <script lang="ts">
   import type { PortalFacing, SymbolDevice } from '@harnessery/sdk';
   import { UprightText, textWidth } from '@harnessery/sdk';
 
-  // The pin text: 5px sans-serif (`pin`).
   const fontSize = 5;
-  // The reference chip, sized as a pill's reference segment: 4.5px bold
-  // monospace (`reference`), 2.5px padding each side, 10px minimum length;
-  // 6px high, rounded.
+  // The reference chip, as a pill's reference segment: 4.5px bold monospace,
+  // 2.5px padding each side, 10px minimum length; 6px high.
   const referenceFontSize = 4.5;
   const referencePadding = 2.5;
   const minReferenceLength = 10;
   const chipHeight = 6;
-  // The chip's distance from the glyph, beside a sideways glyph.
+  // The chip's distance from a sideways glyph.
   const chipGap = 1.5;
   // The glyph's length from the pin to the last bar, and its half width.
   const glyphLength = 7.5;
   const glyphHalfWidth = 3;
-  // The chip's distance past the last bar, to its center (or near end,
-  // beside a sideways glyph).
+  // From the last bar to the chip's center (below or above the glyph).
   const chipOffset = 5.5;
 
   let {
@@ -30,29 +27,23 @@
   }: {
     device: SymbolDevice;
     portalPin?: string;
-    // The peer pin's intrinsic direction (which way its wire leaves the pin),
-    // used only when this cap is glued onto that pin. A fixed glyph: when the
-    // cap is free (the wire has its own stub) the flare stays down in the
-    // canonical pose, so it never flips upside down chasing a wire that
-    // approaches from below. Absent (headless renders) → default pose.
+    // The peer pin's intrinsic direction, used only when glued: a free cap
+    // keeps the flare down rather than flip chasing its wire. Absent → down.
     side?: PortalFacing;
     // Whether the cap is glued onto the visible peer pin (no wire waypoints).
     glued?: boolean;
     // Where the ground point is drawn ("2·D1"): a tinted chip past the bars.
-    // Absent → no chip.
     portalReference?: string;
   } = $props();
 
   const SIDE_ANGLE = { right: 0, down: 90, left: 180, up: 270 } as const;
 
   const pinId = $derived(portalPin ?? '1');
-  // No name: the glyph says ground. The pin number tells the tabs of a ground
-  // block apart; a single-pin ground has nothing to tell apart.
+  // No name: the glyph says ground. The pin number tells a ground block's
+  // tabs apart; a single-pin ground needs none.
   const showPin = $derived(Object.keys(device.pins).length > 1);
 
-  // The way the bars point: down (the canonical pose, used whenever the cap
-  // is free), or along the glued peer pin's intrinsic direction, away from
-  // the wire leaving it. No side (headless render) → the canonical pose.
+  // The way the bars point: away from the wire leaving a glued peer pin.
   const barsSide = $derived(glued ? (facing ?? 'down') : 'down');
 
   // The glyph's rotation: rotate(0) = flare down, 180 = up, -90 = right,
@@ -73,9 +64,8 @@
   );
   const pinWidth = $derived(showPin ? textWidth(pinId, fontSize) : 0);
 
-  // The text, upright whatever the pose: the chip past the bars, on the side
-  // they point to; the pin beside the bars, clear of the wire (a free cap's
-  // wire comes in from above, and may turn just above the cap).
+  // The chip past the bars; the pin beside them, clear of the wire (a free
+  // cap's wire comes in from above and may turn just above it).
   const layout = $derived.by(() => {
     const far = glyphLength + chipOffset;
     // The chip's left end and center.
@@ -101,7 +91,7 @@
     return { chip, pin, pinLeft };
   });
 
-  // Footprint for selections: the glyph in its pose, the chip and the pin.
+  // Footprint: the glyph in its pose, the chip and the pin.
   const footprint = $derived.by(() => {
     const vertical = barsSide === 'down' || barsSide === 'up';
     const sign = barsSide === 'down' || barsSide === 'right' ? 1 : -1;
@@ -153,11 +143,8 @@
   class="area"
 />
 
-<!-- Traditional ground symbol: pin at the origin, vertical stem down to three
-     horizontal thick bars. The stem is a black lead; the wire's own color starts
-     at the pin. The flare stays down whenever the cap is free; a glued cap
-     rotates the glyph so the flare points along the peer pin's intrinsic
-     direction, away from the wire. The pin stays at the origin. -->
+<!-- Ground symbol: a black stem from the pin to three bars; the wire's own
+     color starts at the pin. -->
 <g transform="rotate({angle})">
   <path d="M0,0 V4.5" class="selection" />
   <line x1={-3} y1={4.5} x2={3} y2={4.5} class="selection" />
@@ -166,12 +153,10 @@
 </g>
 <circle cx="0" cy="0" r="1" class="transparent" data-pin-id={pinId} />
 
-<!-- Portals always render unrotated, so both poses of the upright text share
-     their coordinates. -->
+<!-- Portals render unrotated, so both upright-text poses share coordinates. -->
 {#if portalReference}
-  <!-- The reference chip: `data-portal-reference` tells the editor this
-       symbol draws the reference (and makes it followable in View). The tint
-       follows the wire's color (`data-connected-pin-id`). -->
+  <!-- `data-portal-reference`: this symbol draws the reference (followable in
+       View). The tint follows the wire's color (`data-connected-pin-id`). -->
   <g data-portal-reference={portalReference}>
     <rect
       x={layout.chip.left}
@@ -195,7 +180,6 @@
 {/if}
 
 {#if showPin}
-  <!-- The pin (the tab number) -->
   <UprightText
     class="pin"
     x0={layout.pin.x}

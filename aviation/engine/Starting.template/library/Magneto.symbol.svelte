@@ -1,20 +1,39 @@
-<!-- harnessery-symbol: source=github:harnessery/catalog commit=fdb2ced267920d658abb2bbe0cd19332278f40f2 name=Magneto hash=7178abde -->
+<!-- harnessery-symbol: source=github:harnessery/catalog commit=586eaafdb26340d6e0b88c22e02a9e88c519654e name=Magneto hash=0dccef73 -->
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
   import { UprightText } from '@harnessery/sdk';
 
-  let { device }: { device: SymbolDevice } = $props();
+  let { device, mirror = false }: { device: SymbolDevice; mirror?: boolean } = $props();
 
-  // The magneto: a circle with "MAG" over a spark gap. The P-lead terminal is
-  // on the left edge, toward the key switch; the case grounds through the
-  // engine and has no terminal.
+  // P-lead on the left (the right, mirrored), toward the key switch; the case
+  // grounds through the engine and has no terminal. Text is placed at the
+  // flipped x, not flipped itself.
+  const side = $derived(mirror ? -1 : 1);
   const radius = 20;
+
+  // Label and part above the circle, or below it when the P-lead leaves up.
+  const above = { label: -radius - 3, part: -radius - 10 };
+  const below = { label: radius + 7, part: radius + 14 };
+  // At 90° the P-lead leaves up (down, mirrored); at 270° the other way.
+  const at90 = $derived(mirror ? above : below);
+  const at270 = $derived(mirror ? below : above);
 </script>
 
-<!-- Footprint (hit target + geometry box): the circle and its terminal. -->
-<rect x={-radius - 1} y={-radius - 1} width={2 * radius + 2} height={2 * radius + 2} class="area" />
+<g transform={mirror ? 'scale(-1, 1)' : undefined}>
+  <!-- Footprint: the circle and its terminal. -->
+  <rect
+    x={-radius - 1}
+    y={-radius - 1}
+    width={2 * radius + 2}
+    height={2 * radius + 2}
+    class="area"
+  />
 
-<circle cx="0" cy="0" r={radius} class="opaque selection" />
+  <circle cx="0" cy="0" r={radius} class="opaque selection" />
+
+  <circle cx={-radius} cy="0" r="1" class="opaque" data-pin-id="P" data-pin-dir="left" />
+</g>
+
 <UprightText
   class="biglabel"
   x0={0}
@@ -30,8 +49,7 @@
 >
   MAG
 </UprightText>
-<!-- The spark gap under "MAG": two electrodes and a spark between them, kept
-     level with the text, one copy per rotation. -->
+<!-- Spark gap under "MAG": one copy per rotation, to stay level with it. -->
 {#each [0, 90, 180, 270] as rotation (rotation)}
   <g class="rot{rotation}" transform="rotate({(360 - rotation) % 360})">
     <path d="M-8,9 h4 M4,9 h4" />
@@ -39,18 +57,33 @@
   </g>
 {/each}
 
-<circle cx={-radius} cy="0" r="1" class="opaque" data-pin-id="P" data-pin-dir="left" />
-<UprightText class="pin" x0={-22} x180={-22} y0={-4} y180={-4} text-anchor="end">P</UprightText>
+<!-- "P" above the lead, beside it when the lead leaves up or down. -->
+<UprightText
+  class="pin"
+  x0={side * -22}
+  y0={-4}
+  x90={mirror ? radius + 5 : -radius - 2}
+  y90={side * 2}
+  x180={side * -22}
+  y180={-4}
+  x270={mirror ? radius + 2 : -radius - 5}
+  y270={-side * 2}
+  text-anchor={mirror ? 'start' : 'end'}
+>
+  P
+</UprightText>
 
-<!-- The label above the circle, below it when upside down; beside it when it
-     lies. -->
 {#if device.label}
   <UprightText
     class="label"
     x0={0}
-    y0={-radius - 3}
+    y0={above.label}
+    x90={at90.label}
+    y90={0}
     x180={0}
     y180={-radius - 7}
+    x270={-at270.label}
+    y270={0}
     text-anchor="middle"
   >
     {device.label}
@@ -60,9 +93,13 @@
   <UprightText
     class="part"
     x0={0}
-    y0={-radius - 10}
+    y0={above.part}
+    x90={at90.part}
+    y90={0}
     x180={0}
     y180={-radius - 14}
+    x270={-at270.part}
+    y270={0}
     text-anchor="middle"
   >
     {device.part}

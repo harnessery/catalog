@@ -5,10 +5,10 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "c3c85c89f3e120724cee82aa5f9b12f7c151a0ee"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "Shunt",
-    "sourceHash": "aa604d78"
+    "sourceHash": "2f554502"
   },
   "connectors": {},
   "datasheets": ["https://static.garmin.com/pumac/190-01115-01_ba.pdf"],
@@ -18,20 +18,24 @@
     "STUD1": {
       "signal": "STUD 1",
       "portal": "Stud",
-      "termination": "stud"
+      "termination": "stud",
+      "hideable": false
     },
     "STUD2": {
       "signal": "STUD 2",
       "portal": "Stud",
-      "termination": "stud"
+      "termination": "stud",
+      "hideable": false
     },
     "SHUNT1": {
       "signal": "SHUNT1",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     },
     "SHUNT2": {
       "signal": "SHUNT2",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     }
   },
   "symbol": "Shunt",

@@ -6,15 +6,15 @@
       "type": "device",
       "device": "gcon0001",
       "x": 370,
-      "y": 356,
+      "y": 150,
       "rotation": 0,
       "scale": 1
     },
     {
       "type": "device",
       "device": "gmag0001",
-      "x": 96,
-      "y": 356,
+      "x": 80,
+      "y": 280,
       "rotation": 0,
       "scale": 1
     },
@@ -45,15 +45,15 @@
     {
       "type": "device",
       "device": "pbat0001",
-      "x": 100,
-      "y": 92,
+      "x": 20,
+      "y": 90,
       "rotation": 90,
       "scale": 1
     },
     {
       "type": "device",
       "device": "pstr0001",
-      "x": 40,
+      "x": 20,
       "y": 200,
       "rotation": 90,
       "scale": 1
@@ -70,7 +70,7 @@
       "type": "device",
       "device": "strt0001",
       "x": 420,
-      "y": 92,
+      "y": 90,
       "rotation": 0,
       "scale": 1,
       "hiddenPins": ["GND"]
@@ -82,7 +82,7 @@
       "connection": "wmgd0001",
       "waypoints": [
         {
-          "x": 96,
+          "x": 80,
           "y": 210
         }
       ]
@@ -95,11 +95,11 @@
       "connection": "wprt0001",
       "waypoints": [
         {
-          "x": 260,
+          "x": 250,
           "y": 220
         },
         {
-          "x": 260,
+          "x": 250,
           "y": 290
         }
       ]
@@ -113,7 +113,7 @@
       "waypoints": [
         {
           "x": 370,
-          "y": 106
+          "y": 110
         }
       ]
     },
@@ -129,12 +129,12 @@
       "connection": "wssw0001",
       "waypoints": [
         {
-          "x": 224,
+          "x": 220,
           "y": 200
         },
         {
-          "x": 224,
-          "y": 106
+          "x": 220,
+          "y": 110
         }
       ]
     }

@@ -5,10 +5,10 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "CircuitBreaker",
-    "sourceHash": "f3011e70"
+    "sourceHash": "4a69312e"
   },
   "attributes": [
     {
@@ -23,11 +23,13 @@
   "pins": {
     "LINE": {
       "signal": "LINE",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     },
     "LOAD": {
       "signal": "LOAD",
-      "termination": "screw terminal"
+      "termination": "screw terminal",
+      "hideable": false
     }
   },
   "symbol": "CircuitBreaker",

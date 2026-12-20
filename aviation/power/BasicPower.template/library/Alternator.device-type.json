@@ -5,10 +5,10 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "c3c85c89f3e120724cee82aa5f9b12f7c151a0ee"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "Alternator",
-    "sourceHash": "fa98fb4b"
+    "sourceHash": "5b080d19"
   },
   "connectors": {},
   "description": "Alternator, generic, externally regulated: B+ output stud, field terminal and case ground; hide the ground (GND) when the alternator grounds through its case and mount",
@@ -16,11 +16,13 @@
     "B+": {
       "signal": "B+",
       "portal": "Stud",
-      "termination": "stud"
+      "termination": "stud",
+      "hideable": false
     },
     "FLD": {
       "signal": "FLD",
-      "termination": "faston tab"
+      "termination": "faston tab",
+      "hideable": false
     },
     "GND": {
       "signal": "GND",

@@ -5,10 +5,10 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "fdb2ced267920d658abb2bbe0cd19332278f40f2"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "Starter",
-    "sourceHash": "30f85e6e"
+    "sourceHash": "8600e41f"
   },
   "connectors": {},
   "description": "Starter motor, generic: a stud from the starter contactor and a case ground; hide the ground (GND) when the starter returns through its case and the engine",
@@ -16,7 +16,8 @@
     "STUD": {
       "signal": "START",
       "portal": "Stud",
-      "termination": "stud"
+      "termination": "stud",
+      "hideable": false
     },
     "GND": {
       "signal": "GND",

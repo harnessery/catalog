@@ -5,17 +5,18 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "fdb2ced267920d658abb2bbe0cd19332278f40f2"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "GroundReturn",
-    "sourceHash": "20b8ddbd"
+    "sourceHash": "f49565d0"
   },
   "connectors": {},
   "description": "Placeholder for a ground point not chosen yet; its notes say airframe or avionics ground. Replace it with a real pin: Connect to…",
   "pins": {
     "1": {
       "signal": "GND",
-      "portal": "GroundReturn"
+      "portal": "GroundReturn",
+      "hideable": false
     }
   },
   "placeholder": true,

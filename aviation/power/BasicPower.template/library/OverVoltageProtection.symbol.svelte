@@ -1,4 +1,4 @@
-<!-- harnessery-symbol: source=github:harnessery/catalog commit=a2f6ae3f499a711d15d218af3c5d807d45f617f6 name=OverVoltageProtection hash=d8627e42 -->
+<!-- harnessery-symbol: source=github:harnessery/catalog commit=586eaafdb26340d6e0b88c22e02a9e88c519654e name=OverVoltageProtection hash=6d36847c -->
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
   import { UprightText } from '@harnessery/sdk';
@@ -18,8 +18,7 @@
   height={2 * halfHeight}
   class="opaque selection"
 />
-<!-- Footprint (hit target + geometry box): the box, a unit past the pins on
-     its edges. -->
+<!-- Footprint: the box, a unit past its edge pins. -->
 <rect
   x={-halfWidth - 1}
   y={-halfHeight - 1}
@@ -28,8 +27,7 @@
   class="area"
 />
 
-<!-- The thyristor: anode up to IN, cathode down to GND, the gate off the
-     cathode. -->
+<!-- Thyristor: anode to IN, cathode to GND, gate off the cathode. -->
 <path d="M0,{-halfHeight} V-5 M0,3 V{halfHeight}" />
 <path d="M-5,-5 h10 l-5,8 Z" class="solid" />
 <path d="M-5,3 h10 M2,3 l5,5" />
@@ -53,8 +51,7 @@
 <circle cx="0" cy={-halfHeight} r="1" class="opaque" data-pin-id="IN" data-pin-dir="up" />
 <circle cx="0" cy={halfHeight} r="1" class="opaque" data-pin-id="GND" data-pin-dir="down" />
 
-<!-- The label beside the box, clear of the wires at the top and bottom:
-     right of it, left of it when upside down, above it when it lies. -->
+<!-- Labels beside the box, clear of the top and bottom wires. -->
 {#if device.label}
   <UprightText
     class="label"
