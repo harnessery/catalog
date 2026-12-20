@@ -5,7 +5,7 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "Switch",
     "templateParameters": {
@@ -14,7 +14,7 @@
       "momentary": false,
       "center": false
     },
-    "sourceHash": "68026aa3"
+    "sourceHash": "28df28e7"
   },
   "attributes": [
     {
@@ -69,10 +69,18 @@
   "connectors": {},
   "description": "Switch Double Pole Single Throw ON-OFF",
   "pins": {
-    "2": {},
-    "3": {},
-    "5": {},
-    "6": {}
+    "2": {
+      "hideable": false
+    },
+    "3": {
+      "hideable": false
+    },
+    "5": {
+      "hideable": false
+    },
+    "6": {
+      "hideable": false
+    }
   },
   "symbol": "Switch",
   "transfers": [

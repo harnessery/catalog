@@ -5,17 +5,18 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "09c72f2e01794454f7c6e4d2e949164e2301dca9"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "PowerFeed",
-    "sourceHash": "71d8e0cb"
+    "sourceHash": "f163c1aa"
   },
   "connectors": {},
   "description": "Placeholder for a protected feed from a bus, not chosen yet; its notes say the current to protect for. Replace it with a real pin: Connect to…",
   "pins": {
     "1": {
       "signal": "POWER",
-      "portal": "PowerFeed"
+      "portal": "PowerFeed",
+      "hideable": false
     }
   },
   "placeholder": true,

@@ -1,21 +1,19 @@
-<!-- harnessery-symbol: source=github:harnessery/catalog commit=a2f6ae3f499a711d15d218af3c5d807d45f617f6 name=Power hash=11d11157 -->
+<!-- harnessery-symbol: source=github:harnessery/catalog commit=586eaafdb26340d6e0b88c22e02a9e88c519654e name=Power hash=dfd7c0c6 -->
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
   import { UprightText, textWidth } from '@harnessery/sdk';
 
-  // The rating: 6px bold (`caption strong`).
+  // The rating: 6px regular (`caption`), as fuse blocks print theirs.
   const ratingFontSize = 6;
-  // The reference chip, sized as a pill's reference segment: 4.5px bold
-  // monospace (`reference`), 2.5px padding each side, 10px minimum length;
-  // 6px high, rounded.
+  // The reference chip, as a pill's reference segment: 4.5px bold monospace,
+  // 2.5px padding each side, 10px minimum length; 6px high.
   const referenceFontSize = 4.5;
   const referencePadding = 2.5;
   const minReferenceLength = 10;
   const chipHeight = 6;
   // The chip's center, six units above the arrow tip (y=-9).
   const chipY = -15;
-  // The rating's center, beside the arrowhead (y=-9 to -5), three units
-  // right of the stem.
+  // The rating's center, beside the arrowhead (y=-9 to -5), right of the stem.
   const stemTextY = -6;
   const stemTextX = 3;
 
@@ -26,24 +24,18 @@
   }: {
     device: SymbolDevice;
     portalPin?: string;
-    // Where the bus is drawn ("2·A3"): a tinted chip above the arrow. Absent →
-    // no chip.
+    // Where the bus is drawn ("2·A3"): a tinted chip above the arrow.
     portalReference?: string;
   } = $props();
 
   const pinId = $derived(portalPin ?? '?');
-  // Compact: no name and no pin, only the rating and the chip; the chip leads
-  // to where the bus or fuse block is drawn.
-
-  // The fuse rating of the fuse-block position this portal represents — the
-  // represented device's per-pin override (e.g. a FuseBlock output
-  // position). Shown bold beside the arrowhead when the pin carries one.
+  // No name or pin: only the rating and the chip. The rating is the pin's
+  // own (e.g. a FuseBlock output position's fuse).
   const rating = $derived.by(() => {
     const rating = device.pins[portalPin ?? '']?.attributes.rating;
     return typeof rating === 'string' ? rating : undefined;
   });
 
-  // The chip, centered on the arrow.
   const chipWidth = $derived(
     portalReference
       ? Math.max(
@@ -55,35 +47,26 @@
   );
   const chipX = $derived(-chipWidth / 2);
 
-  // Footprint for selections: the arrow (tip at y=-9, pin at the origin), the
-  // chip above it and the rating right of the stem.
+  // Footprint: the arrow (pin to tip at y=-9), the chip and the rating.
   const minX = $derived(Math.min(-4.5, chipX - 1));
   const maxX = $derived(
-    Math.max(
-      4.5,
-      -chipX + 1,
-      rating ? stemTextX + textWidth(rating, ratingFontSize, { weight: 'bold' }) + 1 : 0,
-    ),
+    Math.max(4.5, -chipX + 1, rating ? stemTextX + textWidth(rating, ratingFontSize) + 1 : 0),
   );
   const top = $derived(portalReference ? chipY - chipHeight / 2 - 1 : -10);
 </script>
 
 <rect x={minX} y={top} width={maxX - minX} height={-top} class="area" />
 
-<!-- Power symbol in its canonical pose: an arrow pointing up on a black lead
-     from the pin at the origin, where the wire's own color starts. The portal's
-     direction is passed to symbols as data, but the Power symbol ignores it —
-     the pose is fixed, so the arrow never "chases the wire" (no stuck-in-bucket
-     / boundary flicker). -->
+<!-- An arrow up on a black lead; the wire's own color starts at the pin. The
+     pose is fixed (`side` is ignored), so the arrow never flickers chasing
+     the wire. -->
 <path d="M-2.5,-5 L0,-9 L2.5,-5 M0,-9 V0" class="opaque selection" />
 <circle cx="0" cy="0" r="1" class="transparent" data-pin-id={portalPin} />
 
-<!-- Portals always render unrotated, so both poses of the upright text share
-     their coordinates. -->
+<!-- Portals render unrotated, so both upright-text poses share coordinates. -->
 {#if portalReference}
-  <!-- The reference chip: `data-portal-reference` tells the editor this
-       symbol draws the reference (and makes it followable in View). The tint
-       follows the wire's color (`data-connected-pin-id`). -->
+  <!-- `data-portal-reference`: this symbol draws the reference (followable in
+       View). The tint follows the wire's color (`data-connected-pin-id`). -->
   <g data-portal-reference={portalReference}>
     <rect
       x={chipX}
@@ -106,10 +89,9 @@
   </g>
 {/if}
 
-<!-- The rating (of the fuse position) beside the arrowhead. -->
 {#if rating}
   <UprightText
-    class="caption strong"
+    class="caption"
     x0={stemTextX}
     x180={stemTextX}
     y0={stemTextY}

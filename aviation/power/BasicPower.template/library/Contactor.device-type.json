@@ -5,27 +5,31 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "Contactor",
-    "sourceHash": "3efd3495"
+    "sourceHash": "1af39f7f"
   },
   "connectors": {},
   "description": "500A 12Vdc SPST-NO hermetically sealed contactor, M8 studs, dual coil with internal suppression",
   "pins": {
     "1": {
       "signal": "A1+",
-      "portal": "Stud"
+      "portal": "Stud",
+      "hideable": false
     },
     "2": {
       "signal": "A2-",
-      "portal": "Stud"
+      "portal": "Stud",
+      "hideable": false
     },
     "3": {
-      "signal": "COIL+"
+      "signal": "COIL+",
+      "hideable": false
     },
     "4": {
-      "signal": "COIL-"
+      "signal": "COIL-",
+      "hideable": false
     }
   },
   "symbol": "Contactor",

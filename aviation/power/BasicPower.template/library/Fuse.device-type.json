@@ -5,21 +5,23 @@
       "type": "github",
       "repository": "harnessery/catalog",
       "directory": "",
-      "commit": "a2f6ae3f499a711d15d218af3c5d807d45f617f6"
+      "commit": "586eaafdb26340d6e0b88c22e02a9e88c519654e"
     },
     "generatedFrom": "Fuse",
-    "sourceHash": "43072f54"
+    "sourceHash": "4f30952a"
   },
   "connectors": {},
   "description": "Inline fuse holder, generic",
   "pins": {
     "1": {
       "signal": "1",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     },
     "2": {
       "signal": "2",
-      "termination": "wire"
+      "termination": "wire",
+      "hideable": false
     }
   },
   "symbol": "Fuse",

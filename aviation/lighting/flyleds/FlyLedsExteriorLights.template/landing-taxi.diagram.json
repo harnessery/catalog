@@ -6,39 +6,39 @@
       "type": "device",
       "device": "fldg0001",
       "x": 200,
-      "y": 100,
+      "y": 150,
       "rotation": 90,
       "scale": 1
     },
     {
       "type": "device",
       "device": "ftxi0001",
-      "x": 200,
-      "y": 180,
+      "x": 360,
+      "y": 150,
       "rotation": 90,
       "scale": 1
     },
     {
       "type": "device",
       "device": "glld0001",
-      "x": 515,
-      "y": 86,
+      "x": 580,
+      "y": 100,
       "rotation": 0,
       "scale": 1
     },
     {
       "type": "device",
       "device": "grld0001",
-      "x": 515,
-      "y": 316,
+      "x": 580,
+      "y": 280,
       "rotation": 0,
       "scale": 1
     },
     {
       "type": "device",
       "device": "lldg0001",
-      "x": 560,
-      "y": 40,
+      "x": 630,
+      "y": 60,
       "rotation": 0,
       "scale": 1,
       "mirror": true,
@@ -47,18 +47,18 @@
     {
       "type": "device",
       "device": "rldg0001",
-      "x": 560,
-      "y": 260,
+      "x": 630,
+      "y": 240,
       "rotation": 0,
       "scale": 1,
       "mirror": true,
-      "pinOrder": ["1", "2", "3"]
+      "pinOrder": ["2", "1", "3"]
     },
     {
       "type": "device",
       "device": "sptx0001",
-      "x": 350,
-      "y": 185,
+      "x": 500,
+      "y": 150,
       "rotation": 0,
       "scale": 1
     },
@@ -66,15 +66,15 @@
       "type": "device",
       "device": "swld0001",
       "x": 300,
-      "y": 100,
+      "y": 150,
       "rotation": 0,
       "scale": 1
     },
     {
       "type": "device",
       "device": "swtx0001",
-      "x": 300,
-      "y": 180,
+      "x": 440,
+      "y": 150,
       "rotation": 0,
       "scale": 1
     }
@@ -85,8 +85,8 @@
       "connection": "wfld0001",
       "waypoints": [
         {
-          "x": 420,
-          "y": 185
+          "x": 580,
+          "y": 150
         }
       ]
     },
@@ -98,12 +98,12 @@
       "connection": "wlds0001",
       "waypoints": [
         {
-          "x": 328,
-          "y": 105
+          "x": 330,
+          "y": 150
         },
         {
-          "x": 328,
-          "y": 30
+          "x": 330,
+          "y": 50
         }
       ]
     },
@@ -111,16 +111,12 @@
       "connection": "wlds0002",
       "waypoints": [
         {
-          "x": 328,
-          "y": 117
+          "x": 330,
+          "y": 160
         },
         {
-          "x": 520,
-          "y": 117
-        },
-        {
-          "x": 520,
-          "y": 250
+          "x": 330,
+          "y": 240
         }
       ]
     },
@@ -128,8 +124,8 @@
       "connection": "wlgd0001",
       "waypoints": [
         {
-          "x": 515,
-          "y": 50
+          "x": 580,
+          "y": 70
         }
       ]
     },
@@ -137,8 +133,8 @@
       "connection": "wrgd0001",
       "waypoints": [
         {
-          "x": 515,
-          "y": 270
+          "x": 580,
+          "y": 250
         }
       ]
     },
@@ -154,12 +150,12 @@
       "connection": "wtxs0001",
       "waypoints": [
         {
-          "x": 372,
-          "y": 173
+          "x": 520,
+          "y": 140
         },
         {
-          "x": 372,
-          "y": 40
+          "x": 520,
+          "y": 60
         }
       ]
     },
@@ -167,12 +163,12 @@
       "connection": "wtxs0002",
       "waypoints": [
         {
-          "x": 372,
-          "y": 197
+          "x": 520,
+          "y": 160
         },
         {
-          "x": 372,
-          "y": 260
+          "x": 520,
+          "y": 230
         }
       ]
     }

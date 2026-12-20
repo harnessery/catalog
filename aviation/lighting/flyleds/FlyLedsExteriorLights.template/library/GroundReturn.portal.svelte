@@ -1,21 +1,19 @@
-<!-- harnessery-symbol: source=github:harnessery/catalog commit=09c72f2e01794454f7c6e4d2e949164e2301dca9 name=GroundReturn hash=26f6ebe4 -->
+<!-- harnessery-symbol: source=github:harnessery/catalog commit=586eaafdb26340d6e0b88c22e02a9e88c519654e name=GroundReturn hash=28b61b2d -->
 <script lang="ts">
   import type { PortalFacing, SymbolDevice } from '@harnessery/sdk';
   import { textWidth } from '@harnessery/sdk';
 
-  // The label: 5px (`caption small`), as a pill's label, never hidden with
-  // the device's label.
+  // The label: 5px (`caption small`) as a pill's, so it shows even when the
+  // device's label is hidden.
   const labelFontSize = 5;
-  // The reference chip, sized as a pill's reference segment: 4.5px bold
-  // monospace (`reference`), 2.5px padding each side, 10px minimum length;
-  // 6px high, rounded.
+  // The reference chip, as a pill's reference segment: 4.5px bold monospace,
+  // 2.5px padding each side, 10px minimum length; 6px high.
   const referenceFontSize = 4.5;
   const referencePadding = 2.5;
   const minReferenceLength = 10;
   const chipHeight = 6;
-  // Along the portal, from the pin away from the wire: a short lead, then the
-  // dashed box (the glyph, then the "?"), then the label and the chip. The
-  // box is 8 thick, so portals on neighboring pins (10 apart) stay apart.
+  // From the pin away from the wire: a lead, the dashed box (glyph, "?"), the
+  // label and the chip. The box is 8 thick, so portals on pins 10 apart don't touch.
   const leadLength = 2;
   const boxLength = 14;
   const halfThickness = 4;
@@ -30,28 +28,25 @@
   }: {
     device: SymbolDevice;
     portalPin?: string;
-    // The way the portal extends from the pin, rounded by the editor: the
-    // wire's approach for a free cap, or the peer pin's intrinsic direction
-    // for a glued one. Like a label pill, it lies along it in both modes, so
-    // the label never covers the wire. Absent (headless renders) → default
-    // pose: to the left of the pin.
+    // The wire's approach (free cap) or the peer pin's direction (glued),
+    // rounded by the editor. Like a label pill the portal lies along it either
+    // way, so the label never covers the wire. Absent → left of the pin.
     side?: PortalFacing;
     // Where the wire continues ("2·A3"): a tinted chip after the label in
-    // reading order. Absent → the label alone.
+    // reading order.
     portalReference?: string;
   } = $props();
 
-  // A placeholder portal: the GroundReturn device's dashed box with the ground
-  // symbol and a "?", then the device's label (the ground it stands for).
+  // A placeholder: the GroundReturn device's box, then its label (the ground
+  // it stands for).
   const pinId = $derived(portalPin ?? '1');
   const label = $derived(device.label ?? '?');
 
   const pose = $derived(facing ?? 'left');
   const vertical = $derived(pose === 'up' || pose === 'down');
-  // The glyph is drawn extending right; this turns it into the pose.
+  // The glyph is drawn extending right.
   const angle = $derived(pose === 'right' ? 0 : pose === 'down' ? 90 : pose === 'left' ? 180 : 270);
-  // Text reads left to right, or bottom to top beside a vertical portal.
-  // +1 when the portal extends the way it reads (right, up).
+  // +1 when the portal extends the way text reads (right, up).
   const reading = $derived(pose === 'right' || pose === 'up' ? 1 : -1);
 
   const labelWidth = $derived(textWidth(label, labelFontSize));
@@ -65,9 +60,8 @@
       : 0,
   );
 
-  // Along the portal: the label and the chip after the box, the chip last in
-  // reading order (at the far end, or next to the box when the portal
-  // extends against the reading direction).
+  // After the box, the chip comes last in reading order: at the far end, or
+  // next to the box when the portal extends against the reading direction.
   const layout = $derived.by(() => {
     const start = leadLength + boxLength + gap;
     const chipFirst = portalReference !== undefined && reading < 0;
@@ -96,10 +90,10 @@
   const question = $derived(point(questionAlong));
   const labelAt = $derived(point(layout.labelCenter));
   const chipAt = $derived(point(layout.chipCenter));
-  // Text beside a vertical portal turns to read bottom to top.
+  // Beside a vertical portal, text reads bottom to top.
   const textRotation = $derived(vertical ? -90 : 0);
 
-  // Footprint for selections: the pin, the box, the label and the chip.
+  // Footprint: the pin, the box, the label and the chip.
   const footprint = $derived.by(() => {
     const across = halfThickness + 1;
     const far = point(layout.end + 1);
@@ -123,13 +117,13 @@
 />
 
 <g transform="rotate({angle})">
-  <!-- The lead from the pin to the box, where the wire's own color starts. -->
+  <!-- The lead, in the wire's color. -->
   <path
     d="M0,0 H{leadLength}"
     class="selection wire-thickness tag-color"
     data-connected-pin-id={pinId}
   />
-  <!-- The dashed box: unfinished, to be replaced with a real pin. -->
+  <!-- Dashed: unfinished, to be replaced with a real pin. -->
   <rect
     x={leadLength}
     y={-halfThickness}
@@ -144,7 +138,7 @@
 </g>
 <circle cx="0" cy="0" r="1" class="transparent" data-pin-id={pinId} />
 
-<!-- Portals always render unrotated: the "?" stays upright. -->
+<!-- Portals render unrotated: the "?" stays upright. -->
 <text
   class="caption strong"
   x={question.x}
@@ -165,9 +159,8 @@
   {label}
 </text>
 {#if portalReference}
-  <!-- The reference chip: `data-portal-reference` tells the editor this
-       symbol draws the reference (and makes it followable in View). The tint
-       follows the wire's color (`data-connected-pin-id`). -->
+  <!-- `data-portal-reference`: this symbol draws the reference (followable in
+       View). The tint follows the wire's color (`data-connected-pin-id`). -->
   <g
     data-portal-reference={portalReference}
     transform="rotate({textRotation}, {chipAt.x}, {chipAt.y})"

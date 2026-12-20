@@ -1,4 +1,4 @@
-<!-- harnessery-symbol: source=github:harnessery/catalog commit=a2f6ae3f499a711d15d218af3c5d807d45f617f6 name=Battery hash=70560642 -->
+<!-- harnessery-symbol: source=github:harnessery/catalog commit=586eaafdb26340d6e0b88c22e02a9e88c519654e name=Battery hash=8bd1eb3b -->
 <script lang="ts">
   import type { SymbolDevice } from '@harnessery/sdk';
   import { UprightText } from '@harnessery/sdk';
@@ -15,16 +15,14 @@
   const pinY = 20;
 </script>
 
-<!-- Footprint (hit target + geometry box): the plates, both leads and the
-     polarity marks. -->
+<!-- Footprint: plates, leads and polarity marks. -->
 <rect x={-13} y={-pinY - 1} width={30} height={2 * pinY + 2} class="area" />
 
 {#each plates as plate (plate.y)}
   <line x1={-plate.half} y1={plate.y} x2={plate.half} y2={plate.y} class="thick selection" />
 {/each}
 
-<!-- Each terminal lead is a short black lead at the wire's gauge; the pin is
-     at its end, where the wire's own color starts. -->
+<!-- Black leads at the wire's gauge; the wire's own color starts at the pin. -->
 <line
   x1="0"
   y1={-pinY}
@@ -37,15 +35,12 @@
 <line x1="0" y1="9" x2="0" y2={pinY} class="selection wire-thickness" data-connected-pin-id="NEG" />
 <circle cx="0" cy={pinY} r="1" class="transparent" data-pin-id="NEG" data-pin-dir="down" />
 
-<!-- Polarity marks: drawn, not text. The minus stays level: a copy across
-     for an upright battery, one along for a lying one. -->
+<!-- Polarity marks, drawn: the minus runs across upright, along when lying. -->
 <path d="M11,-14 h5 M13.5,-16.5 v5" />
 <path d="M11,14 h5" class="rot0 rot180" />
 <path d="M13.5,11.5 v5" class="rot90 rot270" />
 
-<!-- The label beside the plates, level at every rotation: on the left, or on
-     the right when the battery is upside down; when it lies, above-left or
-     below-left, clear of the polarity marks. -->
+<!-- Labels beside the plates, clear of the polarity marks when lying. -->
 {#if device.label}
   <UprightText
     class="label"
