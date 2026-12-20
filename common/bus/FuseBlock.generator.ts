@@ -58,15 +58,16 @@ export function generateDeviceType({
   const isDual = dual === true;
   const splitAt = isDual ? (split ?? 0) : 0;
 
-  // A split bus hides each side on its own: `fuses1` (STUD1 side), `fuses2`.
-  const hideGroupOf = (position: number) =>
+  // Each fuse is hidden on its own. A shortcut group shows or hides a side at
+  // once: `fuses1` (STUD1 side) and `fuses2` on a split bus, `fuses` otherwise.
+  const groupOf = (position: number) =>
     splitAt === 0 ? 'fuses' : position <= splitAt ? 'fuses1' : 'fuses2';
 
   const pins: Record<string, DeviceTypePinInfo> = {};
   for (let i = 1; i <= positions; i++) {
     pins[i] = {
       signal: `OUT ${i}`,
-      hideGroup: hideGroupOf(i),
+      groups: [groupOf(i)],
       portal: 'Power',
       attrGroup: 'fuse',
     };
@@ -126,6 +127,7 @@ export function generateDeviceType({
       $schema: DEVICE_TYPE_SCHEMA_V1,
       description: 'Fuse block',
       symbol: 'FuseBlock',
+      pinsHideable: true,
       attributes,
       attributeGroups: {
         fuse: {
