@@ -137,14 +137,7 @@
   {/if}
 
   {#if named}
-    <UprightText
-      class="pin small"
-      x0={0}
-      x180={0}
-      y0={y - 3}
-      y180={y + 3}
-      text-anchor="middle"
-    >
+    <UprightText class="pin small" x0={0} x180={0} y0={y - 3} y180={y + 3} text-anchor="middle">
       {signal}
     </UprightText>
   {/if}
