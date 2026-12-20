@@ -57,7 +57,7 @@
   const side = $derived(mirror ? -1 : 1);
   const labelAnchor = $derived(mirror ? 'start' : 'end');
 
-  // Each drawn fuse, its pin at (x * 25, y) once mirrored (x: -1 left, +1 right).
+  // Each drawn fuse, its pin at (x * 30, y) once mirrored (x: -1 left, +1 right).
   const fuses = $derived(
     sections.flatMap((section) =>
       section.visible
@@ -119,7 +119,7 @@
           number: toLocal(
             rotation,
             column - 1.5 - (anchor === 'start' ? numberWidth : 0),
-            out * 28,
+            out * 33,
           ),
         };
       };
@@ -193,12 +193,13 @@
   {#if pin}
     <g class="fuse">
       <title>{pin.signal}</title>
-      <path d={`M${side === 'left' ? -25 : 5},${y} c10,-8 10,8 20,0`} />
+      <path d={side === 'left' ? `M-30,${y} h5 c10,-8 10,8 20,0` : `M5,${y} c10,-8 10,8 20,0 h5`} />
       <circle cx={sign * 5} cy={y} class="opaque" r="1" />
+      <circle cx={sign * 25} cy={y} class="opaque" r="1" />
       <circle
-        cx={sign * 25}
+        cx={sign * 30}
         cy={y}
-        class="opaque"
+        class="transparent"
         r="1"
         data-pin-id={position}
         data-pin-dir={side}
@@ -209,19 +210,19 @@
 
 {#snippet skeleton(y: number)}
   <g class="fuse">
-    <path d={`M-25,${y} c10,-8 10,8 20,0`} />
+    <path d={`M-30,${y} h5 c10,-8 10,8 20,0`} />
     <circle cx={-5} cy={y} class="opaque" r="1" />
     <circle cx={-25} cy={y} class="opaque" r="1" />
   </g>
   <g class="fuse">
-    <path d={`M5,${y} c10,-8 10,8 20,0`} />
+    <path d={`M5,${y} c10,-8 10,8 20,0 h5`} />
     <circle cx={25} cy={y} class="opaque" r="1" />
     <circle cx={5} cy={y} class="opaque" r="1" />
   </g>
 {/snippet}
 
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
-  <rect x={-25} y={-length / 2 - 10} width={50} height={length + 20} class="area" />
+  <rect x={-30} y={-length / 2 - 10} width={60} height={length + 20} class="area" />
 
   {#if split > 0}
     {@const upper = sections[0]}
@@ -328,11 +329,11 @@
   {/each}
   <UprightText
     class="pin"
-    x0={fuse.x * 27}
+    x0={fuse.x * 32}
     y0={fuse.y - 3}
     x90={fuse.at90.number.x}
     y90={fuse.at90.number.y}
-    x180={fuse.x * 27}
+    x180={fuse.x * 32}
     y180={fuse.y + 3}
     x270={fuse.at270.number.x}
     y270={fuse.at270.number.y}

@@ -6,9 +6,10 @@
 
   // The 6-pin panel-power headset jack: its wires 1 to 6 down the left, and on
   // the right its round receptacle face, six contacts in a ring and the key
-  // at the top.
-  const PIN = 25;
+  // at the top. The body is centred 5 below the origin, its rows on the grid.
+  const PIN = 20;
   const BODY = 15;
+  const MIDDLE = 5;
   const HALF_HEIGHT = 30;
   const FACE_X = 4;
   const FACE_RADIUS = 9;
@@ -16,14 +17,14 @@
   const GAP = 6;
 
   const pinIds = ['1', '2', '3', '4', '5', '6'];
-  const pinY = (index: number) => (index - 2.5) * 10;
+  const pinY = (index: number) => (index - 2) * 10;
 
   // The face's contacts clockwise from the key, 60° apart.
   const contactAt = (index: number) => {
     const angle = ((index * 60 - 60) * Math.PI) / 180;
     return {
       x: FACE_X + CONTACT_RADIUS * Math.sin(angle),
-      y: -CONTACT_RADIUS * Math.cos(angle),
+      y: MIDDLE - CONTACT_RADIUS * Math.cos(angle),
     };
   };
 
@@ -55,7 +56,7 @@
 
   <rect
     x={-BODY}
-    y={-HALF_HEIGHT}
+    y={MIDDLE - HALF_HEIGHT}
     width={2 * BODY}
     height={2 * HALF_HEIGHT}
     rx="3"
@@ -63,8 +64,14 @@
   />
 
   <!-- The receptacle face: the shell, its key and the contacts. -->
-  <circle cx={FACE_X} cy="0" r={FACE_RADIUS} class="selection" />
-  <rect x={FACE_X - 1.5} y={-FACE_RADIUS - 1.5} width="3" height="3" class="opaque selection" />
+  <circle cx={FACE_X} cy={MIDDLE} r={FACE_RADIUS} class="selection" />
+  <rect
+    x={FACE_X - 1.5}
+    y={MIDDLE - FACE_RADIUS - 1.5}
+    width="3"
+    height="3"
+    class="opaque selection"
+  />
   {#each pinIds as pinId, index (pinId)}
     {@const contact = contactAt(index)}
     <circle cx={contact.x} cy={contact.y} r="1.2" class="solid borderless" />
@@ -73,7 +80,7 @@
   <!-- Footprint: pins and body. -->
   <rect
     x={-PIN - 1}
-    y={-HALF_HEIGHT - 1}
+    y={MIDDLE - HALF_HEIGHT - 1}
     width={PIN + BODY + 2}
     height={2 * HALF_HEIGHT + 2}
     class="area"
@@ -108,13 +115,13 @@
   <UprightText
     class="label"
     x0={0}
-    y0={-(HALF_HEIGHT + GAP)}
+    y0={MIDDLE - (HALF_HEIGHT + GAP)}
     x90={0}
-    y90={-(HALF_HEIGHT + GAP + labelHalfWidth)}
+    y90={MIDDLE - (HALF_HEIGHT + GAP + labelHalfWidth)}
     x180={0}
-    y180={HALF_HEIGHT + GAP}
+    y180={MIDDLE + HALF_HEIGHT + GAP}
     x270={0}
-    y270={-(HALF_HEIGHT + GAP + labelHalfWidth)}
+    y270={MIDDLE - (HALF_HEIGHT + GAP + labelHalfWidth)}
     text-anchor="middle"
     dominant-baseline="central"
   >

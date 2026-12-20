@@ -10,14 +10,14 @@
   const rating = $derived(String(device.attributes.rating ?? '').trim());
   const polarized = $derived(suppression === 'diode');
 
-  const half = 22;
-  const coilY = 6;
-  const makeY = -8;
-  const extraY = -16;
-  // The common terminal faces the middle of the two contacts it moves between.
-  const commonY = $derived(form === 'changeover' ? (makeY + extraY) / 2 : makeY);
-  const top = $derived(form === 'make' ? -20 : -24);
-  const bottom = 20;
+  // Every terminal on the 10-unit grid; the common faces 87 in every form.
+  const half = 20;
+  const coilY = 10;
+  const makeY = -10;
+  const extraY = -20;
+  const top = $derived(form === 'make' ? -20 : -28);
+  // Suppression is drawn below the coil.
+  const bottom = $derived(suppression === 'none' ? 20 : 24);
   // The rating is written in the coil when it fits there; upright when the
   // relay lies, too, when it fits across the coil.
   const ratingWidth = $derived(textWidth(rating, 5));
@@ -30,7 +30,7 @@
 
   const terminals = $derived(
     [
-      { x: -half, y: commonY, pinId: '30', text: '30' },
+      { x: -half, y: makeY, pinId: '30', text: '30' },
       { x: half, y: makeY, pinId: '87', text: '87' },
       ...['87a', '87b']
         .filter((pinId) => Object.hasOwn(device.pins, pinId))
@@ -57,37 +57,40 @@
   <rect x={-half - 2} y={top} width={2 * half + 4} height={bottom - top} class="area" />
 
   <!-- Contacts, drawn at rest (coil not energized). -->
-  <path d="M{-half},{commonY} H-8.5" />
+  <path d="M{-half},{makeY} H-8.5" />
   <path d="M{half},{makeY} H8.5" />
   <circle cx="8.5" cy={makeY} r="1" class="opaque" />
   {#if form === 'changeover'}
     <path d="M{half},{extraY} H8.5" />
-    <path d="M-8.5,{commonY} L8.5,{extraY + 1}" />
+    <path d="M-8.5,{makeY} L8.5,{extraY + 1}" />
     <circle cx="8.5" cy={extraY} r="1" class="opaque" />
   {:else}
-    <path d="M-8.5,{commonY} l14.4,-4.5" />
+    <path d="M-8.5,{makeY} l14.4,-4.5" />
   {/if}
   {#if form === 'dual'}
     <path d="M15,{makeY} V{extraY} H{half}" />
     <circle cx="15" cy={makeY} r="1" class="solid" />
   {/if}
-  <circle cx="-8.5" cy={commonY} r="1" class="opaque" />
+  <circle cx="-8.5" cy={makeY} r="1" class="opaque" />
 
   <!-- Coil, with the link to the moving contact. -->
-  <path d="M0,0 V{form === 'changeover' ? commonY - 1.5 : -10.25}" stroke-dasharray="2 1" />
+  <path
+    d="M0,{coilY - 6} V{form === 'changeover' ? (makeY + extraY + 1) / 2 : makeY - 2.25}"
+    stroke-dasharray="2 1"
+  />
   <path d="M{-half},{coilY} H-8 M{half},{coilY} H8" />
-  <rect x="-8" y="0" width="16" height="12" class="opaque" />
+  <rect x="-8" y={coilY - 6} width="16" height="12" class="opaque" />
 
   <!-- Suppression across the coil: a resistor, or a diode with its cathode to 86. -->
   {#if suppression !== 'none'}
-    <path d="M-14,{coilY} V16 H14 V{coilY}" />
+    <path d="M-14,{coilY} V{coilY + 10} H14 V{coilY}" />
     <circle cx="-14" cy={coilY} r="0.75" class="solid" />
     <circle cx="14" cy={coilY} r="0.75" class="solid" />
     {#if polarized}
-      <path d="M2.5,13.5 V18.5 L-2,16 Z" class="solid" />
-      <path d="M-2,13.5 V18.5" />
+      <path d="M2.5,{coilY + 7.5} V{coilY + 12.5} L-2,{coilY + 10} Z" class="solid" />
+      <path d="M-2,{coilY + 7.5} V{coilY + 12.5}" />
     {:else}
-      <rect x="-4" y="14.25" width="8" height="3.5" class="opaque" />
+      <rect x="-4" y={coilY + 8.25} width="8" height="3.5" class="opaque" />
     {/if}
   {/if}
 

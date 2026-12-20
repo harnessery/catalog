@@ -17,7 +17,7 @@
 
   // The glyph on the pin's line, the "?" beside it.
   const box = { x: -6, y: -3, width: 20, height: 12 };
-  const pinY = -6;
+  const pinY = -10;
   const questionX = 8;
   const middleY = box.y + box.height / 2;
   // The label right of the box; below it at rotation 90, above it at 270.

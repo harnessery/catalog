@@ -62,18 +62,20 @@
   <circle cx={sx} cy={sy} r={size * 0.5} class="solid" />
 {/snippet}
 
-<!-- Current studs on the body's sides, sense pins on its top edge; no leads. -->
+<!-- Current studs on the body's sides, sense pins on short leads up from its
+     top corners. -->
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
   <!-- Footprint: the whole symbol and its labels, with a margin. -->
-  <rect x="-18" y="-15" width="36" height="31" class="area" />
+  <rect x="-16" y="-15" width="32" height="31" class="area" />
 
-  <rect x="-12" y="-5" width="24" height="10" class="opaque selection" />
+  <rect x="-10" y="-5" width="20" height="10" class="opaque selection" />
+  <path d="M-10,-5 V-10 M10,-5 V-10" />
 
-  {@render studTerminal({ x: -12, y: 0, size: 4, pinId: 'STUD1', dir: 'left' })}
-  {@render studTerminal({ x: 12, y: 0, size: 4, pinId: 'STUD2', dir: 'right' })}
+  {@render studTerminal({ x: -10, y: 0, size: 4, pinId: 'STUD1', dir: 'left' })}
+  {@render studTerminal({ x: 10, y: 0, size: 4, pinId: 'STUD2', dir: 'right' })}
 
-  <circle cx={-6} cy={-5} r="1" class="opaque" data-pin-id="SHUNT1" data-pin-dir="up" />
-  <circle cx={6} cy={-5} r="1" class="opaque" data-pin-id="SHUNT2" data-pin-dir="up" />
+  <circle cx={-10} cy={-10} r="1" class="opaque" data-pin-id="SHUNT1" data-pin-dir="up" />
+  <circle cx={10} cy={-10} r="1" class="opaque" data-pin-id="SHUNT2" data-pin-dir="up" />
 </g>
 
 {#each lines as line (line.kind)}

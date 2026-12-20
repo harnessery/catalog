@@ -49,61 +49,61 @@
 {/snippet}
 
 {#snippet relayGroup()}
-  <path d="M-22,-8 h13.5 l14.4,-4.5 M8.5,-8 h13.5" />
-  <circle cx="-8.5" cy="-8" r="1" class="opaque" />
-  <circle cx="8.5" cy="-8" r="1" class="opaque" />
-  <path d="M0,0 v-10.25" stroke-dasharray="2 1" />
-  <rect x="-8" y="0" width="16" height="12" class="opaque" />
-  <path d="M-22,6 h14 M22,6 h-14" class="opaque" />
+  <path d="M-20,-10 h11.5 l14.4,-4.5 M8.5,-10 h11.5" />
+  <circle cx="-8.5" cy="-10" r="1" class="opaque" />
+  <circle cx="8.5" cy="-10" r="1" class="opaque" />
+  <path d="M0,4 v-16.25" stroke-dasharray="2 1" />
+  <rect x="-8" y="4" width="16" height="12" class="opaque" />
+  <path d="M-20,10 h12 M20,10 h-12" class="opaque" />
 {/snippet}
 
 <g transform={mirror ? 'scale(-1, 1)' : undefined}>
-  <rect x="-22" y="-20" width="44" height="40" class="opaque selection" />
-  <!-- Footprint: the body, extended past the studs (r=4 at x=±22). -->
-  <rect x={-26} y={-20} width={52} height={40} class="area" />
+  <rect x="-20" y="-20" width="40" height="40" class="opaque selection" />
+  <!-- Footprint: the body, extended past the studs (r=4 at x=±20). -->
+  <rect x={-24} y={-20} width={48} height={40} class="area" />
   {@render relayGroup()}
 
-  {@render studTerminal({ x: -22, y: -8, size: 4, pinId: '1', dir: 'left' })}
-  {@render studTerminal({ x: 22, y: -8, size: 4, pinId: '2', dir: 'right' })}
-  <circle cx="-22" cy="6" r="1" class="opaque" data-pin-id="3" data-pin-dir="left" />
-  <circle cx="22" cy="6" r="1" class="opaque" data-pin-id="4" data-pin-dir="right" />
+  {@render studTerminal({ x: -20, y: -10, size: 4, pinId: '1', dir: 'left' })}
+  {@render studTerminal({ x: 20, y: -10, size: 4, pinId: '2', dir: 'right' })}
+  <circle cx="-20" cy="10" r="1" class="opaque" data-pin-id="3" data-pin-dir="left" />
+  <circle cx="20" cy="10" r="1" class="opaque" data-pin-id="4" data-pin-dir="right" />
 </g>
 
 <UprightText
-  x0={side * -24}
-  x180={side * -24}
-  y0={-14}
-  y180={0}
+  x0={side * -22}
+  x180={side * -22}
+  y0={-16}
+  y180={-2}
   class="pin"
   text-anchor={swapped('end')}
 >
   +A1
 </UprightText>
 <UprightText
-  x0={side * 24}
-  x180={side * 24}
-  y0={-14}
-  y180={0}
+  x0={side * 22}
+  x180={side * 22}
+  y0={-16}
+  y180={-2}
   class="pin"
   text-anchor={swapped('start')}
 >
   A2&minus;
 </UprightText>
 <UprightText
-  x0={side * -24}
-  x180={side * -24}
-  y0={4}
-  y180={10}
+  x0={side * -22}
+  x180={side * -22}
+  y0={8}
+  y180={14}
   text-anchor={swapped('end')}
   class="pin"
 >
   X1
 </UprightText>
 <UprightText
-  x0={side * 24}
-  x180={side * 24}
-  y0={4}
-  y180={10}
+  x0={side * 22}
+  x180={side * 22}
+  y0={8}
+  y180={14}
   text-anchor={swapped('start')}
   class="pin"
 >
