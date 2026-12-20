@@ -7,19 +7,19 @@
   ],
   "pins": {
     "POWER": {
-      "signal": "CONFIG MODULE POWER (RED)",
+      "signal": "POWER (RED)",
       "termination": "crimp contact supplied with the module (28 AWG harness)"
     },
     "GROUND": {
-      "signal": "CONFIG MODULE GROUND (BLACK)",
+      "signal": "GROUND (BLACK)",
       "termination": "crimp contact supplied with the module (28 AWG harness)"
     },
     "DATA": {
-      "signal": "CONFIG MODULE DATA (YELLOW)",
+      "signal": "DATA (YELLOW)",
       "termination": "crimp contact supplied with the module (28 AWG harness)"
     },
     "CLOCK": {
-      "signal": "CONFIG MODULE CLOCK (WHITE)",
+      "signal": "CLOCK (WHITE)",
       "termination": "crimp contact supplied with the module (28 AWG harness)"
     }
   }
