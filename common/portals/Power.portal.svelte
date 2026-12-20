@@ -49,11 +49,7 @@
   // Footprint: the arrow (pin to tip at y=-9), the chip and the rating.
   const minX = $derived(Math.min(-4.5, chipX - 1));
   const maxX = $derived(
-    Math.max(
-      4.5,
-      -chipX + 1,
-      rating ? stemTextX + textWidth(rating, ratingFontSize) + 1 : 0,
-    ),
+    Math.max(4.5, -chipX + 1, rating ? stemTextX + textWidth(rating, ratingFontSize) + 1 : 0),
   );
   const top = $derived(portalReference ? chipY - chipHeight / 2 - 1 : -10);
 </script>
